@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding drills · Patterns</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* White page with black text by default. The button in the header flips it to black with white text.
+     State is shown by fill, weight and border, never by hue.
+     Layout: drill list on the left; one drill worked top to bottom on the right: watch, solve, check. */
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --editor: #ffffff;
+  --ink: #000000;
+  --muted: #4d4d4d;
+  --line: #c4c4c4;
+  --accent: #000000;
+  --on-accent: #ffffff;
+  --pass: #000000;
+  --fail: #000000;
+  --warn: #000000;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-look="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --editor: #000000;
+  --ink: #ffffff;
+  --muted: #b3b3b3;
+  --line: #4a4a4a;
+  --accent: #ffffff;
+  --on-accent: #000000;
+  --pass: #ffffff;
+  --fail: #ffffff;
+  --warn: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 56px; display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; letter-spacing: 0.02em; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, pre, textarea, .mono { font-family: var(--font-code); }
+code { font-size: 0.92em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.top { display: grid; gap: 12px; }
+.top-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline; justify-content: space-between; }
+.lede { max-width: 68ch; color: var(--muted); }
+.progress { font-family: var(--font-code); font-size: 0.9rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rules { margin: 0; padding: 12px 16px 12px 36px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 2px 28px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); font-size: 0.93rem; }
+
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+.nav { display: grid; gap: 8px; }
+.tab {
+  display: grid; gap: 2px; text-align: left; width: 100%;
+  padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+}
+.tab:hover { border-color: var(--accent); }
+.tab[aria-pressed="true"] { border-left-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.tab .when { font-family: var(--font-code); font-size: 0.78rem; color: var(--muted); }
+.tab .name { font-weight: 600; }
+.pill { justify-self: start; font-family: var(--font-code); font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.pass { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.pill.fail { color: var(--ink); border-color: var(--ink); font-weight: 500; }
+.pill.draft { color: var(--ink); border-color: var(--ink); border-style: dashed; }
+
+.drill { display: grid; gap: 18px; min-width: 0; }
+.drill-head { display: grid; gap: 4px; }
+.source { color: var(--muted); font-size: 0.93rem; max-width: 68ch; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.step-title { display: flex; gap: 10px; align-items: baseline; }
+.step-num { font-family: var(--font-code); font-size: 0.85rem; color: var(--on-accent); background: var(--accent); border-radius: 4px; padding: 0 7px; }
+.video-line { font-weight: 600; }
+.small { font-size: 0.9rem; color: var(--muted); max-width: 70ch; }
+.watch-for { margin: 0; padding-left: 20px; max-width: 68ch; }
+.check { display: flex; gap: 8px; align-items: flex-start; }
+.check input { margin-top: 5px; }
+
+.statement { display: grid; gap: 10px; max-width: 72ch; }
+.statement pre, .out pre { margin: 0; padding: 10px 12px; background: var(--editor); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; font-size: 0.88rem; line-height: 1.45; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--ink); font: inherit; padding: 6px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.clock { font-family: var(--font-code); font-size: 1.5rem; font-variant-numeric: tabular-nums; min-width: 5ch; }
+.clock.done { color: var(--bg); background: var(--ink); padding: 0 8px; }
+button.btn { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button.btn:hover:not(:disabled) { border-color: var(--accent); }
+button.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; padding: 8px 22px; }
+button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.phases { display: flex; gap: 3px; }
+.phase { flex-basis: 0; min-width: 0; padding: 4px 6px; border-top: 4px solid var(--line); font-size: 0.78rem; color: var(--muted); overflow-wrap: anywhere; }
+.phase.now { border-top-color: var(--accent); color: var(--ink); font-weight: 600; }
+.phase.past { border-top-color: var(--muted); }
+
+textarea#editor {
+  width: 100%; min-height: 440px; resize: vertical;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--editor); color: var(--ink);
+  font-size: 0.92rem; line-height: 1.5; tab-size: 4; white-space: pre; overflow: auto;
+}
+.under-editor { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--muted); }
+.under-editor .mono { font-variant-numeric: tabular-nums; }
+
+.run-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.reason { font-size: 0.9rem; color: var(--muted); max-width: 62ch; }
+.out { display: grid; gap: 10px; }
+.summary { font-weight: 600; }
+.summary.pass { color: var(--pass); }
+.summary.fail { color: var(--fail); }
+.cases { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cases li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 10px; padding: 8px 10px; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 4px; }
+.cases li.bad { border-color: var(--ink); border-left: 8px solid var(--ink); }
+.cases .mark { font-family: var(--font-code); font-size: 0.8rem; color: var(--pass); padding-top: 2px; }
+.cases li.bad .mark { color: var(--fail); font-weight: 500; }
+.cases .why { grid-column: 2; font-family: var(--font-code); font-size: 0.85rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+.follow { border: 1px solid var(--accent); border-radius: 6px; padding: 12px 14px; display: grid; gap: 4px; max-width: 72ch; }
+[hidden] { display: none !important; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .nav { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  textarea#editor { min-height: 340px; }
+}
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="player.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <nav class="site-nav" id="top-links" aria-label="Pages">
+        <a href="problems.html">Problems</a>
+        <a href="patterns.html">Pattern lab</a>
+        <a href="drills.html" aria-current="page">Drills</a>
+        <a href="flashcards.html">Flashcards</a>
+      </nav>
+      <span class="bar">
+        <button type="button" class="btn" id="tour">Take the tour</button>
+        <button type="button" class="btn" id="look">Switch to dark</button>
+      </span>
+    </div>
+    <div class="section-head">
+      <h1>Coding <em>drills</em></h1>
+      <span class="progress" id="progress">0 of 6 passed</span>
+    </div>
+    <p class="lede">Twelve drills, each a two-part question in the style of a real interview. For each one, watch a short video on the pattern, solve the drill against the clock, then check it. Many interviews have no compiler, so interview mode keeps Run locked until you have traced your code by hand. <a href="https://www.youtube.com/watch?v=XKu_SEDAykw" target="_blank" rel="noopener">Google's example coding interview (video)</a> shows the format.</p>
+    <ol class="rules">
+      <li>Talk out loud the whole time.</li>
+      <li>Ask three questions and say the simple approach before any code.</li>
+      <li>At the trace mark, stop typing and trace an example by hand.</li>
+      <li>No Run, no hints and no Claude until the timer ends.</li>
+      <li>When the checks pass, answer the follow-up out loud.</li>
+    </ol>
+  </header>
+
+  <div class="layout">
+    <nav class="nav" id="nav" aria-label="Drills"></nav>
+
+    <main class="drill">
+      <div class="drill-head">
+        <h2 id="d-title"></h2>
+        <p class="source" id="d-source"></p>
+      </div>
+
+      <section class="step" aria-labelledby="s1">
+        <div class="step-title"><span class="step-num">1</span><h3 id="s1">Watch</h3></div>
+        <p class="small" id="v-note"></p>
+        <div class="player" id="v-player"></div>
+        <p class="video-line"><a id="v-link" href="#" target="_blank" rel="noopener"></a></p>
+        <div class="run-row"><button type="button" class="btn primary" id="along-open">Code along, side by side</button><span class="reason">The video plays at the side. You get the LeetCode starter and its test cases, each line is explained as you write it, and your drill code is not touched.</span></div>
+        <p class="small">While you watch, look for:</p>
+        <ul class="watch-for" id="v-watch"></ul>
+        <p class="small" id="v-adds"></p>
+        <p id="v-lab-row">Then step through the pattern's code line by line in 3D: <a id="v-lab" href="patterns.html">open this pattern in the lab</a>.</p>
+        <p class="small">Each video was checked to exist, but not watched. If it won't play here, the link above opens it on YouTube. If it is poor, try <a id="v-more" href="#" target="_blank" rel="noopener">more videos on this problem</a>.</p>
+        <label class="check"><input type="checkbox" id="watched"> <span>I watched it</span></label>
+      </section>
+
+      <section class="step" aria-labelledby="s2">
+        <div class="step-title"><span class="step-num">2</span><h3 id="s2">Solve</h3></div>
+        <div class="statement" id="statement"></div>
+        <div class="bar" id="solve-bar">
+          <div class="seg" role="group" aria-label="Mode">
+            <button type="button" id="mode-interview" aria-pressed="true">Interview mode</button>
+            <button type="button" id="mode-practice" aria-pressed="false">Practice mode</button>
+          </div>
+          <span class="clock" id="clock" aria-live="off">30:00</span>
+          <button type="button" class="btn" id="t-start">Start timer</button>
+          <button type="button" class="btn" id="t-reset">Reset timer</button>
+        </div>
+        <div class="phases" id="phases" aria-label="Where you should be in the interview"></div>
+        <label class="small" for="editor">Your Python. Tab indents, Shift+Tab outdents, Esc leaves the editor.</label>
+        <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+        <div class="under-editor">
+          <span class="mono" id="cursor">Line 1, column 1</span>
+          <span class="bar">
+            <button type="button" class="btn" id="copy">Copy my code</button>
+            <button type="button" class="btn" id="wipe">Start over</button>
+          </span>
+        </div>
+        <label class="check" id="traced-row"><input type="checkbox" id="traced"> <span>I traced one example and one edge case by hand</span></label>
+      </section>
+
+      <section class="step" aria-labelledby="s3">
+        <div class="step-title"><span class="step-num">3</span><h3 id="s3">Check</h3></div>
+        <div class="run-row">
+          <button type="button" class="btn primary" id="run" disabled>Run checks</button>
+          <span class="reason" id="reason" role="status">Python is loading. The first load takes a few seconds.</span>
+        </div>
+        <div class="out" id="out" aria-live="polite"></div>
+        <div class="follow" id="follow" hidden>
+          <h3>Follow-up: answer out loud</h3>
+          <p id="follow-text"></p>
+        </div>
+        <div><button type="button" class="btn" id="show-follow">Show the follow-up now</button></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============================== Drill statements ============================== -->
+<template id="statement-11">
+  <p>A satellite map is a list of strings. <code>'X'</code> is land and <code>'.'</code> is water. Cells touch up, down, left and right only.</p>
+  <p><strong>Part 1.</strong> <code>count_islands(grid)</code> returns the number of islands. An island is a group of connected land.</p>
+  <p><strong>Part 2.</strong> <code>count_lakes(grid)</code> returns the number of lakes. A lake is connected water that cannot reach the edge of the grid.</p>
+  <pre>XXXX..X
+X..X...
+X.XX.XX
+XXX..X.
+....XX.      3 islands, 1 lake</pre>
+</template>
+
+<template id="statement-4">
+  <p>Build a <code>Logger</code>. <code>should_print(ts, msg)</code> returns <code>True</code> if <code>msg</code> was not printed in the last 10 seconds, and <code>False</code> otherwise.</p>
+  <p>A message printed at <code>ts = 1</code> is blocked until <code>ts = 11</code>, when it prints again. Timestamps are whole seconds and never go backwards.</p>
+  <pre>should_print(1, "foo")   True
+should_print(3, "foo")   False
+should_print(11, "foo")  True</pre>
+</template>
+
+<template id="statement-5">
+  <p><code>trains</code> is a list of <code>(from_city, to_city, depart, arrive)</code>. You are in <code>src</code> at time <code>start</code>.</p>
+  <p>You can board a train if it departs at or after the time you reach its city. <code>earliest_arrival(trains, src, dst, start)</code> returns the earliest time you can be in <code>dst</code>, or <code>None</code> if you can't get there. If <code>src == dst</code>, return <code>start</code>.</p>
+  <pre>trains = [("A", "B", 1, 5), ("A", "B", 2, 3), ("B", "C", 4, 9),
+          ("B", "C", 6, 7), ("A", "C", 1, 8), ("C", "A", 8, 10)]
+earliest_arrival(trains, "A", "C", 0)   7</pre>
+</template>
+
+<template id="statement-6">
+  <p><code>edges</code> is a list of <code>(parent, child)</code>. Each child snapshot was made from its parent. A node can be deleted only after everything made from it has been deleted.</p>
+  <p><code>deletion_order(edges)</code> returns any valid order that deletes every node, as a list. If the edges contain a cycle, return <code>[]</code>.</p>
+  <pre>deletion_order([("disk", "s1"), ("s1", "d2")])   ["d2", "s1", "disk"]</pre>
+</template>
+
+<template id="statement-10">
+  <p>Build <code>TicTacToe(n)</code> for an <code>n × n</code> board. <code>move(r, c, player)</code> places a mark for <code>player</code>, who is 1 or 2. It returns that player if the move wins, and <code>0</code> otherwise.</p>
+  <p>A win is a full row, a full column or a full diagonal. Every move is valid: it is on the board and on an empty cell.</p>
+  <pre>game = TicTacToe(3)
+game.move(0, 0, 1)   0
+game.move(1, 1, 2)   0
+game.move(0, 1, 1)   0
+game.move(2, 2, 2)   0
+game.move(0, 2, 1)   1</pre>
+</template>
+
+<template id="statement-12">
+  <p>You get a list <code>words</code> and a function <code>is_valid(word)</code>. Rearrange <code>words</code> in place so that every valid word comes before every invalid one. Order inside each half does not matter, and the return value is ignored.</p>
+  <p>Use as few moves as you can. Call <code>is_valid</code> at most once per word: treat it as a slow API call.</p>
+  <pre>words = ["ad", "cat", "awe", "dog", "apple"]     valid means: starts with "a"
+valid_first(words, is_valid)
+words   ["ad", "apple", "awe", "dog", "cat"]      one of several correct results</pre>
+</template>
+
+<!-- ============================== Starter code ============================== -->
+<template id="statement-9">
+  <p><code>min_rooms(meetings)</code> gets a list of <code>(start, end)</code> times and returns the fewest rooms needed so that no two meetings share a room at the same time.</p>
+  <p>A meeting that ends at 10 frees its room for one that starts at 10. The list is in no particular order.</p>
+  <pre>min_rooms([(0, 30), (5, 10), (15, 20)])   2
+min_rooms([(1, 10), (10, 12)])            1</pre>
+</template>
+
+<template id="statement-7">
+  <p>A grid holds one non-empty word per cell. From a cell you may jump to <strong>any</strong> cell in the same row or the same column whose first letter equals the last letter of the word you are on.</p>
+  <p><code>can_reach(grid)</code> returns <code>True</code> if you can get from the top-left cell to the bottom-right cell, and <code>False</code> if not.</p>
+  <pre>cat  dog  top
+xx   yy   pen        cat, top, pen, nap    True
+zz   qq   nap</pre>
+</template>
+
+<template id="statement-1">
+  <p><code>decompress(s)</code> expands a compressed string. <code>k[text]</code> means <code>text</code> repeated <code>k</code> times. Groups can sit inside other groups.</p>
+  <p>A count can have several digits. The input is always valid. A count of 0, or empty brackets, adds nothing.</p>
+  <pre>decompress("3[abc]4[ab]c")   "abcabcabcababababc"
+decompress("2[3[a]b]")       "aaabaaab"
+decompress("x0[abc]y")       "xy"</pre>
+</template>
+
+<template id="statement-8">
+  <p><code>best_trade(prices)</code> gets one price per day. Buy on one day and sell on a later day.</p>
+  <p>Return <code>(buy_index, sell_index)</code> for the largest profit, or <code>None</code> if no trade makes a profit. If several trades tie, return any of them.</p>
+  <pre>best_trade([7, 1, 5, 3, 6, 4])   (1, 4)     buy at 1, sell at 6
+best_trade([5, 4, 3])            None</pre>
+</template>
+
+<template id="statement-3">
+  <p><code>longest_subsequence_word(s, words)</code> returns the longest word in <code>words</code> that is a subsequence of <code>s</code>: its letters appear in <code>s</code> in the same order, with gaps allowed. Return <code>""</code> if no word fits.</p>
+  <p>The checks never have two fitting words that tie for longest.</p>
+  <pre>s = "abppplee"
+words = ["able", "ale", "apple", "bale", "kangaroo"]     "apple"</pre>
+</template>
+
+<template id="statement-2">
+  <p><strong>Part 1.</strong> <code>build_board(rows, cols, mines)</code> returns a grid as a list of lists. Exactly <code>mines</code> cells hold <code>9</code>, placed at random. Every other cell holds the number of mines in the 8 cells around it. Raise <code>ValueError</code> if the mines cannot fit.</p>
+  <p><strong>Part 2.</strong> <code>reveal(board, visible, r, c)</code> handles a click. <code>visible</code> is a grid of booleans the same size, and you change it in place. Return <code>False</code> if the cell is a mine. Otherwise show the cell and return <code>True</code>. If the cell is <code>0</code>, also open its 8 neighbours, and keep going until you reach cells that are not <code>0</code>.</p>
+  <pre>1 1 1 0
+1 9 1 0      a click on the top-right 0 shows the right-hand
+1 1 1 0      column and the 1s beside it, not the mine</pre>
+</template>
+
+<script type="text/x-python" id="starter-11">
+def count_islands(grid):
+    pass
+
+
+def count_lakes(grid):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-4">
+class Logger:
+    def __init__(self):
+        pass
+
+    def should_print(self, ts, msg):
+        pass
+</script>
+
+<script type="text/x-python" id="starter-5">
+def earliest_arrival(trains, src, dst, start):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-6">
+def deletion_order(edges):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-10">
+class TicTacToe:
+    def __init__(self, n):
+        pass
+
+    def move(self, r, c, player):
+        pass
+</script>
+
+<script type="text/x-python" id="starter-12">
+def valid_first(words, is_valid):
+    pass
+</script>
+
+<!-- ============================== Checks (same cases as drills.py, split up) ============================== -->
+<script type="text/x-python" id="tests-11">
+_G = ["XXXX..X", "X..X...", "X.XX.XX", "XXX..X.", "....XX."]
+_RING = ["XXXXX", "X.X.X", "XXXXX"]
+_NESTED = ["XXXXX", "X...X", "X.X.X", "X...X", "XXXXX"]
+_DIAG = [".X.", "X.X", ".X."]
+
+
+def _both(grid):
+    return (count_islands(grid), count_lakes(grid))
+
+
+def _big():
+    try:
+        got = count_islands(["X" * 150] * 150)
+    except RecursionError:
+        raise AssertionError("a 150 x 150 map hit Python's recursion limit. Use a queue or a stack, not recursion")
+    expect(got, 1, "count_islands(150 x 150 land)")
+
+
+CASES = [
+    ("Example map: islands", lambda: expect(count_islands(_G), 3, "count_islands(example)")),
+    ("Example map: lakes", lambda: expect(count_lakes(_G), 1, "count_lakes(example)")),
+    ("Ring of land with two ponds", lambda: expect(_both(_RING), (1, 2), "(islands, lakes)")),
+    ("Island inside a lake", lambda: expect(_both(_NESTED), (2, 1), "(islands, lakes)")),
+    ("Empty grid", lambda: expect(_both([]), (0, 0), "(islands, lakes) for []")),
+    ("Only water, touching the edge", lambda: expect(_both(["..."]), (0, 0), "(islands, lakes) for ['...']")),
+    ("Diagonals do not connect", lambda: expect(_both(_DIAG), (4, 1), "(islands, lakes)")),
+    ("Large map, 150 x 150", _big),
+]
+</script>
+
+<script type="text/x-python" id="tests-4">
+def _play(calls):
+    log = Logger()
+    for ts, msg, want in calls:
+        got = log.should_print(ts, msg)
+        assert got is want, f"should_print({ts}, {msg!r}) returned {got!r}, expected {want!r}"
+
+
+def _two_loggers():
+    first, second = Logger(), Logger()
+    got = first.should_print(1, "x")
+    assert got is True, f"should_print(1, 'x') returned {got!r}, expected True"
+    got = second.should_print(2, "x")
+    assert got is True, "a second Logger() blocked a message that only the first Logger printed"
+
+
+CASES = [
+    ("First time prints", lambda: _play([(1, "foo", True)])),
+    ("Repeat inside 10 seconds is blocked", lambda: _play([(1, "foo", True), (3, "foo", False), (10, "foo", False)])),
+    ("Prints again exactly 10 seconds later", lambda: _play([(1, "foo", True), (11, "foo", True)])),
+    ("Messages are tracked separately", lambda: _play([(1, "foo", True), (2, "bar", True), (8, "bar", False), (11, "foo", True), (12, "bar", True)])),
+    ("A blocked call does not restart the clock", lambda: _play([(1, "foo", True), (10, "foo", False), (11, "foo", True), (20, "foo", False), (21, "foo", True)])),
+    ("Same second, different messages", lambda: _play([(5, "a", True), (5, "b", True), (5, "a", False)])),
+    ("Two loggers do not share state", _two_loggers),
+]
+</script>
+
+<script type="text/x-python" id="tests-5">
+_T = [("A", "B", 1, 5), ("A", "B", 2, 3), ("B", "C", 4, 9), ("B", "C", 6, 7), ("A", "C", 1, 8), ("C", "A", 8, 10)]
+_LOOP = [("A", "B", 1, 2), ("B", "A", 2, 3), ("A", "B", 3, 4)]
+
+CASES = [
+    ("Changing trains beats the direct train", lambda: expect(earliest_arrival(list(_T), "A", "C", 0), 7, "earliest_arrival(trains, 'A', 'C', 0)")),
+    ("Starting later, same answer", lambda: expect(earliest_arrival(list(_T), "A", "C", 2), 7, "earliest_arrival(trains, 'A', 'C', 2)")),
+    ("Too late for every train", lambda: expect(earliest_arrival(list(_T), "A", "C", 3), None, "earliest_arrival(trains, 'A', 'C', 3)")),
+    ("Already there", lambda: expect(earliest_arrival(list(_T), "A", "A", 4), 4, "earliest_arrival(trains, 'A', 'A', 4)")),
+    ("No trains at all", lambda: expect(earliest_arrival([], "A", "B", 0), None, "earliest_arrival([], 'A', 'B', 0)")),
+    ("A same-minute change is allowed", lambda: expect(earliest_arrival([("A", "B", 1, 2), ("B", "C", 2, 3)], "A", "C", 1), 3, "earliest_arrival(two trains, 'A', 'C', 1)")),
+    ("A loop in the network, no route", lambda: expect(earliest_arrival(list(_LOOP), "A", "C", 0), None, "earliest_arrival(loop, 'A', 'C', 0)")),
+]
+</script>
+
+<script type="text/x-python" id="tests-6">
+def _valid(edges):
+    out = deletion_order(list(edges))
+    assert isinstance(out, list), f"expected a list, got {out!r}"
+    nodes = {x for e in edges for x in e}
+    assert len(out) == len(nodes) and set(out) == nodes, f"every node must appear exactly once, got {out!r}"
+    for parent, child in edges:
+        assert out.index(child) < out.index(parent), f"{parent!r} was deleted before its child {child!r}: {out!r}"
+
+
+CASES = [
+    ("One parent, one child", lambda: _valid([("a", "b")])),
+    ("Chain of snapshots with a branch", lambda: _valid([("disk", "s1"), ("s1", "d2"), ("d2", "s2"), ("disk", "s3")])),
+    ("A child with two parents", lambda: _valid([("a", "c"), ("b", "c"), ("a", "b")])),
+    ("Two separate trees", lambda: _valid([("a", "b"), ("x", "y"), ("x", "z")])),
+    ("A cycle returns []", lambda: expect(deletion_order([("a", "b"), ("b", "a")]), [], "deletion_order(two-node cycle)")),
+    ("A cycle next to a normal part returns []", lambda: expect(deletion_order([("a", "b"), ("b", "c"), ("c", "b"), ("x", "y")]), [], "deletion_order(cycle plus a tree)")),
+    ("No edges returns []", lambda: expect(deletion_order([]), [], "deletion_order([])")),
+]
+</script>
+
+<script type="text/x-python" id="tests-10">
+def _play(n, moves):
+    game = TicTacToe(n)
+    return [game.move(*m) for m in moves]
+
+
+CASES = [
+    ("Row win on the last move", lambda: expect(_play(3, [(0, 0, 1), (1, 1, 2), (0, 1, 1), (2, 2, 2), (0, 2, 1)]), [0, 0, 0, 0, 1], "results of the five moves")),
+    ("Column win for player 2", lambda: expect(_play(3, [(0, 2, 2), (0, 0, 1), (1, 2, 2), (1, 1, 1), (2, 2, 2)])[-1], 2, "last move")),
+    ("Main diagonal", lambda: expect(_play(3, [(0, 0, 2), (1, 1, 2), (2, 2, 2)])[-1], 2, "last move")),
+    ("Other diagonal", lambda: expect(_play(3, [(0, 2, 1), (1, 1, 1), (2, 0, 1)])[-1], 1, "last move")),
+    ("A mixed row is not a win", lambda: expect(_play(3, [(0, 0, 1), (0, 1, 2), (0, 2, 1)])[-1], 0, "last move")),
+    ("2 x 2 board", lambda: expect(_play(2, [(0, 0, 1), (0, 1, 2), (1, 1, 1)])[-1], 1, "last move")),
+    ("1 x 1 board wins at once", lambda: expect(_play(1, [(0, 0, 2)]), [2], "results")),
+    ("Two games do not share a board", lambda: expect((_play(3, [(0, 0, 1), (0, 1, 1)])[-1], _play(3, [(0, 2, 1)])[-1]), (0, 0), "(game one, game two)")),
+]
+</script>
+
+<script type="text/x-python" id="tests-12">
+def _check(words):
+    arr, calls = list(words), []
+
+    def is_valid(w):
+        calls.append(w)
+        return w.startswith("a")
+
+    ret = valid_first(arr, is_valid)
+    flags = [w.startswith("a") for w in arr]
+    ordered = flags == sorted(flags, reverse=True)
+    if not ordered and arr == list(words) and isinstance(ret, list):
+        raise AssertionError("the list you were given is unchanged. Rearrange it in place; a returned copy is ignored")
+    assert sorted(arr) == sorted(words), f"words were lost or repeated: {arr!r}"
+    assert ordered, f"valid words (starting with 'a') must come first: {arr!r}"
+    assert len(calls) <= len(words), f"is_valid was called {len(calls)} times for {len(words)} words"
+
+
+CASES = [
+    ("Mixed list", lambda: _check(["ad", "cat", "awe", "dog", "apple"])),
+    ("No valid words", lambda: _check(["cat", "dog"])),
+    ("All valid", lambda: _check(["a", "ab"])),
+    ("Empty list", lambda: _check([])),
+    ("One word", lambda: _check(["b"])),
+    ("Two words in the wrong order", lambda: _check(["b", "a"])),
+    ("Valid words all at the end", lambda: _check(["b", "c", "a", "a"])),
+    ("Longer list with repeats", lambda: _check(["b", "a", "b", "a", "a", "b", "c", "a", "b", "b", "a"])),
+]
+</script>
+
+<!-- ============================== Python harness that runs the checks ============================== -->
+<script type="text/x-python" id="starter-9">
+def min_rooms(meetings):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-7">
+def can_reach(grid):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-1">
+def decompress(s):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-8">
+def best_trade(prices):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-3">
+def longest_subsequence_word(s, words):
+    pass
+</script>
+
+<script type="text/x-python" id="starter-2">
+def build_board(rows, cols, mines):
+    pass
+
+
+def reveal(board, visible, r, c):
+    pass
+</script>
+
+<script type="text/x-python" id="tests-9">
+def _m(meetings, want):
+    expect(min_rooms(list(meetings)), want, f"min_rooms({meetings!r})")
+
+
+def _many():
+    expect(min_rooms([(i, i + 3) for i in range(2000)]), 3, "min_rooms(2,000 meetings, each 3 long, one starting every minute)")
+
+
+CASES = [
+    ("One long meeting over two short ones", lambda: _m([(0, 30), (5, 10), (15, 20)], 2)),
+    ("No overlap, given out of order", lambda: _m([(7, 10), (2, 4)], 1)),
+    ("Ending at 10 frees the room for a start at 10", lambda: _m([(1, 10), (10, 12)], 1)),
+    ("No meetings", lambda: _m([], 0)),
+    ("One meeting", lambda: _m([(3, 4)], 1)),
+    ("Three identical meetings", lambda: _m([(1, 5), (1, 5), (1, 5)], 3)),
+    ("Mixed lengths, out of order", lambda: _m([(5, 6), (1, 9), (2, 3), (2, 6)], 3)),
+    ("A room is reused many times", lambda: _m([(0, 100)] + [(i, i + 1) for i in range(1, 50)], 2)),
+    ("2,000 meetings", _many),
+]
+</script>
+
+<script type="text/x-python" id="tests-7">
+def _g(grid, want):
+    expect(can_reach([row[:] for row in grid]), want, f"can_reach({grid!r})")
+
+
+def _big_open():
+    expect(can_reach([["aa"] * 60 for _ in range(60)]), True, "can_reach(60 x 60 grid of 'aa')")
+
+
+def _big_shut():
+    grid = [["aa"] * 60 for _ in range(60)]
+    grid[59][59] = "za"
+    expect(can_reach(grid), False, "can_reach(60 x 60 grid of 'aa' with 'za' in the last cell)")
+
+
+CASES = [
+    ("Example grid", lambda: _g([["cat", "dog", "top"], ["xx", "yy", "pen"], ["zz", "qq", "nap"]], True)),
+    ("No way out of the first cell", lambda: _g([["cat", "dog"], ["bat", "tip"]], False)),
+    ("A single cell", lambda: _g([["solo"]], True)),
+    ("A loop on the way to the end", lambda: _g([["ab", "ba"], ["bb", "ac"]], True)),
+    ("A loop with no way out", lambda: _g([["ab", "ba"], ["xb", "cc"]], False)),
+    ("A jump can skip over cells", lambda: _g([["ab", "zz", "zz", "bc"], ["zz", "zz", "zz", "zz"], ["zz", "zz", "zz", "cd"]], True)),
+    ("The first letter must match, not any letter", lambda: _g([["ab", "xb"], ["xb", "bb"]], False)),
+    ("Large grid, every cell reachable", _big_open),
+    ("Large grid, last cell unreachable", _big_shut),
+]
+</script>
+
+<script type="text/x-python" id="tests-1">
+def _d(s, want):
+    expect(decompress(s), want, f"decompress({s!r})")
+
+
+def _long():
+    got = decompress("100[10[ab]c]")
+    assert isinstance(got, str), f"decompress('100[10[ab]c]') returned {type(got).__name__}, expected a string"
+    assert len(got) == 2100 and got.startswith("abab") and got.endswith("abc"), "decompress('100[10[ab]c]') should be 2,100 characters, starting 'abab' and ending 'abc'"
+
+
+CASES = [
+    ("One group", lambda: _d("3[ab]", "ababab")),
+    ("Groups and plain letters", lambda: _d("3[abc]4[ab]c", "abcabcabcababababc")),
+    ("A group inside a group", lambda: _d("2[3[a]b]", "aaabaaab")),
+    ("Letters on both sides of an inner group", lambda: _d("2[a2[b]c]d", "abbcabbcd")),
+    ("A count with two digits", lambda: _d("10[a]", "aaaaaaaaaa")),
+    ("No brackets at all", lambda: _d("abc", "abc")),
+    ("Empty string", lambda: _d("", "")),
+    ("A count of zero", lambda: _d("x0[abc]y", "xy")),
+    ("Empty brackets", lambda: _d("a2[]b", "ab")),
+    ("Long output", _long),
+]
+</script>
+
+<script type="text/x-python" id="tests-8">
+def _t(prices, best):
+    out = best_trade(list(prices))
+    call = f"best_trade({prices!r})"
+    if best is None:
+        assert out is None, f"{call} returned {out!r}, expected None because no trade makes a profit"
+        return
+    assert isinstance(out, (tuple, list)) and len(out) == 2, f"{call} returned {out!r}, expected a (buy_index, sell_index) pair"
+    buy, sell = out
+    assert type(buy) is int and type(sell) is int and 0 <= buy < sell < len(prices), f"{call} returned {out!r}: buy must come before sell, and both must be positions in the list"
+    got = prices[sell] - prices[buy]
+    assert got == best, f"{call} returned {out!r} for a profit of {got}, but a profit of {best} is possible"
+
+
+def _long():
+    prices = [1000 - i for i in range(500)] + [600 + i for i in range(300)] + [700] * 200
+    out = best_trade(list(prices))
+    assert out is not None and tuple(out) == (499, 799), f"best_trade(1,000 prices) returned {out!r}, expected (499, 799)"
+
+
+CASES = [
+    ("Example", lambda: _t([7, 1, 5, 3, 6, 4], 5)),
+    ("Two days", lambda: _t([1, 2], 1)),
+    ("Best buy is not the first low", lambda: _t([3, 8, 1, 4], 5)),
+    ("Two trades tie", lambda: _t([2, 4, 1, 3], 2)),
+    ("Flat, then up", lambda: _t([5, 5, 6], 1)),
+    ("Lowest price comes after the best sale", lambda: _t([9, 1, 2, 8, 0], 7)),
+    ("Prices only fall", lambda: _t([5, 4, 3], None)),
+    ("Prices never change", lambda: _t([2, 2], None)),
+    ("One day", lambda: _t([4], None)),
+    ("No days", lambda: _t([], None)),
+    ("1,000 prices", _long),
+]
+</script>
+
+<script type="text/x-python" id="tests-3">
+def _w(s, words, want):
+    expect(longest_subsequence_word(s, list(words)), want, f"longest_subsequence_word({s!r}, {words!r})")
+
+
+def _long():
+    s = "abcdefghij" * 200
+    words = ["a" * 201, "j" * 200, "ja" * 150, "ja" * 200, "abcdefghij" * 30 + "k"]
+    got = longest_subsequence_word(s, words)
+    assert got == "ja" * 150, f"with s = 'abcdefghij' * 200, expected 'ja' * 150, but got a word of length {len(got) if isinstance(got, str) else got!r}"
+
+
+CASES = [
+    ("Example", lambda: _w("abppplee", ["able", "ale", "apple", "bale", "kangaroo"], "apple")),
+    ("Letters must keep their order", lambda: _w("abc", ["d", "cb"], "")),
+    ("A letter cannot be used twice", lambda: _w("aab", ["aaa", "ab"], "ab")),
+    ("The whole of s is a word", lambda: _w("google", ["goo", "google", "gogle"], "google")),
+    ("A longer word that does not fit loses", lambda: _w("abcde", ["abcdf", "ace", "bd"], "ace")),
+    ("Empty s", lambda: _w("", ["a"], "")),
+    ("No words", lambda: _w("abc", [], "")),
+    ("Long s", _long),
+]
+</script>
+
+<script type="text/x-python" id="tests-2">
+_BOARD = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [1, 1, 1, 0, 0], [1, 9, 1, 0, 0],
+          [1, 2, 2, 1, 0], [0, 1, 9, 1, 0], [0, 1, 1, 1, 0]]
+
+
+def _board(rows, cols, mines):
+    call = f"build_board({rows}, {cols}, {mines})"
+    b = build_board(rows, cols, mines)
+    assert isinstance(b, list) and len(b) == rows and all(isinstance(x, list) and len(x) == cols for x in b), f"{call} should be a list of {rows} lists of {cols} cells"
+    got = sum(x.count(9) for x in b)
+    assert got == mines, f"{call} has {got} mines, expected {mines}"
+    assert rows == 1 or b[0] is not b[1], f"{call}: two rows are the same list object, so a change to one row changes the other"
+    for r in range(rows):
+        for c in range(cols):
+            if b[r][c] != 9:
+                near = sum(b[i][j] == 9 for i in range(max(0, r - 1), min(rows, r + 2)) for j in range(max(0, c - 1), min(cols, c + 2)))
+                assert b[r][c] == near, f"{call}: cell ({r}, {c}) holds {b[r][c]}, but {near} mines touch it"
+
+
+def _too_many():
+    try:
+        build_board(2, 2, 5)
+    except ValueError:
+        return
+    raise AssertionError("build_board(2, 2, 5) should raise ValueError: 5 mines cannot fit in 4 cells")
+
+
+def _random():
+    boards = [build_board(6, 6, 6) for _ in range(8)]
+    assert any(b != boards[0] for b in boards), "8 calls to build_board(6, 6, 6) gave the same board every time. The mines should be placed at random"
+
+
+def _fresh():
+    return [[False] * 5 for _ in range(7)]
+
+
+def _shown(visible):
+    return ["".join(str(v) if s else "-" for v, s in zip(a, b)) for a, b in zip(_BOARD, visible)]
+
+
+def _open_area():
+    visible = _fresh()
+    expect(reveal(_BOARD, visible, 0, 4), True, "reveal(board, visible, 0, 4)")
+    want = ["00000", "00000", "11100", "--100", "--210", "---10", "---10"]
+    assert _shown(visible) == want, f"after a click on (0, 4) the shown cells are {_shown(visible)}, expected {want}  ('-' is hidden)"
+
+
+def _one_number():
+    visible = _fresh()
+    expect(reveal(_BOARD, visible, 2, 0), True, "reveal(board, visible, 2, 0)")
+    count = sum(map(sum, visible))
+    assert visible[2][0] is True and count == 1, f"a click on a 1 should show that cell only, but {count} cells are shown"
+
+
+def _mine():
+    expect(reveal(_BOARD, _fresh(), 3, 1), False, "reveal(board, visible, 3, 1), which is a mine,")
+
+
+def _huge():
+    board = [[0] * 200 for _ in range(200)]
+    visible = [[False] * 200 for _ in range(200)]
+    try:
+        reveal(board, visible, 0, 0)
+    except RecursionError:
+        raise AssertionError("a 200 x 200 empty board hit Python's recursion limit. Use a queue or a stack, not recursion")
+    assert all(map(all, visible)), "a click on a 200 x 200 empty board should show every cell"
+
+
+CASES = [
+    ("Board: 5 x 5 with 4 mines", lambda: _board(5, 5, 4)),
+    ("Board: no mines", lambda: _board(3, 4, 0)),
+    ("Board: one cell, one mine", lambda: _board(1, 1, 1)),
+    ("Board: every cell is a mine", lambda: _board(3, 7, 21)),
+    ("Board: 100 x 100 with 9,999 mines", lambda: _board(100, 100, 9999)),
+    ("Board: too many mines raises ValueError", _too_many),
+    ("Board: mines are placed at random", _random),
+    ("Reveal: a 0 opens its whole area", _open_area),
+    ("Reveal: a number shows one cell", _one_number),
+    ("Reveal: a mine returns False", _mine),
+    ("Reveal: 200 x 200 empty board", _huge),
+]
+</script>
+
+<dialog class="along" id="along" aria-labelledby="a-title">
+  <header class="along-head">
+    <div>
+      <p class="eyebrow">Code along</p>
+      <h2 id="a-title"></h2>
+    </div>
+    <div class="run-row">
+      <a class="small" id="a-link" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+      <button type="button" class="btn" id="a-close">Close</button>
+    </div>
+  </header>
+  <div class="along-body">
+    <div class="along-code">
+      <p class="along-task" id="a-task" hidden></p>
+      <label class="small" for="a-editor">The starter is given, as on LeetCode: write the body while the video explains it. This pad is separate from your drill code. Tab indents, Esc leaves the box.</label>
+      <textarea id="a-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea>
+      <p class="along-now" id="a-now"></p>
+      <div class="run-row">
+        <button type="button" class="btn primary" id="a-test" disabled>Run tests</button>
+        <button type="button" class="btn" id="a-run" disabled>Run code</button>
+        <button type="button" class="btn" id="a-clear">Start over</button>
+        <span class="reason" id="a-reason" role="status"></span>
+      </div>
+      <div class="out along-out" id="a-out" aria-live="polite"></div>
+    </div>
+    <div class="along-video"><div class="player" id="a-player"></div></div>
+    <section class="along-live" id="a-live" aria-labelledby="a-live-title">
+      <h3 id="a-live-title">What your code does, line by line</h3>
+      <ul class="along-patterns" id="a-patterns" aria-label="Patterns in your code"></ul>
+      <p class="small" id="a-live-empty">Start typing. Each line gets a plain-English note as soon as Python can read it. Nothing runs until you press Run.</p>
+      <ol class="along-lines" id="a-lines"></ol>
+    </section>
+  </div>
+</dialog>
+
+<script type="text/x-python" id="harness">
+import io
+import json
+import sys
+import traceback
+
+
+def _line_in_user_code(exc):
+    line = None
+    for frame in traceback.extract_tb(exc.__traceback__):
+        if frame.filename == "<your code>":
+            line = frame.lineno
+    return line
+
+
+def _describe(exc):
+    line = _line_in_user_code(exc)
+    where = f"line {line}: " if line else ""
+    text = str(exc)
+    return f"{where}{type(exc).__name__}" + (f": {text}" if text else "")
+
+
+def run_drill(user_code, tests_code):
+    report = {"compile_error": None, "cases": [], "stdout": ""}
+    captured = io.StringIO()
+    real_stdout = sys.stdout
+    sys.stdout = captured
+    try:
+        space = {"__name__": "__main__"}
+        try:
+            exec(compile(user_code, "<your code>", "exec"), space)
+        except SyntaxError as exc:
+            report["compile_error"] = f"line {exc.lineno}: {type(exc).__name__}: {exc.msg}"
+        except Exception as exc:
+            report["compile_error"] = _describe(exc)
+        else:
+            def expect(got, want, what):
+                assert got == want and type(got) is type(want), f"{what} returned {got!r}, expected {want!r}"
+
+            space["expect"] = expect
+            exec(compile(tests_code, "<checks>", "exec"), space)
+            for name, check in space["CASES"]:
+                try:
+                    check()
+                except AssertionError as exc:
+                    report["cases"].append({"name": name, "ok": False, "why": str(exc) or "wrong answer"})
+                except Exception as exc:
+                    report["cases"].append({"name": name, "ok": False, "why": _describe(exc)})
+                else:
+                    report["cases"].append({"name": name, "ok": True, "why": ""})
+    finally:
+        sys.stdout = real_stdout
+    report["stdout"] = captured.getvalue()[-4000:]
+    return json.dumps(report)
+
+
+import ast
+
+_SCRATCH_SETUP = """
+from typing import *
+import bisect, collections, functools, heapq, itertools, math, string
+from collections import Counter, OrderedDict, defaultdict, deque
+from functools import lru_cache
+from heapq import heapify, heappop, heappush
+"""
+
+
+def run_scratch(user_code):
+    # Runs the scratch pad as written. A bare last line is shown as a value, as a notebook would.
+    report = {"error": None, "stdout": "", "value": None}
+    captured = io.StringIO()
+    real_stdout = sys.stdout
+    sys.stdout = captured
+    try:
+        space = {"__name__": "__main__"}
+        exec(_SCRATCH_SETUP, space)
+        try:
+            tree = ast.parse(user_code, "<your code>")
+            last = tree.body.pop() if tree.body and isinstance(tree.body[-1], ast.Expr) else None
+            exec(compile(tree, "<your code>", "exec"), space)
+            if last is not None:
+                value = eval(compile(ast.Expression(last.value), "<your code>", "eval"), space)
+                if value is not None:
+                    report["value"] = repr(value)[:2000]
+        except SyntaxError as exc:
+            report["error"] = f"line {exc.lineno}: {type(exc).__name__}: {exc.msg}"
+        except Exception as exc:
+            report["error"] = _describe(exc)
+    finally:
+        sys.stdout = real_stdout
+    report["stdout"] = captured.getvalue()[-8000:]
+    return json.dumps(report)
+
+
+def _short(node, limit=60):
+    try:
+        text = ast.unparse(node)
+    except Exception:
+        return "this"
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def _call_name(node):
+    if not isinstance(node, ast.Call):
+        return None, None
+    if isinstance(node.func, ast.Attribute):
+        return node.func.attr, _short(node.func.value, 30)
+    if isinstance(node.func, ast.Name):
+        return node.func.id, None
+    return None, None
+
+
+def _say_call(node, into=None):
+    name, owner = _call_name(node)
+    args = [_short(a, 40) for a in node.args]
+    first = args[0] if args else ""
+    got = f" and names it {into}" if into else ""
+    if name == "heappush" and len(args) == 2:
+        return f"Pushes {args[1]} onto the heap {args[0]}. The smallest item stays on top."
+    if name == "heappop" and args:
+        return f"Takes the smallest item off the heap {first}{got}."
+    if name == "print":
+        return f"Prints {', '.join(args) or 'an empty line'}."
+    if not owner:
+        return None
+    if name == "append":
+        return f"Adds {first} to the end of {owner}."
+    if name == "appendleft":
+        return f"Adds {first} to the front of {owner}."
+    if name == "popleft":
+        return f"Takes the oldest item out of {owner}{got}. First in, first out: a queue."
+    if name == "pop" and not args:
+        return f"Takes the last item off {owner}{got}. Last in, first out: a stack."
+    if name == "pop":
+        return f"Removes {first} from {owner}{got}."
+    if name == "add":
+        return f"Adds {first} to the set {owner}."
+    if name == "sort":
+        return f"Sorts {owner} in place. Sorting costs O(n log n)."
+    if name == "get" and into:
+        return f"Looks up {first} in {owner}{got}" + (f", or uses {args[1]} if it is missing." if len(args) > 1 else ".")
+    return None
+
+
+def _say_assign(node, targets, value):
+    target = ", ".join(_short(t, 40) for t in targets)
+    if len(targets) == 1 and isinstance(targets[0], ast.Tuple) and isinstance(value, ast.Tuple):
+        left = [_short(e, 30) for e in targets[0].elts]
+        right = [_short(e, 30) for e in value.elts]
+        if len(left) == 2 and left == right[::-1]:
+            return f"Swaps {left[0]} and {left[1]} in one step."
+        if len(left) == 2 and len(right) == 2 and right[0] == "0" and right[1].startswith("len(") and right[1].endswith("- 1"):
+            return f"Starts two pointers: {left[0]} at the front and {left[1]} at the back."
+        if len(left) == len(right):
+            return "Sets " + " and ".join(f"{a} to {b}" for a, b in zip(left, right)) + "."
+    if len(targets) == 1 and isinstance(targets[0], ast.Subscript):
+        return f"Stores {_short(value, 40)} in {_short(targets[0].value, 30)} at {_short(targets[0].slice, 30)}."
+    if isinstance(value, ast.Call):
+        said = _say_call(value, into=target)
+        if said:
+            return said
+        name, _ = _call_name(value)
+        args = [_short(a, 40) for a in value.args]
+        if name == "dict":
+            return f"Creates {target}, a dict (hash map): finding a key takes one step."
+        if name == "defaultdict":
+            return f"Creates {target}, a dict that fills in a default value for a missing key."
+        if name == "Counter":
+            return f"Creates {target}, a dict that counts how often each item appears."
+        if name == "set":
+            return f"Creates {target}, a set: asking 'have I seen this?' takes one step."
+        if name == "deque":
+            return f"Creates {target}, a queue that is fast at both ends."
+        if name == "len" and args:
+            return f"Stores the length of {args[0]} in {target}."
+        if name == "sorted" and args:
+            return f"Makes a sorted copy of {args[0]} and names it {target}. Sorting costs O(n log n)."
+        if name in ("max", "min") and len(args) == 2:
+            return f"Keeps the {'larger' if name == 'max' else 'smaller'} of {args[0]} and {args[1]} in {target}."
+    if isinstance(value, (ast.Dict, ast.DictComp)):
+        empty = isinstance(value, ast.Dict) and not value.keys
+        return f"Creates {target}, {'an empty' if empty else 'a'} dict (hash map): finding a key takes one step."
+    if isinstance(value, (ast.Set, ast.SetComp)):
+        return f"Creates {target}, a set: asking 'have I seen this?' takes one step."
+    if isinstance(value, ast.List):
+        return f"Creates {target}, an empty list." if not value.elts else f"Creates the list {target}."
+    if isinstance(value, ast.ListComp):
+        return f"Builds the list {target} in one line."
+    if isinstance(value, ast.BinOp) and isinstance(value.op, ast.FloorDiv) and _short(value.right) == "2":
+        return f"Finds the middle position and names it {target}."
+    return f"Sets {target} to {_short(value)}."
+
+
+def _say(node):
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        args = [a.arg for a in node.args.args if a.arg != "self"]
+        takes = " and ".join(args) if len(args) < 3 else ", ".join(args[:-1]) + " and " + args[-1]
+        return f"Defines the function {node.name}, which takes {takes or 'nothing'}."
+    if isinstance(node, ast.ClassDef):
+        return f"Starts the class {node.name}. LeetCode wraps each solution in a class; in a shared doc a plain function is fine."
+    if isinstance(node, (ast.Import, ast.ImportFrom)):
+        names = ", ".join(a.name for a in node.names)
+        return f"Imports {names}" + (f" from {node.module}." if isinstance(node, ast.ImportFrom) else ".")
+    if isinstance(node, ast.Assign):
+        return _say_assign(node, node.targets, node.value)
+    if isinstance(node, ast.AnnAssign):
+        return _say_assign(node, [node.target], node.value) if node.value else f"Says what type {_short(node.target)} will hold."
+    if isinstance(node, ast.AugAssign):
+        t, v = _short(node.target, 40), _short(node.value, 40)
+        if isinstance(node.op, ast.Add):
+            return f"Adds {v} to {t}."
+        if isinstance(node.op, ast.Sub):
+            return f"Takes {v} away from {t}."
+        if isinstance(node.op, ast.Mult):
+            return f"Multiplies {t} by {v}."
+        return f"Updates {t} using {v}."
+    if isinstance(node, ast.For):
+        t, it = _short(node.target, 30), node.iter
+        name, owner = _call_name(it)
+        args = [_short(a, 30) for a in it.args] if isinstance(it, ast.Call) else []
+        if name == "range" and len(args) == 1:
+            inner, _ = _call_name(it.args[0])
+            if inner == "len" and it.args[0].args:
+                return f"Loops over every position in {_short(it.args[0].args[0], 30)}, calling the position {t}."
+            return f"Repeats {args[0]} times, counting {t} up from 0."
+        if name == "range" and len(args) >= 2:
+            return f"Counts {t} from {args[0]} up to, but not including, {args[1]}" + (f", in steps of {args[2]}." if len(args) > 2 else ".")
+        if name == "enumerate" and args:
+            return f"Loops over {args[0]}, giving the position and the item together as {t}."
+        if name == "items" and owner:
+            return f"Loops over every key and value in {owner}, as {t}."
+        if isinstance(it, (ast.Tuple, ast.List)) and len(it.elts) >= 2:
+            return f"Tries each of the {len(it.elts)} options in turn, as {t}."
+        return f"Loops over each item in {_short(it, 40)}, calling it {t}."
+    if isinstance(node, ast.While):
+        if isinstance(node.test, ast.Name):
+            return f"Repeats until {node.test.id} is empty."
+        if isinstance(node.test, ast.Constant) and node.test.value is True:
+            return "Repeats until a break or a return stops it."
+        return f"Repeats while {_short(node.test)}."
+    if isinstance(node, ast.If):
+        test = node.test
+        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Name):
+            return f"Checks whether {test.operand.id} is empty or false."
+        if isinstance(test, ast.Compare) and len(test.ops) == 1:
+            left, right = _short(test.left, 40), _short(test.comparators[0], 40)
+            if isinstance(test.ops[0], ast.In):
+                return f"Checks whether {left} is in {right}."
+            if isinstance(test.ops[0], ast.NotIn):
+                return f"Checks whether {left} is missing from {right}."
+            if isinstance(test.ops[0], ast.Eq):
+                return f"Checks whether {left} equals {right}."
+        return f"Checks whether {_short(test)}."
+    if isinstance(node, ast.Return):
+        return f"Returns {_short(node.value)} and leaves the function." if node.value is not None else "Leaves the function without a value."
+    if isinstance(node, ast.Expr):
+        if isinstance(node.value, ast.Call):
+            return _say_call(node.value) or f"Calls {_short(node.value)}."
+        if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
+            return "A note for the reader. Python skips it."
+        return f"Works out {_short(node.value)}. Run shows its value if this is the last line."
+    if isinstance(node, ast.Continue):
+        return "Skips straight to the next turn of the loop."
+    if isinstance(node, ast.Break):
+        return "Leaves the loop now."
+    if isinstance(node, ast.Pass):
+        return "A placeholder: nothing happens here yet."
+    if isinstance(node, (ast.Nonlocal, ast.Global)):
+        return f"Lets this function change {', '.join(node.names)} from outside it."
+    if isinstance(node, ast.Delete):
+        return f"Removes {', '.join(_short(t, 30) for t in node.targets)}."
+    if isinstance(node, ast.Raise):
+        return "Stops with an error."
+    if isinstance(node, ast.Try):
+        return "Tries the lines below and catches an error if one happens."
+    if isinstance(node, ast.With):
+        return "Opens something for the lines below and closes it afterwards."
+    return None
+
+
+def _walk(body, notes, elif_of=None):
+    for node in body:
+        text = _say(node)
+        if text and elif_of is not None and isinstance(node, ast.If) and len(body) == 1 and node.col_offset == elif_of.col_offset:
+            text = "Otherwise, " + text[0].lower() + text[1:]
+        if text:
+            notes.setdefault(node.lineno, text)
+        for field in ("body", "orelse", "finalbody"):
+            child = getattr(node, field, None)
+            if isinstance(child, list):
+                _walk(child, notes, node if field == "orelse" and isinstance(node, ast.If) else None)
+        for handler in getattr(node, "handlers", []):
+            _walk(handler.body, notes)
+
+
+def _patterns(tree):
+    nodes = list(ast.walk(tree))
+    calls = {_call_name(n)[0] for n in nodes if isinstance(n, ast.Call)}
+    found = []
+    keyed = any(isinstance(n, (ast.Dict, ast.DictComp, ast.Set, ast.SetComp)) for n in nodes) or calls & {"dict", "defaultdict", "Counter", "set"}
+    asked = any(isinstance(n, ast.Compare) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops) for n in nodes)
+    if keyed and asked:
+        found.append("Hash map or set look-up: remember what you have seen and find it again in one step. Usually O(n) time and O(n) space.")
+    if "popleft" in calls:
+        found.append("Queue, first in first out: this is breadth-first search. Each cell or node is handled once.")
+    if calls & {"heappush", "heappop"}:
+        found.append("Heap: it always hands back the smallest item next, and each push or pop costs O(log n). Dijkstra works this way.")
+    bare_pop = any(isinstance(n, ast.Call) and _call_name(n)[0] == "pop" and not n.args and _call_name(n)[1] for n in nodes)
+    if bare_pop and "append" in calls and "popleft" not in calls:
+        found.append("Stack, last in first out: the most recent item is handled first.")
+    halving = False
+    inward = False
+    for loop in (n for n in nodes if isinstance(n, ast.While)):
+        inside = list(ast.walk(loop))
+        if any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.FloorDiv) and _short(n.right) == "2" for n in inside):
+            halving = True
+        up = {_short(n.target) for n in inside if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Add)}
+        down = {_short(n.target) for n in inside if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Sub)}
+        if up and down and up != down:
+            inward = True
+    if halving:
+        found.append("Binary search: the range halves on every turn, so it takes O(log n) steps.")
+    elif inward:
+        found.append("Two pointers moving toward each other: one pass, O(n) time and no extra space.")
+    for fn in (n for n in nodes if isinstance(n, ast.FunctionDef)):
+        for n in ast.walk(fn):
+            name, owner = _call_name(n)
+            if name == fn.name and owner in (None, "self"):
+                found.append(f"Recursion: {fn.name} calls itself. Say the stopping case out loud.")
+                break
+        else:
+            continue
+        break
+    if calls & {"sort", "sorted"}:
+        found.append("Sorting first: that step alone costs O(n log n).")
+    if not found:
+        for loop in (n for n in nodes if isinstance(n, ast.For)):
+            inner = [n for n in ast.walk(loop) if isinstance(n, ast.For) and n is not loop and not isinstance(n.iter, (ast.Tuple, ast.List))]
+            if inner:
+                found.append("A loop inside a loop: check whether that makes it O(n²), and whether a dict could remove the inner one.")
+                break
+    return found[:4]
+
+
+def explain_code(code):
+    # Reads the scratch pad without running it: a plain-English note per line, plus the patterns it can see.
+    out = {"error": None, "notes": {}, "patterns": []}
+    lines = code[:20000].split("\n")
+    tree = None
+    stand_in = 0
+    try:
+        tree = ast.parse("\n".join(lines))
+    except SyntaxError as exc:
+        bad = min(exc.lineno or len(lines), len(lines))
+        text = exc.msg or "not finished"
+        # "soft" means a block is only waiting for its body, as in a fresh starter. That is not a mistake.
+        out["error"] = {"line": bad, "text": text, "soft": text.startswith("expected an indented block")}
+        for cut in range(bad, max(0, bad - 15), -1):
+            part = lines[:cut]
+            while part and not part[-1].strip():
+                part.pop()
+            if not part:
+                break
+            stand_in = 0
+            if part[-1].rstrip().endswith(":"):
+                indent = len(part[-1]) - len(part[-1].lstrip())
+                part = part + [" " * (indent + 4) + "pass"]
+                stand_in = len(part)
+            try:
+                tree = ast.parse("\n".join(part))
+                break
+            except SyntaxError:
+                stand_in = 0
+                continue
+    except Exception:
+        return json.dumps(out)
+    if tree is not None:
+        notes = {}
+        _walk(tree.body, notes)
+        if out["error"] and stand_in:
+            notes.pop(stand_in, None)
+        for number, text in enumerate(lines, 1):
+            if text.strip() == "else:":
+                notes.setdefault(number, "Otherwise: these lines run when the check above did not hold.")
+        out["notes"] = {str(k): v for k, v in sorted(notes.items()) if k <= len(lines)}
+        out["patterns"] = _patterns(tree)
+    return json.dumps(out)
+
+
+def run_cases(user_code, cases_json, setup=""):
+    # LeetCode-style tests for the code-along pad. Each case is data: a call, the value expected, and how to compare.
+    report = {"compile_error": None, "cases": [], "stdout": ""}
+    cases = json.loads(cases_json)
+    captured = io.StringIO()
+    real_stdout = sys.stdout
+    sys.stdout = captured
+    try:
+        space = {"__name__": "__main__"}
+        if setup:
+            exec(setup, space)
+        try:
+            exec(compile(user_code, "<your code>", "exec"), space)
+        except SyntaxError as exc:
+            report["compile_error"] = f"line {exc.lineno}: {type(exc).__name__}: {exc.msg}"
+        except Exception as exc:
+            report["compile_error"] = _describe(exc)
+        else:
+            for case in cases:
+                name = case.get("name") or case["call"]
+                try:
+                    room = dict(space)
+                    if case.get("pre"):
+                        exec(case["pre"], room)
+                    want = eval(case["want"], room)
+                    got = eval(case["call"], room)
+                    if case.get("see"):
+                        got = eval(case["see"], room)
+                except Exception as exc:
+                    report["cases"].append({"name": name, "ok": False, "why": _describe(exc)})
+                    continue
+                try:
+                    kind = case.get("check", "equal")
+                    if kind == "unordered":
+                        ok = sorted(got) == sorted(want)
+                    elif kind == "triples":
+                        ok = sorted(sorted(t) for t in got) == sorted(sorted(t) for t in want)
+                    else:
+                        ok = got == want
+                except Exception:
+                    ok = False
+                said = f"{case['see']} is now {got!r}" if case.get("see") else f"returned {got!r}"
+                report["cases"].append({"name": name, "ok": bool(ok), "why": "" if ok else f"{said}, expected {want!r}"})
+    finally:
+        sys.stdout = real_stdout
+    report["stdout"] = captured.getvalue()[-4000:]
+    return json.dumps(report)
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const PY_BASE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+  const RUN_LIMIT_MS = 10000;
+  const STORE_KEY = "round1-drills.v1";
+  // The 45-minute plan from the prep note: clarify, approach, code, trace, complexity. Scaled to each timer.
+  const PHASES = [["Clarify", 5], ["Approach", 7], ["Code", 18], ["Trace by hand", 8], ["Complexity and tests", 7]];
+  const yt = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+
+  const DRILLS = [
+    {
+      id: "11", lab: "flood", when: "3:30 PM", title: "Islands, then lakes", minutes: 30,
+      source: "Reported by an L4 candidate in Oct 2026 who had your format: one coding interview and one behavioral.",
+      video: { title: "Number of Islands, breadth-first search, LeetCode 200 (Python)", url: "https://www.youtube.com/watch?v=81qgDPMgxpo", more: yt("number of islands leetcode 200 python bfs") },
+      note: "This video solves part 1 on a sibling problem. Part 2 is yours.",
+      watch: ["The moment a cell is marked as visited", "Where the island count goes up"],
+      adds: "Your drill adds lakes: water that can't reach the edge. The video does not cover that.",
+      follow: "Say the time and space cost of both parts. Then: what breaks first on a 10,000 x 10,000 map, and what would you change?"
+    },
+    {
+      id: "4", lab: "lastseen", when: "8:45 PM", title: "Log throttle", minutes: 30,
+      source: "Reported by two candidates in the December 2026 roundup, both with a memory follow-up.",
+      video: { title: "Contains Duplicate II, LeetCode 219 (Python)", url: "https://www.youtube.com/watch?v=ypn0aZ0nrL4", more: yt("contains duplicate ii leetcode 219 python") },
+      note: "A sibling problem: has this value been seen within the last k positions?",
+      watch: ["What the dictionary stores for each value", "What happens when the same value shows up again"],
+      adds: "Your drill swaps positions for timestamps and wraps it in a class.",
+      follow: "Millions of different messages arrive. How do you stop memory growing forever?"
+    },
+    {
+      id: "5", lab: "dijkstra", when: "4:35 PM", title: "Earliest train", minutes: 30,
+      source: "From a US L4 candidate who got an offer: a train schedule solved with Dijkstra.",
+      video: { title: "Network Delay Time and Path with Maximum Probability using Dijkstra, LeetCode 743 and 1514", url: "https://www.youtube.com/watch?v=OHJpOGa_L34", more: yt("network delay time leetcode 743 python dijkstra") },
+      note: "Dijkstra on a sibling problem. Write the template from memory first, then watch.",
+      watch: ["What goes on the heap", "The moment a node's answer is final"],
+      adds: "Your drill has trains that leave at fixed times, so an edge is only usable if you are there in time.",
+      follow: "Return the list of trains you took, not only the arrival time."
+    },
+    {
+      id: "6", lab: "topo", when: "If time", title: "Deletion order", minutes: 30,
+      source: "Reported more than once, with a batches follow-up. A US L4 report from 2026 also describes a task-dependency graph with follow-ups on cycles.",
+      video: { title: "Course Schedule, topological sorting with Kahn's algorithm, LeetCode 207", url: "https://www.youtube.com/watch?v=AzA6gS67ijg", more: yt("course schedule ii leetcode 210 python topological sort") },
+      note: "Topological sort on a sibling problem.",
+      watch: ["What the in-degree count means", "How a cycle shows up at the end"],
+      adds: "Your drill wants children before parents, and the order itself, not only yes or no.",
+      follow: "Now delete in batches. Everything that can be deleted at the same moment goes in one batch. Return the list of batches."
+    },
+    {
+      id: "10", when: "7:45 PM, mock", title: "Tic-Tac-Toe", minutes: 45,
+      source: "Reported for Software Engineer III in Pittsburgh and twice in Singapore in 2026. This is your 5:00 PM mock.",
+      video: { title: "Valid Sudoku, LeetCode 36 (Python), by NeetCode", url: "https://www.youtube.com/watch?v=TjFXEUCMqI8", more: yt("valid sudoku leetcode 36 python") },
+      note: "This is the mock, so do it unseen. Skip the video until you have finished, then watch it as review.",
+      watch: ["What is stored for each row, column and box", "How that avoids scanning the board again"],
+      adds: "Your drill is a class that answers after every move.",
+      follow: "Make move() O(1), with no scanning of the board. If yours already is, say why and how much memory it uses."
+    },
+    {
+      id: "12", lab: "partition", when: "If time", title: "Valid strings first", minutes: 20,
+      source: "Reported by an L4 candidate in Mar 2026, also with one coding and one behavioral interview.",
+      video: { title: "Sort Colors, LeetCode 75, visually explained (Python)", url: "https://www.youtube.com/watch?v=ArrzN7ZJlWQ", more: yt("sort colors leetcode 75 python two pointers") },
+      note: "In-place partitioning with pointers, on a sibling problem.",
+      watch: ["What each pointer's region means", "Exactly when a swap happens"],
+      adds: "Your drill has only two groups, and the test for each word is a function you may call once.",
+      follow: "What is the largest number of writes your version can make for n words? Can you get that down?"
+    },
+    {
+      id: "9", extra: true, when: "Extra", title: "Meeting rooms", minutes: 25,
+      source: "Scheduling questions were the most reported topic in the candidate reports.",
+      video: { title: "Merge Intervals, sorting, LeetCode 56, by NeetCode", url: "https://www.youtube.com/watch?v=44H3cEC2fFM", more: yt("merge intervals leetcode 56 python") },
+      note: "A sibling problem: intervals handled in order of start time.",
+      watch: ["Why the intervals are sorted first", "What is compared when the next interval arrives"],
+      adds: "Your drill counts rooms. Think about what you need to know about the meetings that are still running.",
+      follow: "Also return which room each meeting gets."
+    },
+    {
+      id: "7", extra: true, lab: "flood", when: "Extra", title: "Word grid", minutes: 30,
+      source: "Reported by an L4 candidate in Nov 2026.",
+      video: { title: "Number of Islands, breadth-first search, LeetCode 200 (Python)", url: "https://www.youtube.com/watch?v=81qgDPMgxpo", more: yt("breadth first search grid python interview") },
+      note: "A sibling problem: breadth-first search over the cells of a grid.",
+      watch: ["What goes into the queue", "How a cell is kept from being visited twice"],
+      adds: "In your drill a cell's neighbours are not the four cells beside it. Work out what they are.",
+      follow: "What does your version cost per cell? How could you avoid scanning whole rows and columns again and again?"
+    },
+    {
+      id: "1", extra: true, lab: "brackets", when: "Extra", title: "Decompress", minutes: 30,
+      source: "A Google sample question.",
+      video: { title: "Valid Parentheses, stack, LeetCode 20 (Python), by NeetCode", url: "https://www.youtube.com/watch?v=WTzjTskDFMg", more: yt("stack nested brackets python interview") },
+      note: "A sibling problem: the stack remembers what is still open.",
+      watch: ["What gets pushed, and when", "What the top of the stack means at any moment"],
+      adds: "Your drill has counts and groups inside groups, so decide what each stack entry needs to hold.",
+      follow: "How do you avoid copying the same substrings again and again?"
+    },
+    {
+      id: "8", extra: true, lab: "stock", when: "Extra", title: "Best trade", minutes: 20,
+      source: "Reported by an L4 candidate in Nov 2026.",
+      video: { title: "Best Time to Buy and Sell Stock, LeetCode 121 (Python), by NeetCode", url: "https://www.youtube.com/watch?v=1pkOgXD63yU", more: yt("best time to buy and sell stock leetcode 121 python") },
+      note: "A sibling problem that returns the profit only.",
+      watch: ["What is remembered from the days already seen", "When that memory is updated"],
+      adds: "Your drill returns the two days, not the profit, and None when no trade pays.",
+      follow: "What changes if you may buy and sell as many times as you like?"
+    },
+    {
+      id: "3", extra: true, lab: "pairsorted", when: "Extra", title: "Longest word", minutes: 20,
+      source: "A Google sample question.",
+      video: { title: "Is Subsequence, LeetCode 392, by NeetCode", url: "https://www.youtube.com/watch?v=99RVfqklbCE", more: yt("is subsequence leetcode 392 python") },
+      note: "A sibling problem: checking one word against one string.",
+      watch: ["Which pointer moves on every step, and which only sometimes", "The condition that means the whole word was found"],
+      adds: "Your drill has many words and wants the longest one that fits.",
+      follow: "s is huge and there are many short words. How do you beat checking every word against all of s?"
+    },
+    {
+      id: "2", extra: true, lab: "flood", when: "Extra", title: "Minesweeper", minutes: 45,
+      source: "A Google sample question, in two parts.",
+      video: { title: "Number of Islands, breadth-first search, LeetCode 200 (Python)", url: "https://www.youtube.com/watch?v=81qgDPMgxpo", more: yt("flood fill grid python interview") },
+      note: "A sibling problem: spreading out from one cell on a grid.",
+      watch: ["How the neighbours of a cell are listed", "When a cell is marked, so it is never opened twice"],
+      adds: "Your drill has 8 neighbours, not 4, and the spread stops at cells that are not 0.",
+      follow: "Why is \"pick a random cell, retry if it is taken\" a bad way to place 9,999 mines on a 100 x 100 board?"
+    }
+  ];
+  /* Shown in study order, then the extra drills. */
+  const ORDER = ["11", "5", "10", "4", "6", "12", "9", "7", "1", "8", "3", "2"];
+  DRILLS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+
+  const state = { sel: "11", mode: "interview", look: "light", code: {}, status: {}, watched: {}, traced: {}, timer: {} };
+  const reports = {};      // drill id -> last report, kept for this visit only
+  const revealed = {};     // drill id -> follow-up shown by hand
+  let worker = null, py = "loading", pyNote = "", wasReady = false;
+  let mainPy = null, loadTimer = 0;   // mainPy: Python on the page itself, used only when the worker cannot load it
+  let busy = false, runSeq = 0, runDrill = "", killer = 0, saveTimer = 0, wipeArmed = 0;
+  const ALONG_KEY = "round1-along.v1";
+  const ALONG_STARTER = [
+    "# Scratch pad. Type what the video writes; each line is explained as you go.",
+    "# List, Optional, deque, defaultdict, Counter and heapq are ready to use here.",
+    "# Run shows the value of the last line, so finish with a call, for example:",
+    "# Solution().twoSum([2, 7, 11, 15], 9)",
+    "", ""
+  ].join("\n");
+  // The LeetCode problem each video solves: the starter you get and the cases Run tests checks. No solutions are stored here.
+  const PROBLEMS = {
+   "KLlXCFG5TnA": {
+    "name": "Two Sum",
+    "num": 1,
+    "task": "Return the positions of the two numbers that add up to target.",
+    "starter": "# Two Sum (LeetCode 1)\n# Return the positions of the two numbers that add up to target.\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        ",
+    "cases": [
+     {
+      "call": "Solution().twoSum([2, 7, 11, 15], 9)",
+      "want": "[0, 1]",
+      "check": "unordered"
+     },
+     {
+      "call": "Solution().twoSum([3, 2, 4], 6)",
+      "want": "[1, 2]",
+      "check": "unordered"
+     },
+     {
+      "call": "Solution().twoSum([3, 3], 6)",
+      "want": "[0, 1]",
+      "check": "unordered"
+     }
+    ]
+   },
+   "cQ1Oz4ckceM": {
+    "name": "Two Sum II",
+    "num": 167,
+    "task": "The list is sorted. Return the two positions, counting from 1, that add up to target.",
+    "starter": "# Two Sum II (LeetCode 167)\n# The list is sorted. Return the two positions, counting from 1, that add up to target.\nclass Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        ",
+    "cases": [
+     {
+      "call": "Solution().twoSum([2, 7, 11, 15], 9)",
+      "want": "[1, 2]"
+     },
+     {
+      "call": "Solution().twoSum([2, 3, 4], 6)",
+      "want": "[1, 3]"
+     },
+     {
+      "call": "Solution().twoSum([-1, 0], -1)",
+      "want": "[1, 2]"
+     }
+    ]
+   },
+   "jzZsG8n2R9A": {
+    "name": "3Sum",
+    "num": 15,
+    "task": "Return every different set of three numbers that adds up to 0.",
+    "starter": "# 3Sum (LeetCode 15)\n# Return every different set of three numbers that adds up to 0.\nclass Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        ",
+    "cases": [
+     {
+      "call": "Solution().threeSum([-1, 0, 1, 2, -1, -4])",
+      "want": "[[-1, -1, 2], [-1, 0, 1]]",
+      "check": "triples"
+     },
+     {
+      "call": "Solution().threeSum([0, 1, 1])",
+      "want": "[]",
+      "check": "triples"
+     },
+     {
+      "call": "Solution().threeSum([0, 0, 0])",
+      "want": "[[0, 0, 0]]",
+      "check": "triples"
+     },
+     {
+      "call": "Solution().threeSum([-2, 0, 0, 2, 2])",
+      "want": "[[-2, 0, 2]]",
+      "check": "triples"
+     }
+    ]
+   },
+   "WTzjTskDFMg": {
+    "name": "Valid Parentheses",
+    "num": 20,
+    "task": "Return True if every bracket is closed by the right kind, in the right order.",
+    "starter": "# Valid Parentheses (LeetCode 20)\n# Return True if every bracket is closed by the right kind, in the right order.\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        ",
+    "cases": [
+     {
+      "call": "Solution().isValid(\"()\")",
+      "want": "True"
+     },
+     {
+      "call": "Solution().isValid(\"()[]{}\")",
+      "want": "True"
+     },
+     {
+      "call": "Solution().isValid(\"(]\")",
+      "want": "False"
+     },
+     {
+      "call": "Solution().isValid(\"([])\")",
+      "want": "True"
+     },
+     {
+      "call": "Solution().isValid(\"]\")",
+      "want": "False"
+     },
+     {
+      "call": "Solution().isValid(\"((\")",
+      "want": "False"
+     }
+    ]
+   },
+   "1pkOgXD63yU": {
+    "name": "Best Time to Buy and Sell Stock",
+    "num": 121,
+    "task": "Buy on one day and sell on a later day. Return the most profit, or 0.",
+    "starter": "# Best Time to Buy and Sell Stock (LeetCode 121)\n# Buy on one day and sell on a later day. Return the most profit, or 0.\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        ",
+    "cases": [
+     {
+      "call": "Solution().maxProfit([7, 1, 5, 3, 6, 4])",
+      "want": "5"
+     },
+     {
+      "call": "Solution().maxProfit([7, 6, 4, 3, 1])",
+      "want": "0"
+     },
+     {
+      "call": "Solution().maxProfit([1])",
+      "want": "0"
+     },
+     {
+      "call": "Solution().maxProfit([2, 4, 1])",
+      "want": "2"
+     }
+    ]
+   },
+   "wiGpQwVHdE0": {
+    "name": "Longest Substring Without Repeating Characters",
+    "num": 3,
+    "task": "Return the length of the longest stretch with no repeated character.",
+    "starter": "# Longest Substring Without Repeating Characters (LeetCode 3)\n# Return the length of the longest stretch with no repeated character.\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        ",
+    "cases": [
+     {
+      "call": "Solution().lengthOfLongestSubstring(\"abcabcbb\")",
+      "want": "3"
+     },
+     {
+      "call": "Solution().lengthOfLongestSubstring(\"bbbbb\")",
+      "want": "1"
+     },
+     {
+      "call": "Solution().lengthOfLongestSubstring(\"pwwkew\")",
+      "want": "3"
+     },
+     {
+      "call": "Solution().lengthOfLongestSubstring(\"\")",
+      "want": "0"
+     },
+     {
+      "call": "Solution().lengthOfLongestSubstring(\"abba\")",
+      "want": "2"
+     }
+    ]
+   },
+   "s4DPM8ct1pI": {
+    "name": "Binary Search",
+    "num": 704,
+    "task": "The list is sorted. Return the position of target, or -1.",
+    "starter": "# Binary Search (LeetCode 704)\n# The list is sorted. Return the position of target, or -1.\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        ",
+    "cases": [
+     {
+      "call": "Solution().search([-1, 0, 3, 5, 9, 12], 9)",
+      "want": "4"
+     },
+     {
+      "call": "Solution().search([-1, 0, 3, 5, 9, 12], 2)",
+      "want": "-1"
+     },
+     {
+      "call": "Solution().search([5], 5)",
+      "want": "0"
+     },
+     {
+      "call": "Solution().search([1, 3], 3)",
+      "want": "1"
+     }
+    ]
+   },
+   "ypn0aZ0nrL4": {
+    "name": "Contains Duplicate II",
+    "num": 219,
+    "task": "Return True if the same value appears twice at most k positions apart.",
+    "starter": "# Contains Duplicate II (LeetCode 219)\n# Return True if the same value appears twice at most k positions apart.\nclass Solution:\n    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:\n        ",
+    "cases": [
+     {
+      "call": "Solution().containsNearbyDuplicate([1, 2, 3, 1], 3)",
+      "want": "True"
+     },
+     {
+      "call": "Solution().containsNearbyDuplicate([1, 0, 1, 1], 1)",
+      "want": "True"
+     },
+     {
+      "call": "Solution().containsNearbyDuplicate([1, 2, 3, 1, 2, 3], 2)",
+      "want": "False"
+     }
+    ]
+   },
+   "ArrzN7ZJlWQ": {
+    "name": "Sort Colors",
+    "num": 75,
+    "task": "Sort the 0s, 1s and 2s in place. Return nothing.",
+    "starter": "# Sort Colors (LeetCode 75)\n# Sort the 0s, 1s and 2s in place. Return nothing.\nclass Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        ",
+    "cases": [
+     {
+      "call": "Solution().sortColors(nums)",
+      "want": "[0, 0, 1, 1, 2, 2]",
+      "pre": "nums = [2, 0, 2, 1, 1, 0]",
+      "see": "nums",
+      "name": "nums = [2, 0, 2, 1, 1, 0], then sortColors(nums)"
+     },
+     {
+      "call": "Solution().sortColors(nums)",
+      "want": "[0, 1, 2]",
+      "pre": "nums = [2, 0, 1]",
+      "see": "nums",
+      "name": "nums = [2, 0, 1], then sortColors(nums)"
+     },
+     {
+      "call": "Solution().sortColors(nums)",
+      "want": "[0]",
+      "pre": "nums = [0]",
+      "see": "nums",
+      "name": "nums = [0], then sortColors(nums)"
+     },
+     {
+      "call": "Solution().sortColors(nums)",
+      "want": "[0, 0, 1, 2]",
+      "pre": "nums = [1, 2, 0, 0]",
+      "see": "nums",
+      "name": "nums = [1, 2, 0, 0], then sortColors(nums)"
+     }
+    ]
+   },
+   "81qgDPMgxpo": {
+    "name": "Number of Islands",
+    "num": 200,
+    "task": "Count the groups of \"1\" cells joined up, down, left or right.",
+    "starter": "# Number of Islands (LeetCode 200)\n# Count the groups of \"1\" cells joined up, down, left or right.\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        ",
+    "cases": [
+     {
+      "call": "Solution().numIslands(grid)",
+      "want": "1",
+      "pre": "grid = [[\"1\",\"1\",\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"0\",\"0\"]]",
+      "name": "Example 1: one large island"
+     },
+     {
+      "call": "Solution().numIslands(grid)",
+      "want": "3",
+      "pre": "grid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]",
+      "name": "Example 2: three islands"
+     },
+     {
+      "call": "Solution().numIslands([[\"0\"]])",
+      "want": "0"
+     },
+     {
+      "call": "Solution().numIslands([[\"1\", \"0\", \"1\"]])",
+      "want": "2"
+     }
+    ]
+   },
+   "OHJpOGa_L34": {
+    "name": "Network Delay Time",
+    "num": 743,
+    "task": "times holds [from, to, cost]. Return how long a signal from node k takes to reach all n nodes, or -1.",
+    "starter": "# Network Delay Time (LeetCode 743)\n# times holds [from, to, cost]. Return how long a signal from node k takes to reach all n nodes, or -1.\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        ",
+    "cases": [
+     {
+      "call": "Solution().networkDelayTime([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2)",
+      "want": "2"
+     },
+     {
+      "call": "Solution().networkDelayTime([[1, 2, 1]], 2, 1)",
+      "want": "1"
+     },
+     {
+      "call": "Solution().networkDelayTime([[1, 2, 1]], 2, 2)",
+      "want": "-1"
+     },
+     {
+      "call": "Solution().networkDelayTime([[1, 2, 5], [1, 3, 1], [3, 2, 1]], 3, 1)",
+      "want": "2"
+     }
+    ]
+   },
+   "AzA6gS67ijg": {
+    "name": "Course Schedule",
+    "num": 207,
+    "task": "[a, b] means b must be taken before a. Return True if every course can be finished.",
+    "starter": "# Course Schedule (LeetCode 207)\n# [a, b] means b must be taken before a. Return True if every course can be finished.\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        ",
+    "cases": [
+     {
+      "call": "Solution().canFinish(2, [[1, 0]])",
+      "want": "True"
+     },
+     {
+      "call": "Solution().canFinish(2, [[1, 0], [0, 1]])",
+      "want": "False"
+     },
+     {
+      "call": "Solution().canFinish(4, [[1, 0], [2, 1], [3, 2]])",
+      "want": "True"
+     },
+     {
+      "call": "Solution().canFinish(3, [[0, 1], [1, 2], [2, 0]])",
+      "want": "False"
+     },
+     {
+      "call": "Solution().canFinish(1, [])",
+      "want": "True"
+     }
+    ]
+   },
+   "TjFXEUCMqI8": {
+    "name": "Valid Sudoku",
+    "num": 36,
+    "task": "Return True if no digit repeats in any row, column or 3 x 3 box. \".\" is an empty cell.",
+    "starter": "# Valid Sudoku (LeetCode 36)\n# Return True if no digit repeats in any row, column or 3 x 3 box. \".\" is an empty cell.\nclass Solution:\n    def isValidSudoku(self, board: List[List[str]]) -> bool:\n        ",
+    "cases": [
+     {
+      "call": "Solution().isValidSudoku(board)",
+      "want": "True",
+      "pre": "board = [list(r) for r in ['53..7....', '6..195...', '.98....6.', '8...6...3', '4..8.3..1', '7...2...6', '.6....28.', '...419..5', '....8..79']]",
+      "name": "Example 1: a valid board"
+     },
+     {
+      "call": "Solution().isValidSudoku(board)",
+      "want": "False",
+      "pre": "board = [list(r) for r in ['83..7....', '6..195...', '.98....6.', '8...6...3', '4..8.3..1', '7...2...6', '.6....28.', '...419..5', '....8..79']]",
+      "name": "Example 2: two 8s in the first column"
+     },
+     {
+      "call": "Solution().isValidSudoku(board)",
+      "want": "True",
+      "pre": "board = [list(r) for r in ['.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........', '.........']]",
+      "name": "An empty board"
+     },
+     {
+      "call": "Solution().isValidSudoku(board)",
+      "want": "False",
+      "pre": "board = [list(r) for r in ['1........', '.1.......', '.........', '.........', '.........', '.........', '.........', '.........', '.........']]",
+      "name": "Two 1s in one box, in different rows and columns"
+     }
+    ]
+   },
+   "99RVfqklbCE": {
+    "name": "Is Subsequence",
+    "num": 392,
+    "task": "Return True if s can be made from t by deleting characters without reordering.",
+    "starter": "# Is Subsequence (LeetCode 392)\n# Return True if s can be made from t by deleting characters without reordering.\nclass Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:\n        ",
+    "cases": [
+     {
+      "call": "Solution().isSubsequence(\"abc\", \"ahbgdc\")",
+      "want": "True"
+     },
+     {
+      "call": "Solution().isSubsequence(\"axc\", \"ahbgdc\")",
+      "want": "False"
+     },
+     {
+      "call": "Solution().isSubsequence(\"\", \"abc\")",
+      "want": "True"
+     },
+     {
+      "call": "Solution().isSubsequence(\"abc\", \"\")",
+      "want": "False"
+     },
+     {
+      "call": "Solution().isSubsequence(\"aab\", \"ab\")",
+      "want": "False"
+     }
+    ]
+   },
+   "44H3cEC2fFM": {
+    "name": "Merge Intervals",
+    "num": 56,
+    "task": "Merge every pair of intervals that overlap and return what is left.",
+    "starter": "# Merge Intervals (LeetCode 56)\n# Merge every pair of intervals that overlap and return what is left.\nclass Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        ",
+    "cases": [
+     {
+      "call": "Solution().merge([[1, 3], [2, 6], [8, 10], [15, 18]])",
+      "want": "[[1, 6], [8, 10], [15, 18]]",
+      "check": "unordered"
+     },
+     {
+      "call": "Solution().merge([[1, 4], [4, 5]])",
+      "want": "[[1, 5]]",
+      "check": "unordered"
+     },
+     {
+      "call": "Solution().merge([[1, 4], [0, 4]])",
+      "want": "[[0, 4]]",
+      "check": "unordered"
+     },
+     {
+      "call": "Solution().merge([[1, 4], [2, 3]])",
+      "want": "[[1, 4]]",
+      "check": "unordered"
+     }
+    ]
+   }
+  };
+  const scratchReports = {};
+  let scratch = {}, alongVideo = null, scratchSeq = 0, scratchRunning = false, scratchFor = "";
+  let explainSeq = 0, explainTimer = 0, explained = null, alongSaveTimer = 0, clearArmed = 0, escAt = 0;
+
+  // ---------- state ----------
+  function merge(d) {
+    if (!d || typeof d !== "object") return;
+    for (const k of Object.keys(state)) {
+      if (d[k] !== undefined && d[k] !== null && typeof d[k] === typeof state[k]) state[k] = d[k];
+    }
+    if (!DRILLS.some((x) => x.id === state.sel)) state.sel = DRILLS[0].id;
+    if (state.mode !== "practice") state.mode = "interview";
+    if (state.look !== "dark") state.look = "light";
+  }
+  function applyLook() {
+    document.documentElement.setAttribute("data-look", state.look);
+    $("look").textContent = state.look === "dark" ? "Switch to light" : "Switch to dark";
+  }
+  function load() {
+    try { const raw = localStorage.getItem(STORE_KEY); if (raw) merge(JSON.parse(raw)); } catch (_) { /* storage may be off */ }
+    // The pattern lab page shares this one key, so the look follows you between the two pages.
+    try { const look = localStorage.getItem("round1-look"); if (look) state.look = look === "dark" ? "dark" : "light"; } catch (_) { /* storage may be off */ }
+    // A link such as drills.html#5 opens that drill.
+    const asked = location.hash.replace("#", "");
+    if (DRILLS.some((x) => x.id === asked)) state.sel = asked;
+  }
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) { /* storage may be off */ }
+    }, 250);
+  }
+
+  const src = (id) => (($(id) && $(id).textContent) || "").replace(/^\n/, "");
+  const starter = (id) => src("starter-" + id);
+  const codeOf = (id) => (state.code[id] !== undefined ? state.code[id] : starter(id));
+  const cur = () => DRILLS.find((d) => d.id === state.sel);
+
+  function timerOf(d) {
+    let t = state.timer[d.id];
+    if (!t || typeof t.left !== "number") t = state.timer[d.id] = { left: d.minutes * 60, endAt: 0, done: false };
+    return t;
+  }
+  function statusOf(d) {
+    const s = state.status[d.id];
+    if (s && s.total && s.passed === s.total) return ["Passed", "pass"];
+    if (s && s.total) return [s.passed + " of " + s.total + " checks", "fail"];
+    if (s && s.error) return ["Error", "fail"];
+    if (state.code[d.id] !== undefined && state.code[d.id] !== starter(d.id)) return ["Draft", "draft"];
+    return ["Not started", "new"];
+  }
+  const passed = (d) => statusOf(d)[1] === "pass";
+
+  // ---------- rendering ----------
+  function renderNav() {
+    const nav = $("nav");
+    nav.textContent = "";
+    let group = "";
+    for (const d of DRILLS) {
+      const g = d.extra ? "More practice" : "Start here";
+      if (g !== group) { group = g; const h = document.createElement("p"); h.className = "nav-group"; h.textContent = g; nav.append(h); }
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "tab"; b.setAttribute("aria-pressed", String(d.id === state.sel));
+      const when = document.createElement("span"); when.className = "when"; when.textContent = d.when + " · drill " + d.id;
+      const name = document.createElement("span"); name.className = "name"; name.textContent = d.title;
+      const [label, kind] = statusOf(d);
+      const pill = document.createElement("span"); pill.className = "pill " + kind; pill.textContent = label;
+      b.append(when, name, pill);
+      b.addEventListener("click", () => { state.sel = d.id; save(); showDrill(); });
+      nav.append(b);
+    }
+    const main = DRILLS.filter((d) => !d.extra), more = DRILLS.filter((d) => d.extra && passed(d)).length;
+    $("progress").textContent = main.filter(passed).length + " of " + main.length + " passed" + (more ? " · " + more + " extra" : "");
+  }
+
+  function showDrill() {
+    const d = cur();
+    $("d-title").textContent = "Drill " + d.id + ": " + d.title;
+    $("d-source").textContent = d.source;
+    $("v-note").textContent = d.note;
+    $("v-link").textContent = d.video.title;
+    $("v-link").href = d.video.url;
+    mountPlayer($("v-player"), { id: videoId(d.video.url), title: d.video.title });
+    $("v-more").href = d.video.more;
+    $("v-adds").textContent = d.adds;
+    $("v-lab-row").hidden = !d.lab;
+    if (d.lab) $("v-lab").href = "patterns.html#" + d.lab;
+    const ul = $("v-watch"); ul.textContent = "";
+    for (const w of d.watch) { const li = document.createElement("li"); li.textContent = w; ul.append(li); }
+    $("watched").checked = !!state.watched[d.id];
+    $("traced").checked = !!state.traced[d.id];
+    const st = $("statement"); st.textContent = "";
+    st.append($("statement-" + d.id).content.cloneNode(true));
+    $("editor").value = codeOf(d.id);
+    $("follow-text").textContent = d.follow;
+    disarmWipe();
+    renderPhases(); refresh(); renderCursor();
+  }
+
+  function renderPhases() {
+    const box = $("phases"); box.textContent = "";
+    for (const [name, weight] of PHASES) {
+      const s = document.createElement("span"); s.className = "phase"; s.style.flexGrow = String(weight); s.textContent = name;
+      box.append(s);
+    }
+  }
+
+  function renderTimer() {
+    const d = cur(), t = timerOf(d), total = d.minutes * 60;
+    const m = Math.floor(t.left / 60), s = t.left % 60;
+    const clock = $("clock");
+    clock.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    clock.classList.toggle("done", t.done);
+    $("t-start").textContent = t.endAt ? "Pause" : (t.done ? "Time is up" : (t.left < total ? "Resume" : "Start timer"));
+    $("t-start").disabled = t.done;
+    const elapsed = (total - t.left) / total * 45;
+    let edge = 0, started = t.left < total || t.done;
+    [...$("phases").children].forEach((el, i) => {
+      const from = edge; edge += PHASES[i][1];
+      const isLast = i === PHASES.length - 1;
+      el.classList.toggle("past", started && elapsed >= edge && !(isLast && !t.done));
+      el.classList.toggle("now", started && !t.done && elapsed >= from && (elapsed < edge || isLast));
+    });
+  }
+
+  function lockReason() {
+    const d = cur(), t = timerOf(d);
+    if (py === "loading") return "Python is loading. The first load takes a few seconds.";
+    if (py === "off") return "Python could not load on this page" + (pyNote ? " (" + pyNote + ")" : "") + ". Use the copy on your Mac: double-click start.command in the practice-page folder.";
+    if (busy) return "Running your code.";
+    if (state.mode === "interview" && !t.done && !state.traced[d.id]) {
+      return "Interview mode: Run unlocks when the timer ends, or when you tick the box to say you traced your code by hand.";
+    }
+    return "";
+  }
+
+  function renderRun() {
+    const why = lockReason();
+    $("run").disabled = why !== "";
+    const idle = state.mode === "practice" ? "Practice mode: run as often as you like." : "Unlocked. Run the checks.";
+    $("reason").textContent = why || (mainPy ? idle + " A loop that never ends will freeze this page. Reload it to recover; your code is saved." : idle);
+    $("mode-interview").setAttribute("aria-pressed", String(state.mode === "interview"));
+    $("mode-practice").setAttribute("aria-pressed", String(state.mode === "practice"));
+    renderAlong();
+  }
+
+  function line(tag, cls, text) { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = text; return el; }
+
+  function renderOut() {
+    const d = cur(), r = reports[d.id], out = $("out");
+    out.textContent = "";
+    if (r) {
+      if (r.kind === "timeout") {
+        out.append(line("p", "summary fail", "Stopped after 10 seconds. That is almost always a loop that never ends."));
+      } else if (r.kind === "crash") {
+        out.append(line("p", "summary fail", "Python stopped during this run and was restarted. Very deep recursion can do that."));
+        if (r.message) out.append(line("pre", "", r.message));
+      } else if (r.compile_error) {
+        out.append(line("p", "summary fail", "Your code did not load, so no checks ran."));
+        out.append(line("pre", "", r.compile_error));
+      } else {
+        const ok = r.cases.filter((c) => c.ok).length, all = r.cases.length;
+        out.append(line("p", "summary " + (ok === all ? "pass" : "fail"), ok + " of " + all + " checks passed"));
+        const ul = document.createElement("ul"); ul.className = "cases";
+        for (const c of r.cases) {
+          const li = document.createElement("li"); if (!c.ok) li.className = "bad";
+          li.append(line("span", "mark", c.ok ? "pass" : "FAIL"), line("span", "", c.name));
+          if (!c.ok) li.append(line("span", "why", c.why));
+          ul.append(li);
+        }
+        out.append(ul);
+      }
+      if (r.stdout) { out.append(line("p", "small", "What your code printed:")); out.append(line("pre", "", r.stdout)); }
+    }
+    const show = passed(d) || !!revealed[d.id];
+    $("follow").hidden = !show;
+    $("show-follow").hidden = show;
+  }
+
+  function refresh() { renderNav(); renderTimer(); renderRun(); renderOut(); }
+
+  function renderCursor() {
+    const ed = $("editor"), before = ed.value.slice(0, ed.selectionStart);
+    const row = before.split("\n").length, col = before.length - before.lastIndexOf("\n");
+    $("cursor").textContent = "Line " + row + ", column " + col;
+  }
+
+  // ---------- Python in a worker, so a runaway loop can be stopped ----------
+  const WORKER_SRC = [
+    'importScripts("' + PY_BASE + 'pyodide.js");',
+    'let py = null;',
+    'const boot = (async () => { py = await loadPyodide({ indexURL: "' + PY_BASE + '" }); })();',
+    'self.onmessage = async (e) => {',
+    '  const m = e.data;',
+    '  try {',
+    '    await boot;',
+    '    if (m.type === "init") { py.runPython(m.harness); self.postMessage({ type: "ready" }); return; }',
+    '    if (m.type === "explain") {',
+    '      let notes = null;',
+    '      try { py.globals.set("_explain_code", m.code); notes = py.runPython("explain_code(_explain_code)"); } catch (_) { notes = null; }',
+    '      self.postMessage({ type: "explained", id: m.id, json: notes }); return;',
+    '    }',
+    '    py.globals.set("_user_code", m.code);',
+    '    py.globals.set("_tests_code", m.tests || "");',
+    '    if (m.type === "cases") py.globals.set("_cases_json", m.cases);',
+    '    const json = py.runPython(m.type === "scratch" ? "run_scratch(_user_code)" : m.type === "cases" ? "run_cases(_user_code, _cases_json, _SCRATCH_SETUP)" : "run_drill(_user_code, _tests_code)");',
+    '    self.postMessage({ type: "result", id: m.id, scratch: m.type !== "run", json: json });',
+    '  } catch (err) {',
+    '    self.postMessage({ type: "fatal", id: m.id, scratch: m.type === "scratch" || m.type === "cases", message: String((err && err.message) || err).slice(0, 600) });',
+    '  }',
+    '};'
+  ].join("\n");
+
+  // Second route: load Python on the page itself. It cannot be stopped mid-run, so it is only the fallback.
+  function loadOnPage() {
+    clearTimeout(loadTimer);
+    try { if (worker) worker.terminate(); } catch (_) { /* already gone */ }
+    worker = null; py = "loading"; pyNote = ""; renderRun();
+    const giveUp = setTimeout(() => { if (py === "loading") { py = "off"; pyNote = "it did not finish loading"; renderRun(); } }, 45000);
+    const tag = document.createElement("script");
+    tag.src = PY_BASE + "pyodide.js";
+    tag.onerror = () => { clearTimeout(giveUp); py = "off"; pyNote = "the Python files were blocked or the network is down"; renderRun(); };
+    tag.onload = async () => {
+      try {
+        const loaded = await window.loadPyodide({ indexURL: PY_BASE });
+        loaded.runPython(src("harness"));
+        if (py !== "loading") return;
+        mainPy = loaded; py = "ready";
+      } catch (err) {
+        py = "off"; pyNote = String((err && err.message) || err).slice(0, 200);
+      }
+      clearTimeout(giveUp); renderRun();
+    };
+    document.head.append(tag);
+  }
+
+  function spawn() {
+    py = "loading"; pyNote = "";
+    clearTimeout(loadTimer);
+    try {
+      worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" })));
+    } catch (err) {
+      loadOnPage(); return;
+    }
+    if (!wasReady) loadTimer = setTimeout(() => { if (py === "loading" && !wasReady) loadOnPage(); }, 30000);
+    worker.onmessage = onMessage;
+    worker.onerror = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const wasRunning = busy;
+      clearTimeout(killer); busy = false;
+      if (wasReady && wasRunning && scratchRunning) { scratchDone({ kind: "crash", message: (e && e.message) || "" }); respawn(); return; }
+      if (wasReady && wasRunning) { reports[runDrill] = { kind: "crash", message: (e && e.message) || "" }; state.status[runDrill] = { error: true }; respawn(); refresh(); return; }
+      if (!wasReady) { loadOnPage(); return; }
+      py = "off"; pyNote = (e && e.message) || "the Python files were blocked or the network is down"; renderRun();
+    };
+    worker.postMessage({ type: "init", harness: src("harness") });
+    renderRun();
+  }
+  function respawn() { try { worker.terminate(); } catch (_) { /* already gone */ } spawn(); }
+
+  function onMessage(e) {
+    const m = e.data || {};
+    if (m.type === "ready") { clearTimeout(loadTimer); py = "ready"; wasReady = true; renderRun(); return; }
+    if (m.type === "explained") { gotExplain(m.id, m.json); return; }
+    if (m.type === "result" && m.scratch) {
+      if (m.id !== scratchSeq || !scratchRunning) return;
+      clearTimeout(killer);
+      let r; try { r = JSON.parse(m.json); } catch (_) { r = { kind: "crash", message: "The result could not be read." }; }
+      scratchDone(r); return;
+    }
+    if (m.type === "result") {
+      if (m.id !== runSeq) return;
+      clearTimeout(killer);
+      let r; try { r = JSON.parse(m.json); } catch (_) { r = { kind: "crash", message: "The result could not be read." }; }
+      record(r); return;
+    }
+    if (m.type === "fatal") {
+      if (py === "loading") { if (!wasReady) { loadOnPage(); return; } py = "off"; pyNote = m.message || ""; renderRun(); return; }
+      clearTimeout(killer);
+      if (scratchRunning) { scratchDone({ kind: "crash", message: m.message || "" }); respawn(); return; }
+      busy = false;
+      reports[runDrill] = { kind: "crash", message: m.message || "" };
+      state.status[runDrill] = { error: true };
+      save(); respawn(); refresh();
+    }
+  }
+
+  function record(r) {
+    busy = false;
+    reports[runDrill] = r;
+    if (r.kind || r.compile_error) state.status[runDrill] = { error: true };
+    else state.status[runDrill] = { passed: r.cases.filter((c) => c.ok).length, total: r.cases.length };
+    save(); refresh();
+  }
+
+  function run() {
+    if (lockReason() !== "") return;
+    const d = cur();
+    busy = true; runDrill = d.id; runSeq += 1;
+    if (mainPy) {
+      renderRun();
+      setTimeout(() => {
+        let r;
+        try {
+          mainPy.globals.set("_user_code", codeOf(d.id));
+          mainPy.globals.set("_tests_code", src("tests-" + d.id));
+          r = JSON.parse(mainPy.runPython("run_drill(_user_code, _tests_code)"));
+        } catch (err) {
+          r = { kind: "crash", message: String((err && err.message) || err).slice(0, 600) };
+        }
+        record(r);
+      }, 30);
+      return;
+    }
+    worker.postMessage({ type: "run", id: runSeq, code: codeOf(d.id), tests: src("tests-" + d.id) });
+    killer = setTimeout(() => {
+      busy = false;
+      reports[runDrill] = { kind: "timeout" };
+      state.status[runDrill] = { error: true };
+      save(); respawn(); refresh();
+    }, RUN_LIMIT_MS);
+    renderRun();
+  }
+
+  // ---------- editor keys: a plain text box with indentation help ----------
+  function typeText(ed, text) {
+    if (!document.execCommand || !document.execCommand("insertText", false, text)) {
+      ed.setRangeText(text, ed.selectionStart, ed.selectionEnd, "end");
+      ed.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }
+  function removeBefore(ed, from, count) {
+    const s = ed.selectionStart, e2 = ed.selectionEnd;
+    ed.setSelectionRange(from, from + count);
+    if (!document.execCommand || !document.execCommand("delete")) {
+      ed.setRangeText("", from, from + count, "end");
+      ed.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    ed.setSelectionRange(Math.max(from, s - count), Math.max(from, e2 - count));
+  }
+  function onKey(e) {
+    const ed = e.target;
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const s = ed.selectionStart, v = ed.value;
+    const lineStart = v.lastIndexOf("\n", s - 1) + 1;
+    const head = v.slice(lineStart, s);
+    if (e.key === "Tab") {
+      e.preventDefault();
+      if (e.shiftKey) {
+        const n = Math.min(4, v.slice(lineStart).match(/^ */)[0].length);
+        if (n) removeBefore(ed, lineStart, n);
+      } else typeText(ed, "    ");
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      let indent = head.match(/^ */)[0];
+      if (/:\s*$/.test(head)) indent += "    ";
+      typeText(ed, "\n" + indent);
+    } else if (e.key === "Backspace" && s === ed.selectionEnd && head.length >= 4 && /^ +$/.test(head) && head.length % 4 === 0) {
+      e.preventDefault();
+      removeBefore(ed, s - 4, 4);
+    } else if (e.key === "Escape") {
+      ed.blur();
+    }
+  }
+
+  // ---------- code along: the video on one side, a scratch pad that explains itself on the other ----------
+  function saveScratch() { try { localStorage.setItem(ALONG_KEY, JSON.stringify(scratch)); } catch (_) { /* storage may be off */ } }
+  function alongReason() {
+    if (py === "loading") return "Python is loading. The first load takes a few seconds.";
+    if (py === "off") return "Python could not load on this page" + (pyNote ? " (" + pyNote + ")" : "") + ".";
+    if (busy) return "Running your code.";
+    return "";
+  }
+  function starterFor(id) { return PROBLEMS[id] ? PROBLEMS[id].starter : ALONG_STARTER; }
+  function openAlong(video) {
+    const dlg = $("along"), d = cur();
+    alongVideo = video; explained = null;
+    $("a-title").textContent = video.title;
+    $("a-link").href = "https://www.youtube.com/watch?v=" + video.id;
+    mountPlayer($("a-player"), video);
+    mountPlayer($("v-player"), { id: videoId(d.video.url), title: d.video.title });   // stops the copy on the page
+    const prob = PROBLEMS[video.id];
+    $("a-task").hidden = !prob;
+    if (prob) { $("a-task").textContent = ""; $("a-task").append(line("strong", "", prob.name + " (LeetCode " + prob.num + "). "), prob.task); }
+    $("a-test").hidden = !prob;
+    $("a-run").className = prob ? "btn" : "btn primary";
+    $("a-editor").value = typeof scratch[video.id] === "string" ? scratch[video.id] : starterFor(video.id);
+    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
+    renderRun(); renderLive();
+    if (window.matchMedia("(min-width: 901px)").matches) { const ed = $("a-editor"); ed.focus(); ed.setSelectionRange(ed.value.length, ed.value.length); renderLive(); }
+  }
+  function scratchDone(r) {
+    busy = false; scratchRunning = false;
+    scratchReports[scratchFor] = r;
+    renderRun();
+  }
+  function runScratch(tests) {
+    if (!alongVideo || alongReason() !== "") return;
+    const code = $("a-editor").value, prob = PROBLEMS[alongVideo.id];
+    const cases = tests === true && prob ? JSON.stringify(prob.cases) : "";
+    busy = true; scratchRunning = true; scratchFor = alongVideo.id; scratchSeq += 1;
+    if (mainPy) {
+      renderRun();
+      setTimeout(() => {
+        let r;
+        try {
+          mainPy.globals.set("_user_code", code);
+          if (cases) mainPy.globals.set("_cases_json", cases);
+          r = JSON.parse(mainPy.runPython(cases ? "run_cases(_user_code, _cases_json, _SCRATCH_SETUP)" : "run_scratch(_user_code)"));
+        }
+        catch (err) { r = { kind: "crash", message: String((err && err.message) || err).slice(0, 600) }; }
+        scratchDone(r);
+      }, 30);
+      return;
+    }
+    worker.postMessage(cases ? { type: "cases", id: scratchSeq, code: code, cases: cases } : { type: "scratch", id: scratchSeq, code: code });
+    killer = setTimeout(() => { scratchDone({ kind: "timeout" }); respawn(); }, RUN_LIMIT_MS);
+    renderRun();
+  }
+  function requestExplain() {
+    const dlg = $("along");
+    if (!dlg.open || py !== "ready") return;
+    const code = $("a-editor").value;
+    explainSeq += 1;
+    if (mainPy) {
+      let json = null;
+      try { mainPy.globals.set("_explain_code", code); json = mainPy.runPython("explain_code(_explain_code)"); } catch (_) { /* notes are optional */ }
+      gotExplain(explainSeq, json); return;
+    }
+    if (worker) worker.postMessage({ type: "explain", id: explainSeq, code: code });
+  }
+  function gotExplain(id, json) {
+    if (id !== explainSeq) return;
+    try { explained = json ? JSON.parse(json) : { error: null, notes: {}, patterns: [] }; } catch (_) { explained = { error: null, notes: {}, patterns: [] }; }
+    renderLive();
+  }
+  // The notes panel, and the one line under the editor that follows the cursor.
+  function renderLive() {
+    const dlg = $("along");
+    if (!dlg.open) return;
+    const ed = $("a-editor"), now = $("a-now"), list = $("a-lines"), pats = $("a-patterns");
+    const at = ed.value.slice(0, ed.selectionStart).split("\n").length;
+    list.textContent = ""; pats.textContent = "";
+    if (!explained) {
+      now.className = "along-now quiet";
+      now.textContent = py === "off" ? "The line notes need Python, which could not load here." : "The line notes start when Python has loaded.";
+      $("a-live-empty").hidden = false;
+      return;
+    }
+    const notes = explained.notes || {}, err = explained.error;
+    const nums = Object.keys(notes).map(Number).sort((a, b) => a - b);
+    let here = null;
+    for (const n of nums) {
+      const li = line("li", n === at ? "here" : "", "");
+      li.append(line("span", "num", String(n)), line("span", "", notes[n]));
+      if (n === at) here = li;
+      list.append(li);
+    }
+    if (err) {
+      const li = line("li", err.soft ? "waiting" : "unfinished", "");
+      li.append(line("span", "num", String(err.line)), line("span", "", err.soft ? "The body goes here. Write the logic." : err.line === at ? "Not finished yet." : "Python cannot read this line yet: " + err.text + "."));
+      list.append(li);
+    }
+    for (const p of explained.patterns || []) pats.append(line("li", "", p));
+    $("a-live-empty").hidden = nums.length > 0 || !!err;
+    const typed = (ed.value.split("\n")[at - 1] || "").trim();
+    let text, quiet = false;
+    if (err && err.line === at) { text = "Line " + at + (err.soft ? ": the body goes here. Type the first line of the logic." : ": not finished yet. Keep typing."); quiet = true; }
+    else if (notes[at]) text = "Line " + at + ": " + notes[at];
+    else if (!typed) { text = "Line " + at + ": empty. Type the next line from the video."; quiet = true; }
+    else if (typed[0] === "#") { text = "Line " + at + ": a comment. Python skips it."; quiet = true; }
+    else {
+      const before = nums.filter((n) => n < at).pop();
+      text = before ? "Line " + before + ": " + notes[before] : "Line " + at + ": Python cannot read this yet.";
+      quiet = !before;
+    }
+    if (err && !err.soft && err.line !== at) text += " Line " + err.line + " needs a fix: " + err.text + ".";
+    now.className = "along-now" + (quiet ? " quiet" : "");
+    now.textContent = text;
+    const box = $("a-live");
+    // Keep the note for the cursor's line in view, but only move the panel when it has gone out of sight.
+    if (here && (here.offsetTop < box.scrollTop + 40 || here.offsetTop + here.offsetHeight > box.scrollTop + box.clientHeight - 8)) box.scrollTop = Math.max(0, here.offsetTop - box.clientHeight / 2);
+  }
+  function caseList(cases, done) {
+    const ul = document.createElement("ul"); ul.className = "cases";
+    for (const c of cases) {
+      const li = document.createElement("li");
+      if (done) {
+        if (!c.ok) li.className = "bad";
+        li.append(line("span", "mark", c.ok ? "pass" : "FAIL"), line("span", "mono", c.name));
+        if (!c.ok) li.append(line("span", "why", c.why));
+      } else {
+        li.className = "wait";
+        li.append(line("span", "mark", "test"), line("span", "mono", c.name || c.call), line("span", "why", "expects " + c.want));
+      }
+      ul.append(li);
+    }
+    return ul;
+  }
+  function renderAlong() {
+    const dlg = $("along");
+    if (!dlg || !dlg.open || !alongVideo) return;
+    const why = alongReason(), prob = PROBLEMS[alongVideo.id];
+    $("a-run").disabled = why !== ""; $("a-test").disabled = why !== "";
+    $("a-reason").textContent = why || (prob ? "Run tests checks your code against the cases below. Cmd or Ctrl + Enter does the same." : "Runs everything in the box. Cmd or Ctrl + Enter runs it too.");
+    if (explained === null && py === "ready") requestExplain();
+    const r = scratchReports[alongVideo.id], out = $("a-out");
+    out.textContent = "";
+    if (!r) {
+      if (prob) { out.append(line("p", "small", prob.cases.length + " test cases. Nothing has run yet.")); out.append(caseList(prob.cases, false)); }
+      return;
+    }
+    if (r.kind === "timeout") { out.append(line("p", "summary fail", "Stopped after 10 seconds. That is almost always a loop that never ends.")); return; }
+    if (r.kind === "crash") {
+      out.append(line("p", "summary fail", "Python stopped during this run and was restarted. Very deep recursion can do that."));
+      if (r.message) out.append(line("pre", "", r.message));
+      return;
+    }
+    if (r.cases) {   // a Run tests result
+      if (r.compile_error) {
+        const empty = r.compile_error.indexOf("expected an indented block") >= 0;
+        out.append(line("p", "summary fail", empty ? "A block has no body yet, so no tests ran. Write the logic under it, then run the tests again." : "Your code did not load, so no tests ran."));
+        out.append(line("pre", "", r.compile_error));
+      } else {
+        const ok = r.cases.filter((c) => c.ok).length, all = r.cases.length;
+        out.append(line("p", "summary " + (ok === all ? "pass" : "fail"), ok === all ? "All " + all + " tests passed." : ok + " of " + all + " tests passed"));
+        out.append(caseList(r.cases, true));
+      }
+      if (r.stdout) { out.append(line("p", "small", "What your code printed:")); out.append(line("pre", "", r.stdout)); }
+      return;
+    }
+    if (r.stdout) { out.append(line("p", "small", "Printed:")); out.append(line("pre", "", r.stdout)); }
+    if (r.value) { out.append(line("p", "small", "Value of the last line:")); out.append(line("pre", "", r.value)); }
+    if (r.error) { out.append(line("p", "summary fail", "Stopped with an error.")); out.append(line("pre", "", r.error)); }
+    else if (!r.stdout && !r.value) out.append(line("p", "summary", "Ran with no errors and printed nothing. End with a call to your function to see what it returns."));
+    else out.prepend(line("p", "summary pass", "Ran with no errors."));
+  }
+  function wireAlong() {
+    const dlg = $("along"), ed = $("a-editor");
+    try { scratch = JSON.parse(localStorage.getItem(ALONG_KEY) || "{}") || {}; } catch (_) { scratch = {}; }
+    $("along-open").addEventListener("click", () => { const d = cur(); openAlong({ id: videoId(d.video.url), title: d.video.title }); });
+    $("a-close").addEventListener("click", () => { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); });
+    dlg.addEventListener("close", () => { $("a-player").textContent = ""; clearTimeout(explainTimer); saveScratch(); });
+    // Esc inside the editor only leaves the editor; a second Esc closes the view.
+    dlg.addEventListener("cancel", (e) => { if (Date.now() - escAt < 300) e.preventDefault(); });
+    ed.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") escAt = Date.now();
+      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); runScratch(!!(alongVideo && PROBLEMS[alongVideo.id])); return; }
+      onKey(e);
+    });
+    ed.addEventListener("input", () => {
+      if (!alongVideo) return;
+      scratch[alongVideo.id] = ed.value;
+      clearTimeout(alongSaveTimer); alongSaveTimer = setTimeout(saveScratch, 400);
+      clearTimeout(explainTimer); explainTimer = setTimeout(requestExplain, 250);
+      renderLive();
+    });
+    for (const ev of ["keyup", "click", "focus"]) ed.addEventListener(ev, renderLive);
+    $("a-run").addEventListener("click", () => runScratch(false));
+    $("a-test").addEventListener("click", () => runScratch(true));
+    $("a-clear").addEventListener("click", () => {
+      const btn = $("a-clear"), disarm = () => { clearTimeout(clearArmed); clearArmed = 0; btn.textContent = "Start over"; };
+      if (!clearArmed) { btn.textContent = "Click again to erase the pad"; clearArmed = setTimeout(disarm, 4000); return; }
+      disarm();
+      if (!alongVideo) return;
+      delete scratch[alongVideo.id]; delete scratchReports[alongVideo.id];
+      ed.value = starterFor(alongVideo.id); saveScratch(); requestExplain(); renderRun();
+      ed.focus(); ed.setSelectionRange(ed.value.length, ed.value.length); renderLive();
+    });
+    // A lab lesson links here as drills.html#along=<video id>&t=<title> to open its own video in this view.
+    const fromLink = () => {
+      const asked = /^#along=([\w-]{6,20})(?:&t=(.*))?$/.exec(location.hash);
+      if (!asked) return;
+      let title = "Code along";
+      try { if (asked[2]) title = decodeURIComponent(asked[2]).slice(0, 140); } catch (_) { /* keep the plain title */ }
+      openAlong({ id: asked[1], title: title });
+    };
+    addEventListener("hashchange", fromLink);
+    fromLink();
+  }
+
+  function disarmWipe() { clearTimeout(wipeArmed); wipeArmed = 0; $("wipe").textContent = "Start over"; }
+
+  // ---------- wiring ----------
+  function start(data) {
+    load();
+    if (data && data.code) merge(data);
+    applyLook();
+    showDrill();
+    spawn();
+    wireAlong();
+
+    $("editor").addEventListener("keydown", onKey);
+    $("editor").addEventListener("input", () => {
+      const d = cur();
+      state.code[d.id] = $("editor").value;
+      if (state.status[d.id]) { delete state.status[d.id]; delete reports[d.id]; renderOut(); }
+      save(); renderNav(); renderCursor();
+    });
+    for (const ev of ["keyup", "click", "select", "focus"]) $("editor").addEventListener(ev, renderCursor);
+
+    $("watched").addEventListener("change", (e) => { state.watched[cur().id] = e.target.checked; save(); });
+    $("traced").addEventListener("change", (e) => { state.traced[cur().id] = e.target.checked; save(); renderRun(); });
+    $("mode-interview").addEventListener("click", () => { state.mode = "interview"; save(); renderRun(); });
+    $("mode-practice").addEventListener("click", () => { state.mode = "practice"; save(); renderRun(); });
+
+    $("t-start").addEventListener("click", () => {
+      const t = timerOf(cur());
+      if (t.done) return;
+      if (t.endAt) { t.left = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000)); t.endAt = 0; }
+      else t.endAt = Date.now() + t.left * 1000;
+      save(); renderTimer();
+    });
+    $("t-reset").addEventListener("click", () => {
+      const d = cur();
+      state.timer[d.id] = { left: d.minutes * 60, endAt: 0, done: false };
+      save(); renderTimer(); renderRun();
+    });
+
+    $("look").addEventListener("click", () => {
+      state.look = state.look === "dark" ? "light" : "dark";
+      try { localStorage.setItem("round1-look", state.look); } catch (_) { /* storage may be off */ }
+      save(); applyLook();
+    });
+    $("run").addEventListener("click", run);
+    $("show-follow").addEventListener("click", () => { revealed[cur().id] = true; renderOut(); });
+
+    $("copy").addEventListener("click", () => {
+      const btn = $("copy"), done = (text) => { btn.textContent = text; setTimeout(() => { btn.textContent = "Copy my code"; }, 2500); };
+      try { navigator.clipboard.writeText(codeOf(cur().id)).then(() => done("Copied"), () => done("Copy failed: select the code and copy it")); }
+      catch (_) { done("Copy failed: select the code and copy it"); }
+    });
+    $("wipe").addEventListener("click", () => {
+      if (!wipeArmed) {
+        $("wipe").textContent = "Click again to erase this drill's code";
+        wipeArmed = setTimeout(disarmWipe, 4000);
+        return;
+      }
+      const d = cur();
+      delete state.code[d.id]; delete state.status[d.id]; delete reports[d.id];
+      $("editor").value = starter(d.id);
+      disarmWipe(); save(); refresh();
+    });
+
+    setInterval(() => {
+      let changed = false;
+      for (const d of DRILLS) {
+        const t = state.timer[d.id];
+        if (!t || !t.endAt) continue;
+        const left = Math.max(0, Math.ceil((t.endAt - Date.now()) / 1000));
+        if (left !== t.left) { t.left = left; changed = true; }
+        if (left === 0) { t.endAt = 0; t.done = true; changed = true; save(); }
+      }
+      if (changed) { renderTimer(); renderRun(); }
+    }, 500);
+  }
+
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => state);
+  if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+})();
+</script>
+<script src="tour.js"></script>
+<script>
+/* The spoken tour of this page. Each line is kept short so it reads in a few seconds. */
+Tour.attach(document.getElementById("tour"), [
+  { el: ".top-row", title: "Welcome",
+    text: "This page gives you twelve practice interview questions in Python. The tour takes about two minutes. Press Close tour at any time." },
+  { el: ".rules", title: "The five rules",
+    text: "Talk out loud the whole time. Ask three questions before you write code. Trace by hand before you run anything. No hints until the timer ends." },
+  { el: "#nav", title: "Pick a drill",
+    text: "Each box is one drill. Start with the first six; six more sit below. Start with Islands, then lakes." },
+  { el: 'section[aria-labelledby="s1"]', title: "Step 1: Watch",
+    text: "Open the video, or open the pattern in the lab to see the code run line by line. Give it ten minutes, then tick I watched it." },
+  { el: "#along-open", title: "Code along",
+    text: "This puts the video at the side of an editor. You get the starter code and test cases, as on LeetCode, and each line is explained as you write it." },
+  { el: "#statement", title: "Step 2: Read the problem",
+    text: "This is the question. Before you type, ask three questions out loud, then say the simple approach and what it costs." },
+  { el: "#solve-bar", title: "Mode and timer",
+    text: "Interview mode keeps Run locked, because the real interview has no compiler. Press Start timer when you begin." },
+  { el: "#phases", title: "Where you should be",
+    text: "This strip follows the clock: clarify, approach, code, trace by hand, then complexity and tests. When it reaches Trace by hand, stop typing." },
+  { el: "#editor", title: "Your code",
+    text: "Write your Python here. Tab indents. Your code is saved in this browser, so you can come back to it." },
+  { el: "#traced-row", title: "Trace by hand",
+    text: "Walk one example and one edge case through your code by hand, then tick this box. In interview mode, that unlocks Run." },
+  { el: 'section[aria-labelledby="s3"]', title: "Step 3: Check",
+    text: "Run checks tests your code and shows each case that fails. When everything passes, answer the follow-up question out loud." },
+  { el: "#top-links", title: "Other pages",
+    text: "Problems lists all 100 problems by pattern. Pattern lab teaches twelve patterns step by step in 3D. Spot the pattern is a quick quiz." },
+  { el: "#nav", title: "Start now",
+    text: "That is the whole page. Pick Islands, then lakes, do the Watch step, and start the timer." }
+]);
+</script>
+</body>
+</html>

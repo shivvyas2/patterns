@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern lab · Patterns</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@property --h { syntax: "<length>"; inherits: true; initial-value: 0px; }
+:root {
+  /* White page with black text by default; the header button flips it. State is shown by height, fill and outline, never by hue.
+     Layout: pattern tabs across the top; one pattern worked top to bottom below: spot, choose, write, run, recall. */
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #000000;
+  --muted: #4d4d4d;
+  --line: #c4c4c4;
+  --accent: #000000;
+  --on-accent: #ffffff;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-look="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --ink: #ffffff;
+  --muted: #b3b3b3;
+  --line: #4a4a4a;
+  --accent: #ffffff;
+  --on-accent: #000000;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 56px; display: grid; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 1.9rem; } h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; letter-spacing: 0.02em; }
+p { margin: 0; }
+a { color: var(--ink); }
+code, pre, textarea, .mono { font-family: var(--font-code); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.small { font-size: 0.9rem; color: var(--muted); max-width: 72ch; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.top { display: grid; gap: 12px; }
+.top-row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+.lede { max-width: 70ch; color: var(--muted); }
+
+button.btn { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+button.btn:hover:not(:disabled) { border-color: var(--ink); }
+button.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+button.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--ink); font: inherit; padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.layout { display: grid; gap: 20px; }
+.nav { display: grid; gap: 8px; }
+.nav-group { font-family: var(--font-code); font-size: 0.8rem; color: var(--muted); }
+.nav-row { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); position: relative; }
+.tab { text-align: left; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.tab:hover { border-color: var(--ink); }
+.tab[aria-pressed="true"] { border-left-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.main { display: grid; gap: 18px; min-width: 0; }
+.step { border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.step-title { display: flex; gap: 10px; align-items: baseline; }
+.step-num { font-family: var(--font-code); font-size: 0.85rem; color: var(--bg); background: var(--ink); border-radius: 4px; padding: 0 7px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--ink); border-radius: 999px; padding: 2px 12px; font-size: 0.92rem; }
+.idea { font-size: 1.1rem; max-width: 62ch; }
+
+.options { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.option { border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: grid; gap: 6px; align-content: start; }
+.option.pick { border: 2px solid var(--ink); }
+.option .name { font-weight: 600; }
+.option .cost { font-family: var(--font-code); font-size: 0.85rem; }
+.option .tag { justify-self: start; font-family: var(--font-code); font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.option.pick .tag { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+ol.plain { margin: 0; padding-left: 22px; max-width: 72ch; }
+
+ol.code { margin: 0; padding: 10px 0; list-style: none; counter-reset: ln; border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; font-family: var(--font-code); font-size: 0.86rem; line-height: 1.55; }
+ol.code li { counter-increment: ln; white-space: pre; padding: 0 14px 0 0; display: flex; min-width: max-content; }
+ol.code li::before { content: counter(ln); flex: 0 0 3.2ch; text-align: right; padding-right: 1.2ch; color: var(--muted); }
+ol.code li.now { background: var(--ink); color: var(--bg); }
+ol.code li.now::before { color: var(--bg); }
+ol.code li.veiled span { color: transparent; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 9px); border-radius: 2px; user-select: none; }
+ol.code li.fresh { outline: 2px solid var(--ink); outline-offset: -2px; }
+.note { border-left: 4px solid var(--ink); padding: 6px 12px; max-width: 72ch; min-height: 3.4em; }
+.note .where { font-family: var(--font-code); font-size: 0.8rem; color: var(--muted); display: block; }
+.cur-line { display: none; font-size: 0.82rem; background: var(--ink); color: var(--bg); padding: 6px 10px; border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.voice { display: inline-flex; gap: 6px; align-items: center; }
+.voice input { accent-color: var(--ink); width: 18px; height: 18px; }
+
+.run { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.run > div { display: grid; gap: 12px; min-width: 0; }
+.stage { perspective: 1100px; border: 1px solid var(--line); border-radius: 6px; min-height: 330px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 12px; }
+.stage > .plane { flex: none; width: max-content; }
+.plane { transform-style: preserve-3d; position: relative; }
+.plane-grid { transform: scale(var(--fit, 1)) rotateX(52deg) rotateZ(22deg); }
+.plane-graph { transform: scale(var(--fit, 1)) rotateX(50deg); }
+.plane-array { transform: scale(var(--fit, 1)) rotateX(46deg); display: grid; gap: 34px; justify-items: center; }
+
+.gridboard { display: grid; gap: 8px; transform-style: preserve-3d; }
+.tile { --h: 0px; position: relative; width: 52px; height: 52px; display: grid; place-items: center; transform-style: preserve-3d;
+  transform: translateZ(var(--h)); transition: --h 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  background: var(--bg); color: var(--ink); border: 2px solid var(--ink); font-family: var(--font-code); font-size: 0.72rem; }
+.tile::before { content: ""; position: absolute; left: -2px; right: -2px; bottom: -2px; height: var(--h); transform-origin: bottom; transform: rotateX(90deg); background: var(--muted); }
+.tile::after { content: ""; position: absolute; top: -2px; bottom: -2px; right: -2px; width: var(--h); transform-origin: right; transform: rotateY(-90deg); background: var(--line); }
+.tile.water { border: 2px dashed var(--line); color: var(--muted); }
+.tile.land { --h: 6px; }
+.tile.seen { --h: 24px; background: var(--ink); color: var(--bg); }
+.tile.cur { --h: 44px; }
+.tile.nb { outline: 3px dashed var(--ink); outline-offset: 3px; }
+
+.graph { position: relative; transform-style: preserve-3d; }
+.graph svg { position: absolute; inset: 0; overflow: visible; }
+.graph line { stroke: var(--ink); stroke-width: 2; }
+.graph line.hot { stroke-width: 6; }
+.graph marker path { fill: var(--ink); }
+.weight { position: absolute; transform: translate(-50%, -50%) translateZ(2px) rotateX(-50deg); background: var(--bg); border: 1px solid var(--ink); border-radius: 4px; padding: 0 5px; font-family: var(--font-code); font-size: 0.8rem; }
+.node { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.node .shadow { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: var(--line); }
+.node .ball { --h: 8px; position: absolute; left: -23px; top: -23px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  transform: translateZ(var(--h)) rotateX(-50deg); transition: --h 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  background: var(--bg); color: var(--ink); border: 2px solid var(--ink); font-weight: 600; }
+.node.pending .ball { outline: 2px dashed var(--ink); outline-offset: 4px; }
+.node.done .ball { --h: 34px; background: var(--ink); color: var(--bg); }
+.node.cur .ball { --h: 62px; }
+.node.nb .ball { outline: 3px solid var(--ink); outline-offset: 5px; }
+.node .badge { position: absolute; right: -14px; top: -12px; min-width: 20px; height: 20px; border-radius: 10px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--font-code); font-size: 0.72rem; font-weight: 400; display: grid; place-items: center; }
+
+.cells { display: flex; gap: 8px; transform-style: preserve-3d; }
+.cells .tile { width: 50px; height: 50px; font-size: 0.95rem; }
+.cells .tile.settled { --h: 22px; background: var(--ink); color: var(--bg); }
+.cells .tile.at { --h: 34px; }
+.cells .tile .idx { position: absolute; bottom: -22px; left: 0; right: 0; text-align: center; font-size: 0.68rem; color: var(--muted); }
+.flag { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translateZ(46px) rotateX(-46deg); background: var(--ink); color: var(--bg); border-radius: 4px; padding: 0 7px; font-family: var(--font-code); font-size: 0.8rem; white-space: nowrap; }
+.pairs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 34px; transform-style: preserve-3d; }
+.pair { border: 2px solid var(--ink); padding: 2px 8px; font-family: var(--font-code); font-size: 0.85rem; transform: translateZ(8px); background: var(--bg); }
+.pair.hit { background: var(--ink); color: var(--bg); transform: translateZ(24px); }
+.pairs-label { font-family: var(--font-code); font-size: 0.8rem; color: var(--muted); }
+
+.vars { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 10px; font-family: var(--font-code); font-size: 0.84rem; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.vars dt { color: var(--muted); }
+.vars dd { margin: 0; overflow-wrap: anywhere; }
+.vars dd.changed { font-weight: 500; text-decoration: underline; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls input[type="range"] { flex: 1 1 160px; accent-color: var(--ink); }
+.controls select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.count { font-family: var(--font-code); font-size: 0.85rem; font-variant-numeric: tabular-nums; min-width: 13ch; }
+
+textarea { width: 100%; min-height: 260px; resize: vertical; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink); font-size: 0.9rem; line-height: 1.5; tab-size: 4; white-space: pre; overflow: auto; }
+
+.quiz { display: grid; gap: 16px; max-width: 760px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-code); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.card { border: 2px solid var(--ink); border-radius: 6px; padding: 22px 18px; font-size: 1.25rem; min-height: 4.2em; }
+.card strong { text-decoration: underline; text-underline-offset: 3px; }
+.choices { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.choices button { text-align: left; padding: 10px 14px; }
+.choices button.right { background: var(--ink); color: var(--bg); border-color: var(--ink); opacity: 1; }
+.choices button.wrong { text-decoration: line-through; border-style: dashed; border-color: var(--ink); opacity: 1; }
+.verdict { border-left: 4px solid var(--ink); padding: 6px 12px; display: grid; gap: 2px; min-height: 4.6em; }
+
+/* Narrow screens: the picture comes first, then the current line and its note, then the full code.
+   The play controls stay pinned to the bottom of the screen while this step is in view. */
+@media (max-width: 900px) {
+  .run { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; }
+  .step > * { min-width: 0; }
+  .run > div { display: contents; }
+  #stage { order: 1; min-height: 250px; }
+  #r-line { order: 2; display: block; }
+  #r-note { order: 3; min-height: 0; }
+  #r-vars { order: 4; }
+  #r-code { order: 5; }
+  #r-legend { order: 6; }
+  .controls { position: sticky; bottom: 0; z-index: 3; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0; margin: 0 -4px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 14px 10px 40px; gap: 14px; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.25rem; }
+  .step { padding: 12px 10px; }
+  button.btn, .seg button { min-height: 40px; }
+  .nav-row { display: flex; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+  .tab { flex: 0 0 auto; width: auto; max-width: 70vw; scroll-snap-align: start; }
+  ol.code { font-size: 0.76rem; }
+  .controls { gap: 6px; }
+  .controls .btn { padding: 6px 10px; }
+  .controls label[for="c-speed"], .controls input[type="range"] { display: none; }
+  .controls .btn, .controls select { font-size: 0.9rem; padding: 6px 8px; }
+  .count { min-width: 0; }
+  .card { font-size: 1.1rem; padding: 16px 12px; }
+  textarea { min-height: 200px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .tile, .node .ball { transition: none; } }
+</style>
+<link rel="stylesheet" href="theme.css">
+<script src="player.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="problems.html">Problems</a>
+        <button type="button" id="view-learn" aria-pressed="true">Pattern lab</button>
+        <button type="button" id="view-quiz" aria-pressed="false">Spot the pattern</button>
+        <a href="drills.html" id="to-drills">Drills</a>
+        <a href="flashcards.html">Flashcards</a>
+      </nav>
+      <span class="row">
+        <button type="button" class="btn" id="tour">Take the tour</button>
+        <button type="button" class="btn" id="look">Switch to dark</button>
+      </span>
+    </div>
+    <h1>Pattern <em>lab</em></h1>
+    <p class="lede">Twelve lessons, basics first. Each one has the key ideas, a video, a worked example you build line by line and watch run, the usual traps and a quick check. Then a drill to lock it in.</p>
+    <div class="meter" id="learn-meter">
+      <div class="meter-track" role="progressbar" aria-label="Lessons learned" aria-valuemin="0" id="learn-track"><div class="meter-fill" id="learn-fill"></div></div>
+      <span class="meter-text" id="learn-text"></span>
+    </div>
+  </header>
+
+  <div class="layout" id="learn">
+    <nav class="nav" id="nav" aria-label="Patterns"></nav>
+    <main class="main">
+      <div><p class="small mono" id="p-where"></p><h2 id="p-title"></h2></div>
+
+      <section class="step" aria-labelledby="t1">
+        <div class="step-title"><span class="step-num">1</span><h3 id="t1">Key ideas</h3></div>
+        <div class="ideas">
+          <div class="idea-card"><h4>Listen for</h4><ul class="chips" id="p-cues"></ul></div>
+          <div class="idea-card"><h4>The idea</h4><p class="idea" id="p-idea"></p></div>
+          <div class="idea-card"><h4>What it costs</h4><p class="cost-line" id="p-cost"></p><p class="small" id="p-cost-why"></p></div>
+        </div>
+      </section>
+
+      <section class="step watch-side" aria-labelledby="tv">
+        <div class="step-title"><span class="step-num">2</span><h3 id="tv">Watch a walkthrough</h3></div>
+        <div class="player" id="p-player"></div>
+        <p class="video-line"><a id="p-video" href="#" target="_blank" rel="noopener"></a></p>
+        <div class="row"><a class="btn primary" id="p-along" href="drills.html">Code along with this video</a></div>
+        <p class="small">The video was checked to exist, but not watched. If it won't play here, the link opens it on YouTube.</p>
+      </section>
+
+      <section class="step" aria-labelledby="t2">
+        <div class="step-title"><span class="step-num">3</span><h3 id="t2">Worked example: choose the approach</h3></div>
+        <p class="small">In the interview, name two or three ways and their cost before you pick. This is the brainstorm, said out loud.</p>
+        <div class="options" id="p-options"></div>
+      </section>
+
+      <section class="step" aria-labelledby="t3">
+        <div class="step-title"><span class="step-num">4</span><h3 id="t3">Worked example: write it, one line at a time</h3></div>
+        <p class="small">The order to think in:</p>
+        <ol class="plain" id="p-skeleton"></ol>
+        <p class="small">Before each click, say what the next line should be. Then reveal it and read why it is there.</p>
+        <ol class="code" id="w-code"></ol>
+        <p class="note" id="w-note"><span class="where">Nothing revealed yet</span>Start with the first line.</p>
+        <div class="row">
+          <button type="button" class="btn primary" id="w-next">Reveal the next line</button>
+          <button type="button" class="btn" id="w-all">Show all</button>
+          <button type="button" class="btn" id="w-none">Hide all</button>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="t4">
+        <div class="step-title"><span class="step-num">5</span><h3 id="t4">Worked example: watch it run</h3></div>
+        <p id="p-problem"></p>
+        <div class="run">
+          <div>
+            <ol class="code" id="r-code"></ol>
+            <p class="note" id="r-note"></p>
+          </div>
+          <div>
+            <div class="stage" id="stage"></div>
+            <code class="cur-line" id="r-line"></code>
+            <p class="key" aria-label="What the colours mean"><span class="sw done"></span>done or visited<span class="sw hand"></span>in hand now<span class="sw near"></span>being checked</p>
+            <p class="small" id="r-legend"></p>
+            <dl class="vars" id="r-vars"></dl>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" class="btn" id="c-first">Restart</button>
+          <button type="button" class="btn" id="c-back">Back</button>
+          <button type="button" class="btn primary" id="c-play">Play</button>
+          <button type="button" class="btn" id="c-step">Step</button>
+          <button type="button" class="btn" id="c-loop">Next loop turn</button>
+          <label class="small voice" id="c-voice-label"><input type="checkbox" id="c-voice"> Read aloud</label>
+          <label class="small" for="c-speed">Speed</label>
+          <select id="c-speed"><option value="1500">Slow</option><option value="850" selected>Normal</option><option value="350">Fast</option></select>
+          <input type="range" id="c-seek" min="0" max="0" value="0" aria-label="Position in the run">
+          <span class="count" id="c-count"></span>
+        </div>
+        <p class="small">The highlighted line is the one about to run. The values beside it are from just before it runs. Keys: Space plays, the arrow keys step.</p>
+      </section>
+
+      <section class="step traps" aria-labelledby="tt">
+        <div class="step-title"><span class="step-num">6</span><h3 id="tt">Traps that cost you the round</h3></div>
+        <ul class="trap-list" id="p-traps"></ul>
+      </section>
+
+      <section class="step check-step" aria-labelledby="tq">
+        <div class="step-title"><span class="step-num">7</span><h3 id="tq">Quick check</h3></div>
+        <p class="check-q" id="k-question"></p>
+        <div class="check-options" id="k-options" role="group" aria-label="Answer choices"></div>
+        <div class="check-result" id="k-result" aria-live="polite"></div>
+      </section>
+
+      <section class="step" aria-labelledby="t5">
+        <div class="step-title"><span class="step-num">8</span><h3 id="t5">Now from memory</h3></div>
+        <p class="small">Hide everything above in your head and write the template here. Then compare. Do this until it takes under three minutes.</p>
+        <textarea id="m-text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Your version from memory"></textarea>
+        <div class="row"><button type="button" class="btn" id="m-show">Show the template to compare</button></div>
+        <ol class="code" id="m-code" hidden></ol>
+      </section>
+
+      <div class="row wrap-up">
+        <button type="button" class="btn" id="p-learn" aria-pressed="false">Mark as learned</button>
+        <a class="btn" id="p-drill" href="drills.html">Practise in a drill</a>
+        <button type="button" class="btn" id="p-prev"></button>
+        <button type="button" class="btn primary" id="p-next"></button>
+      </div>
+    </main>
+  </div>
+
+  <section class="quiz" id="quiz" hidden>
+    <p class="lede">Read the problem and name the pattern. Aim for under five seconds a card and ten right in a row. Keys 1 to 4 answer, Enter moves on.</p>
+    <div class="stats"><span id="q-done">0 answered</span><span id="q-right">0 right</span><span id="q-streak">streak 0</span><span id="q-best">best streak 0</span><span id="q-time">average 0.0 s</span></div>
+    <p class="card" id="q-card"></p>
+    <div class="choices" id="q-choices"></div>
+    <div class="verdict" id="q-verdict"><span class="small">Pick an answer.</span></div>
+    <div class="row"><button type="button" class="btn primary" id="q-next" disabled>Next card</button></div>
+  </section>
+</div>
+
+<script src="patterns-data.js"></script>
+<script>
+(() => {
+  "use strict";
+  const LAB = window.PATTERN_LAB;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const SVG = "http://www.w3.org/2000/svg";
+  if (!LAB) { $("p-title").textContent = "The pattern data did not load. Reload the page."; return; }
+
+  const P = LAB.patterns;
+  let cur = P[0], at = 0, shown = 0, timer = 0, view = null;
+
+  // ---------- look (light or dark page) ----------
+  let look = "light";
+  try {
+    look = localStorage.getItem("round1-look") || (JSON.parse(localStorage.getItem("round1-drills.v1") || "{}").look) || "light";
+  } catch (_) { /* storage may be off */ }
+  function applyLook() {
+    document.documentElement.setAttribute("data-look", look === "dark" ? "dark" : "light");
+    $("look").textContent = look === "dark" ? "Switch to light" : "Switch to dark";
+  }
+  $("look").addEventListener("click", () => {
+    look = look === "dark" ? "light" : "dark";
+    try { localStorage.setItem("round1-look", look); } catch (_) { /* storage may be off */ }
+    applyLook();
+  });
+  applyLook();
+
+  // ---------- code lists ----------
+  function fillCode(list, lines) {
+    list.textContent = "";
+    for (const text of lines) { const li = el("li"); li.append(el("span", "", text || " ")); list.append(li); }
+  }
+
+  // ---------- 3D views. Each returns update(vars, step). ----------
+  const key = (pair) => pair[0] + "," + pair[1];
+  const VIEWS = {
+    grid(stage, cfg) {
+      const plane = el("div", "plane plane-grid"), board = el("div", "gridboard"), tiles = {};
+      board.style.gridTemplateColumns = "repeat(" + cfg.grid[0].length + ", 52px)";
+      cfg.grid.forEach((row, r) => [...row].forEach((ch, c) => {
+        const t = el("div", "tile " + (ch === "X" ? "land" : "water"), r + "," + c);
+        tiles[r + "," + c] = t; board.append(t);
+      }));
+      plane.append(board); stage.append(plane);
+      return (v, step) => {
+        const seen = new Set((v.seen || []).map(key));
+        const here = v.r !== undefined ? v.r + "," + v.c : "";
+        const near = v.nr !== undefined && step.line >= cfg.nbFrom && step.line <= cfg.nbTo ? v.nr + "," + v.nc : "";
+        for (const k of Object.keys(tiles)) {
+          tiles[k].classList.toggle("seen", seen.has(k));
+          tiles[k].classList.toggle("cur", k === here);
+          tiles[k].classList.toggle("nb", k === near);
+        }
+      };
+    },
+
+    graph(stage, cfg) {
+      const plane = el("div", "plane plane-graph"), box = el("div", "graph"), nodes = {}, lines = [];
+      box.style.width = cfg.width + "px"; box.style.height = cfg.height + "px";
+      const svg = document.createElementNS(SVG, "svg");
+      svg.setAttribute("width", cfg.width); svg.setAttribute("height", cfg.height);
+      const defs = document.createElementNS(SVG, "defs"), marker = document.createElementNS(SVG, "marker"), tip = document.createElementNS(SVG, "path");
+      marker.setAttribute("id", "tip"); marker.setAttribute("viewBox", "0 0 10 10"); marker.setAttribute("refX", "9"); marker.setAttribute("refY", "5");
+      marker.setAttribute("markerWidth", "9"); marker.setAttribute("markerHeight", "9"); marker.setAttribute("orient", "auto-start-reverse"); marker.setAttribute("markerUnits", "userSpaceOnUse");
+      tip.setAttribute("d", "M0 0 L10 5 L0 10 z"); marker.append(tip); defs.append(marker); svg.append(defs);
+      box.append(svg);
+      for (const [a, b, w] of cfg.edges) {
+        const [x1, y1] = cfg.nodes[a], [x2, y2] = cfg.nodes[b];
+        const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        const ln = document.createElementNS(SVG, "line");
+        ln.setAttribute("x1", x1 + ux * 26); ln.setAttribute("y1", y1 + uy * 26);
+        ln.setAttribute("x2", x2 - ux * 28); ln.setAttribute("y2", y2 - uy * 28);
+        if (cfg.directed) ln.setAttribute("marker-end", "url(#tip)");
+        svg.append(ln); lines.push({ a, b, ln });
+        if (w !== null && w !== undefined) {
+          const lab = el("span", "weight", String(w));
+          lab.style.left = (x1 + x2) / 2 + "px"; lab.style.top = (y1 + y2) / 2 + "px";
+          box.append(lab);
+        }
+      }
+      for (const id of Object.keys(cfg.nodes)) {
+        const n = el("div", "node"), ball = el("span", "ball", id), badge = el("span", "badge");
+        n.style.left = cfg.nodes[id][0] + "px"; n.style.top = cfg.nodes[id][1] + "px";
+        badge.hidden = true; ball.append(badge);
+        n.append(el("span", "shadow"), ball); box.append(n);
+        nodes[id] = { n, badge };
+      }
+      plane.append(box); stage.append(plane);
+      const R = cfg.roles;
+      return (v, step) => {
+        const done = new Set(v[R.done] || []);
+        const pending = new Set((v[R.pending] || []).map((x) => (R.pendingIndex !== undefined ? x[R.pendingIndex] : x)));
+        const here = v[R.cur], inLoop = step.line >= cfg.nbFrom && step.line <= cfg.nbTo, near = inLoop ? v[R.nb] : undefined;
+        for (const id of Object.keys(nodes)) {
+          const { n, badge } = nodes[id];
+          n.classList.toggle("done", done.has(id));
+          n.classList.toggle("pending", pending.has(id) && !done.has(id));
+          n.classList.toggle("cur", id === here);
+          n.classList.toggle("nb", id === near);
+          if (R.badge) { const counts = v[R.badge]; badge.hidden = !counts; if (counts) badge.textContent = counts[id]; }
+        }
+        for (const { a, b, ln } of lines) ln.classList.toggle("hot", a === here && b === near);
+      };
+    },
+
+    array(stage, cfg) {
+      const plane = el("div", "plane plane-array"), cells = el("div", "cells"), pairs = el("div", "pairs"), items = el("div", "pairs");
+      plane.append(cells);
+      if (cfg.dict) plane.append(pairs);
+      if (cfg.list) plane.append(items);
+      stage.append(plane);
+      // A pointer is a variable holding a position: either "name", or ["variable", "label to show"].
+      const ptrs = cfg.pointers.map((q) => (Array.isArray(q) ? q : [q, q]));
+      return (v) => {
+        const values = (cfg.arrVar && v[cfg.arrVar]) || cfg.values;
+        const band = cfg.band && v[cfg.band.from] !== undefined && v[cfg.band.to] !== undefined ? cfg.band : null;
+        const marks = (cfg.marks || []).filter((m) => v[m[0]] !== undefined).map((m) => [values.indexOf(v[m[0]]), m[1]]);
+        cells.textContent = "";
+        values.forEach((val, idx) => {
+          const t = el("div", "tile land", String(val));
+          t.append(el("span", "idx", String(idx)));
+          if (cfg.heights) t.style.setProperty("--h", 4 + val * cfg.heights + "px");
+          const names = ptrs.filter((q) => v[q[0]] === idx).map((q) => q[1]);
+          if (names.length) t.classList.add("at");
+          for (const m of marks) if (m[0] === idx) { names.push(m[1]); t.classList.add("settled"); }
+          if (names.length) t.append(el("span", "flag", names.join(" ")));
+          if (band && (idx >= v[band.from] && idx <= v[band.to]) === (band.fill === "inside")) t.classList.add("settled");
+          cells.append(t);
+        });
+        if (cfg.dict) {
+          pairs.textContent = "";
+          const d = v[cfg.dict] || {}, hit = String(v[cfg.dictHit]), keys = Object.keys(d);
+          pairs.append(el("span", "pairs-label", cfg.dict + " ="));
+          if (!keys.length) pairs.append(el("span", "pairs-label", "{ }"));
+          for (const k of keys) pairs.append(el("span", "pair" + (hit === k ? " hit" : ""), k + " → " + d[k]));
+        }
+        if (cfg.list) {
+          items.textContent = "";
+          const list = v[cfg.list] || [];
+          items.append(el("span", "pairs-label", cfg.list + " ="));
+          if (!list.length) items.append(el("span", "pairs-label", "[ ]"));
+          for (const item of list) items.append(el("span", "pair", typeof item === "string" ? item : JSON.stringify(item)));
+        }
+      };
+    }
+  };
+
+  // ---------- one pattern ----------
+  function showPattern(p) {
+    stop();
+    cur = p; at = 0; shown = 0; said.clear();
+    for (const b of $("nav").querySelectorAll(".tab")) {
+      const on = b.dataset.id === p.id;
+      b.setAttribute("aria-pressed", String(on));
+      if (on) b.parentElement.scrollLeft = b.offsetLeft - 10;
+    }
+    const n = P.indexOf(p);
+    $("p-where").textContent = "Lesson " + (n + 1) + " of " + P.length + " · " + p.group;
+    $("p-prev").hidden = n === 0;
+    if (n > 0) $("p-prev").textContent = "Back: " + P[n - 1].title;
+    $("p-next").textContent = n < P.length - 1 ? "Next lesson: " + P[n + 1].title : "Next: spot the pattern quiz";
+    $("p-title").textContent = p.title;
+    const cues = $("p-cues"); cues.textContent = ""; for (const c of p.cues) cues.append(el("li", "", c));
+    $("p-idea").textContent = p.idea;
+    const pick = p.approaches.find((a) => a.pick) || p.approaches[0];
+    $("p-cost").textContent = pick.cost;
+    $("p-cost-why").textContent = pick.name + ". " + pick.verdict;
+    mountPlayer($("p-player"), p.video);
+    $("p-video").textContent = p.video.title; $("p-video").href = "https://www.youtube.com/watch?v=" + p.video.id;
+    $("p-along").href = "drills.html#along=" + p.video.id + "&t=" + encodeURIComponent(p.video.title);
+    const traps = $("p-traps"); traps.textContent = ""; for (const t of p.traps) traps.append(el("li", "", t));
+    renderCheck(p);
+    $("p-drill").textContent = p.drill ? "Practise: drill " + p.drill.id + ", " + p.drill.title : "Practise: spot the pattern quiz";
+    $("p-drill").href = p.drill ? "drills.html#" + p.drill.id : "#quiz";
+    renderLearned();
+    const opts = $("p-options"); opts.textContent = "";
+    for (const a of p.approaches) {
+      const card = el("div", "option" + (a.pick ? " pick" : ""));
+      card.append(el("span", "tag", a.pick ? "Pick this" : "Say it, then move on"), el("span", "name", a.name), el("span", "", a.how), el("span", "cost", a.cost), el("span", "small", a.verdict));
+      opts.append(card);
+    }
+    const sk = $("p-skeleton"); sk.textContent = ""; for (const s of p.skeleton) sk.append(el("li", "", s));
+    fillCode($("w-code"), p.code); fillCode($("r-code"), p.code); fillCode($("m-code"), p.code);
+    $("m-code").hidden = true; $("m-show").textContent = "Show the template to compare"; $("m-text").value = "";
+    $("p-problem").textContent = "Example: " + p.problem;
+    $("r-legend").textContent = p.view.legend;
+    const stage = $("stage"); stage.textContent = "";
+    view = VIEWS[p.view.kind](stage, p.view);
+    $("c-seek").max = String(p.steps.length - 1);
+    renderWrite(); renderRun(); fitStage();
+  }
+
+  // Shrink the drawing when the stage is narrower than it, so nothing is cut off.
+  function fitStage() {
+    const stage = $("stage"), plane = stage.firstElementChild;
+    if (!plane || !plane.offsetWidth) return;
+    plane.style.setProperty("--fit", Math.min(1, (stage.clientWidth - 56) / plane.offsetWidth).toFixed(3));
+  }
+  addEventListener("resize", fitStage);
+
+  function setNote(target, where, text) {
+    target.textContent = "";
+    target.append(el("span", "where", where), document.createTextNode(text));
+  }
+
+  // ---------- step 3: reveal line by line ----------
+  function renderWrite() {
+    [...$("w-code").children].forEach((li, i) => {
+      li.classList.toggle("veiled", i >= shown && cur.code[i].trim() !== "");
+      li.classList.toggle("fresh", i === shown - 1);
+    });
+    if (shown === 0) setNote($("w-note"), "Nothing revealed yet", "Say the first line out loud, then reveal it.");
+    else setNote($("w-note"), "Line " + shown, cur.notes[shown - 1]);
+    $("w-next").disabled = shown >= cur.code.length;
+  }
+  $("w-next").addEventListener("click", () => {
+    shown += 1;
+    while (shown < cur.code.length && cur.code[shown - 1].trim() === "") shown += 1;
+    renderWrite();
+  });
+  $("w-all").addEventListener("click", () => { shown = cur.code.length; renderWrite(); });
+  $("w-none").addEventListener("click", () => { shown = 0; renderWrite(); });
+
+  // ---------- step 4: run ----------
+  function renderRun() {
+    const step = cur.steps[at], prev = at > 0 ? cur.steps[at - 1] : null;
+    [...$("r-code").children].forEach((li, i) => li.classList.toggle("now", i === step.line - 1));
+    const note = cur.notes[step.line - 1];
+    $("r-line").textContent = step.line + "  " + cur.code[step.line - 1].trim();
+    if (step.ret !== undefined) setNote($("r-note"), "Line " + step.line + " · finished", "Returns " + step.ret + ". " + note);
+    else setNote($("r-note"), "Line " + step.line + " · about to run", note);
+    const vars = $("r-vars"); vars.textContent = "";
+    for (const name of cur.watch) {
+      const text = step.t[name];
+      const dd = el("dd", prev && prev.t[name] !== text && text !== undefined ? "changed" : "", text === undefined ? "not set yet" : text);
+      vars.append(el("dt", "", name + " ="), dd);
+    }
+    view(step.v, step);
+    $("c-seek").value = String(at);
+    $("c-count").textContent = "Step " + (at + 1) + " of " + cur.steps.length;
+    $("c-back").disabled = at === 0;
+    $("c-step").disabled = $("c-loop").disabled = at >= cur.steps.length - 1;
+    $("c-play").textContent = timer ? "Pause" : (at >= cur.steps.length - 1 ? "Play again" : "Play");
+  }
+  function go(n) { at = Math.max(0, Math.min(cur.steps.length - 1, n)); renderRun(); }
+  // Playing is a chain of timeouts, not an interval, so a spoken note can hold a step until it has been read.
+  // runId changes on every stop: a callback from an earlier run sees a different id and does nothing.
+  const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+  const said = new Set();
+  let runId = 0, speaking = null;
+  function stop() {
+    clearTimeout(timer); timer = 0; runId += 1;
+    if (canSpeak) speechSynthesis.cancel();
+  }
+  function present() {
+    const line = cur.steps[at].line, mine = runId;
+    const advance = () => {
+      if (mine !== runId) return;
+      if (at >= cur.steps.length - 1) { stop(); renderRun(); return; }
+      go(at + 1); present();
+    };
+    if (canSpeak && $("c-voice").checked && !said.has(line)) {
+      // Each line's note is read the first time the line comes up; after that the step uses the normal speed.
+      said.add(line);
+      let moved = false;
+      const next = () => { if (moved || mine !== runId) return; moved = true; clearTimeout(timer); timer = setTimeout(advance, 300); };
+      speaking = new SpeechSynthesisUtterance(cur.notes[line - 1]);
+      speaking.onend = next; speaking.onerror = next;
+      speechSynthesis.speak(speaking);
+      timer = setTimeout(next, 12000);
+    } else {
+      timer = setTimeout(advance, Number($("c-speed").value));
+    }
+  }
+  function play() {
+    if (timer) { stop(); renderRun(); return; }
+    if (at >= cur.steps.length - 1) { at = 0; said.clear(); }
+    present();
+    renderRun();
+  }
+  $("c-first").addEventListener("click", () => { stop(); said.clear(); go(0); });
+  $("c-voice-label").hidden = !canSpeak;
+  $("c-voice").addEventListener("change", (e) => { if (!e.target.checked && canSpeak) speechSynthesis.cancel(); });
+  $("p-prev").addEventListener("click", () => { location.hash = P[P.indexOf(cur) - 1].id; scrollTo(0, 0); });
+  $("p-next").addEventListener("click", () => { const n = P.indexOf(cur); location.hash = n < P.length - 1 ? P[n + 1].id : "quiz"; scrollTo(0, 0); });
+  $("c-back").addEventListener("click", () => { stop(); go(at - 1); });
+  $("c-step").addEventListener("click", () => { stop(); go(at + 1); });
+  $("c-play").addEventListener("click", play);
+  $("c-loop").addEventListener("click", () => {
+    stop();
+    let n = at + 1;
+    while (n < cur.steps.length - 1 && cur.steps[n].line !== cur.loop_line) n += 1;
+    go(n);
+  });
+  $("c-seek").addEventListener("input", (e) => { stop(); go(Number(e.target.value)); });
+  $("c-speed").addEventListener("change", () => { if (timer) { stop(); play(); } });
+
+  // ---------- step 5: from memory ----------
+  $("m-show").addEventListener("click", () => {
+    const hidden = $("m-code").hidden;
+    $("m-code").hidden = !hidden;
+    $("m-show").textContent = hidden ? "Hide the template" : "Show the template to compare";
+  });
+  $("m-text").addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    const t = e.target;
+    if (!document.execCommand || !document.execCommand("insertText", false, "    ")) t.setRangeText("    ", t.selectionStart, t.selectionEnd, "end");
+  });
+
+  // ---------- quiz ----------
+  const Q = LAB.quiz, keys = Object.keys(Q.names);
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let deck = [], card = null, answered = false, shownAt = 0;
+  const score = { done: 0, right: 0, streak: 0, best: 0, ms: 0 };
+  try { score.best = Number(localStorage.getItem("round1-quiz-best")) || 0; } catch (_) { /* storage may be off */ }
+
+  function renderScore() {
+    $("q-done").textContent = score.done + " answered";
+    $("q-right").textContent = score.right + " right";
+    $("q-streak").textContent = "streak " + score.streak;
+    $("q-best").textContent = "best streak " + score.best;
+    $("q-time").textContent = "average " + (score.done ? score.ms / score.done / 1000 : 0).toFixed(1) + " s";
+  }
+  function nextCard() {
+    if (!deck.length) deck = shuffle(Q.cards.slice());
+    card = deck.pop(); answered = false; shownAt = Date.now();
+    $("q-card").textContent = card.prompt;
+    const options = shuffle([card.answer, ...shuffle(keys.filter((k) => k !== card.answer)).slice(0, 3)]);
+    const box = $("q-choices"); box.textContent = "";
+    options.forEach((k, i) => {
+      const b = el("button", "btn", (i + 1) + ". " + Q.names[k]);
+      b.type = "button"; b.dataset.key = k;
+      b.addEventListener("click", () => answer(k));
+      box.append(b);
+    });
+    const v = $("q-verdict"); v.textContent = ""; v.append(el("span", "small", "Pick an answer."));
+    $("q-next").disabled = true;
+  }
+  function answer(k) {
+    if (answered) return;
+    answered = true;
+    const ok = k === card.answer, secs = (Date.now() - shownAt) / 1000;
+    score.done += 1; score.ms += Date.now() - shownAt;
+    if (ok) { score.right += 1; score.streak += 1; } else score.streak = 0;
+    if (score.streak > score.best) { score.best = score.streak; try { localStorage.setItem("round1-quiz-best", String(score.best)); } catch (_) { /* storage may be off */ } }
+    for (const b of $("q-choices").children) {
+      b.disabled = true;
+      if (b.dataset.key === card.answer) b.classList.add("right");
+      else if (b.dataset.key === k) b.classList.add("wrong");
+    }
+    const c = $("q-card"), i = card.prompt.indexOf(card.cue);
+    c.textContent = "";
+    c.append(document.createTextNode(card.prompt.slice(0, i)), el("strong", "", card.cue), document.createTextNode(card.prompt.slice(i + card.cue.length)));
+    const v = $("q-verdict"); v.textContent = "";
+    v.append(el("strong", "", (ok ? "Right, in " : "Not this one. Took ") + secs.toFixed(1) + " s. Use: " + Q.names[card.answer]),
+             el("span", "", Q.tells[card.answer]),
+             el("span", "small", "The cue is underlined in the problem."));
+    const lesson = Q.lessons && Q.lessons[card.answer];
+    if (lesson) { const a = el("a", "", "See this pattern run, line by line"); a.href = "#" + lesson; v.append(a); }
+    $("q-next").disabled = false;
+    renderScore();
+  }
+  $("q-next").addEventListener("click", nextCard);
+
+  // ---------- views and keys ----------
+  function showView(name) {
+    const quiz = name === "quiz";
+    if (quiz) stop();
+    $("learn").hidden = quiz; $("quiz").hidden = !quiz;
+    if (!quiz) fitStage();
+    $("view-learn").setAttribute("aria-pressed", String(!quiz));
+    $("view-quiz").setAttribute("aria-pressed", String(quiz));
+    if (quiz && !card) { renderScore(); nextCard(); }
+  }
+  function route() {
+    const h = location.hash.replace("#", "");
+    if (h === "quiz") { showView("quiz"); return; }
+    showView("learn");
+    showPattern(P.find((p) => p.id === h) || cur);
+  }
+  $("view-learn").addEventListener("click", () => { location.hash = cur.id; });
+  $("view-quiz").addEventListener("click", () => { location.hash = "quiz"; });
+  // ---------- quick check ----------
+  function renderCheck(p) {
+    const c = p.check, box = $("k-options");
+    $("k-question").textContent = c.question; box.textContent = ""; $("k-result").textContent = "";
+    c.options.forEach((text, i) => {
+      const b = el("button", "check-option"); b.type = "button";
+      b.append(el("span", "letter", "ABCD"[i]), el("span", "", text));
+      b.addEventListener("click", () => {
+        for (const o of box.children) o.disabled = true;
+        box.children[c.answer].classList.add("right");
+        if (i !== c.answer) b.classList.add("wrong");
+        const res = $("k-result"); res.textContent = "";
+        const line = el("p", ""); line.append(el("strong", "", i === c.answer ? "Correct. " : "Not quite. "), c.why);
+        const again = el("button", "btn", "Try again"); again.type = "button";
+        again.addEventListener("click", () => renderCheck(p));
+        res.append(line, again);
+      });
+      box.append(b);
+    });
+  }
+
+  // ---------- learned lessons (kept in this browser) ----------
+  const LEARNED_KEY = "round1-learned";
+  let learned = new Set();
+  try { learned = new Set(JSON.parse(localStorage.getItem(LEARNED_KEY) || "[]")); } catch (_) { /* storage may be off */ }
+  function renderLearned() {
+    const n = P.filter((p) => learned.has(p.id)).length;
+    $("learn-fill").style.width = (n / P.length * 100) + "%";
+    $("learn-fill").dataset.empty = String(n === 0 || n === P.length);
+    $("learn-track").setAttribute("aria-valuemax", String(P.length)); $("learn-track").setAttribute("aria-valuenow", String(n));
+    $("learn-text").textContent = n + " of " + P.length + " learned";
+    for (const b of $("nav").querySelectorAll(".tab")) b.classList.toggle("learned", learned.has(b.dataset.id));
+    if (!cur) return;
+    const on = learned.has(cur.id);
+    $("p-learn").setAttribute("aria-pressed", String(on));
+    $("p-learn").textContent = on ? "Learned" : "Mark as learned";
+    $("p-learn").classList.toggle("primary", on);
+  }
+  $("p-learn").addEventListener("click", () => {
+    if (learned.has(cur.id)) learned.delete(cur.id); else learned.add(cur.id);
+    try { localStorage.setItem(LEARNED_KEY, JSON.stringify([...learned])); } catch (_) { /* storage may be off */ }
+    renderLearned();
+  });
+
+  let navRow = null, navGroup = "";
+  P.forEach((p, n) => {
+    if (p.group !== navGroup) {
+      navGroup = p.group; navRow = el("div", "nav-row");
+      $("nav").append(el("span", "nav-group", p.group), navRow);
+    }
+    const b = el("button", "tab");
+    b.append(el("span", "", (n + 1) + ". " + p.title), el("span", "pill pass done-mark", "Learned"));
+    b.type = "button"; b.dataset.id = p.id;
+    b.addEventListener("click", () => { location.hash = p.id; });
+    navRow.append(b);
+  });
+  document.addEventListener("keydown", (e) => {
+    const tag = e.target.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT" || tag === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!$("quiz").hidden) {
+      if (e.key >= "1" && e.key <= "4") { const b = $("q-choices").children[Number(e.key) - 1]; if (b) b.click(); }
+      else if (e.key === "Enter" && answered) { e.preventDefault(); nextCard(); }
+      return;
+    }
+    if (tag === "BUTTON" || tag === "A") { if (e.key === " " || e.key === "Enter") return; }
+    if (e.key === " ") { e.preventDefault(); play(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(at + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(at - 1); }
+  });
+  addEventListener("hashchange", route);
+  route();
+})();
+</script>
+<script src="tour.js"></script>
+<script>
+/* The spoken tour of the lab. It starts from the lesson view, so it leaves the quiz first. */
+Tour.attach(document.getElementById("tour"), [
+  { el: "#nav", title: "Twelve lessons",
+    before: function () { if (location.hash === "#quiz") document.getElementById("view-learn").click(); },
+    text: "Lessons run from basics to graphs. Start with lesson one, Two Sum, and go in order. Every lesson has the same eight steps." },
+  { el: 'section[aria-labelledby="t1"]', title: "Step 1: Key ideas",
+    text: "The words in a problem that point to this pattern, the idea in one line, and what it costs." },
+  { el: 'section[aria-labelledby="tv"]', title: "Step 2: Watch a walkthrough",
+    text: "Press play to watch a video on this problem. On a wide screen it stays at the side while you work through the steps and the quick check. Code along opens it next to an editor." },
+  { el: 'section[aria-labelledby="t2"]', title: "Step 3: Choose the approach",
+    text: "Three ways to solve it, each with its cost. In the interview, say these out loud before you pick one." },
+  { el: 'section[aria-labelledby="t3"]', title: "Step 4: Write it line by line",
+    text: "Say what the next line should be. Then press Reveal the next line and read why it is there." },
+  { el: "#stage", title: "Step 5: Watch it run",
+    text: "The picture shows the data while the code runs. The highlighted line of code is the one about to run." },
+  { el: ".controls", title: "The player",
+    text: "Play runs it like a video. Step moves one line. Next loop turn jumps to the next trip around the loop. Tick Read aloud to hear each line explained." },
+  { el: 'section[aria-labelledby="tt"]', title: "Step 6: Traps",
+    text: "The mistakes people make with this pattern in Python. Read them before you write it yourself." },
+  { el: 'section[aria-labelledby="tq"]', title: "Step 7: Quick check",
+    text: "One question to test the idea. Pick an answer and read why." },
+  { el: 'section[aria-labelledby="t5"]', title: "Step 8: From memory",
+    text: "This step matters most. Write the code yourself with nothing showing, then compare it with the template." },
+  { el: ".wrap-up", title: "Wrap up",
+    text: "Mark the lesson as learned, practise it in its drill, or move on to the next lesson." },
+  { el: "#view-quiz", title: "Spot the pattern",
+    text: "A timed quiz. Read a problem, name the pattern, and aim for under five seconds a card." },
+  { el: "#to-drills", title: "Drills",
+    text: "The drills are where you practise against the clock. Learn a pattern here, then go back and solve its drill." }
+]);
+</script>
+</body>
+</html>

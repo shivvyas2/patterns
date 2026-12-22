@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashcards · Patterns</title>
+<meta name="description" content="Spaced-repetition flashcards for 100 LeetCode problems: the cue, the pattern and the key idea of each. Progress stays in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="problems.html">Problems</a>
+        <a href="patterns.html">Pattern lab</a>
+        <a href="drills.html">Drills</a>
+        <a href="flashcards.html" aria-current="page">Flashcards</a>
+      </nav>
+      <span class="bar"><button type="button" class="btn" id="look">Switch to dark</button></span>
+    </div>
+    <div class="section-head">
+      <h1>Flash<em>cards</em></h1>
+      <span class="progress" id="progress"></span>
+    </div>
+    <p class="lede">Cards you know come back less often; cards you miss come back soon. Your progress stays in this browser.</p>
+    <label class="search">
+      <span class="small">Deck</span>
+      <select id="deck"><option value="">All patterns</option></select>
+    </label>
+  </header>
+
+  <section class="panel study" aria-live="polite">
+    <p class="small" id="source"></p>
+    <p class="flash-q" id="front"></p>
+    <p class="flash-a" id="answer" hidden></p>
+    <div class="row" id="controls">
+      <button type="button" class="btn primary" id="reveal">Show the answer</button>
+    </div>
+    <div class="row" id="grade" hidden>
+      <button type="button" class="btn" data-grade="again">Missed it</button>
+      <button type="button" class="btn" data-grade="good">Got it</button>
+      <button type="button" class="btn primary" data-grade="easy">Easy</button>
+    </div>
+    <p class="small" id="keys">Keys: Space shows the answer, then 1 missed, 2 got it, 3 easy.</p>
+  </section>
+
+  <footer class="small foot-note">
+    Problem statements belong to LeetCode. These cards are original.
+  </footer>
+</div>
+
+<script src="problems-data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  const { $, el, read, write, look, PATTERN_NAME } = window.Site;
+  look($("look"));
+  const P = window.PROBLEMS, names = PATTERN_NAME();
+  const KEY = "patterns-cards.v1";
+  const MINUTE = 60 * 1000, DAY = 24 * 60 * MINUTE;
+  const NEW_PER_SESSION = 15;
+
+  // Every card has a stable id: problem slug + card number.
+  const cards = P.problems.flatMap((p) => p.flashcards.map((c, i) => ({ id: `${p.slug}#${i}`, problem: p, ...c })));
+
+  // Leitner-style schedule. A card sits in a box; each box waits longer before the card returns.
+  // Missed: back to box 0, see it again in 10 minutes. Got it: up one box. Easy: up two.
+  const WAIT = [10 * MINUTE, 1 * DAY, 3 * DAY, 7 * DAY, 16 * DAY, 35 * DAY, 80 * DAY];
+  function schedule(entry, grade, now) {
+    const box = entry ? entry.box : 0;
+    const next = grade === "again" ? 0 : Math.min(box + (grade === "easy" ? 2 : 1), WAIT.length - 1);
+    return { box: next, due: now + WAIT[next], seen: (entry?.seen || 0) + 1 };
+  }
+
+  const progress = read(KEY, {});
+  for (const p of P.patterns) { const o = el("option", "", p.name); o.value = p.id; $("deck").appendChild(o); }
+  const only = new URLSearchParams(location.search).get("p");
+  const deckPattern = () => $("deck").value;
+  $("deck").addEventListener("change", () => { queue = build(); show(); });
+
+  // Due cards first (oldest due first), then a few new ones.
+  function build() {
+    const now = Date.now();
+    const pool = cards.filter((c) => (only ? c.problem.slug === only : !deckPattern() || c.problem.pattern === deckPattern()));
+    const due = pool.filter((c) => progress[c.id] && progress[c.id].due <= now).sort((a, b) => progress[a.id].due - progress[b.id].due);
+    const fresh = pool.filter((c) => !progress[c.id]).slice(0, only ? pool.length : NEW_PER_SESSION);
+    return [...due, ...fresh];
+  }
+
+  let queue = build(), current = null;
+  function counts() {
+    const known = cards.filter((c) => progress[c.id] && progress[c.id].box >= 2).length;
+    $("progress").textContent = `${queue.length} to review now · ${known} of ${cards.length} known`;
+  }
+  function show() {
+    counts();
+    current = queue[0] || null;
+    $("answer").hidden = true; $("grade").hidden = true; $("controls").hidden = false;
+    if (!current) {
+      $("source").textContent = "";
+      $("front").textContent = "Nothing to review right now.";
+      $("controls").hidden = true;
+      $("answer").hidden = false;
+      $("answer").textContent = "Come back later, pick another deck, or solve a problem to unlock its cards.";
+      return;
+    }
+    const p = current.problem;
+    $("source").innerHTML = "";
+    const a = el("a", "", `${p.number}. ${p.title}`); a.href = "problem.html?p=" + p.slug;
+    $("source").append(a, ` · ${names[p.pattern]}`);
+    $("front").textContent = current.front;
+    $("answer").textContent = current.back;
+  }
+  function reveal() { if (!current) return; $("answer").hidden = false; $("controls").hidden = true; $("grade").hidden = false; }
+  function grade(g) {
+    if (!current || $("grade").hidden) return;
+    const now = Date.now();
+    progress[current.id] = schedule(progress[current.id], g, now);
+    write(KEY, progress);
+    queue.shift();
+    if (g === "again") queue.splice(Math.min(3, queue.length), 0, current); // see it again soon in this session
+    show();
+  }
+  $("reveal").addEventListener("click", reveal);
+  for (const b of $("grade").querySelectorAll("button")) b.addEventListener("click", () => grade(b.dataset.grade));
+  addEventListener("keydown", (e) => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === " ") { e.preventDefault(); reveal(); }
+    if (e.key === "1") grade("again");
+    if (e.key === "2") grade("good");
+    if (e.key === "3") grade("easy");
+  });
+  show();
+})();
+</script>
+</body>
+</html>

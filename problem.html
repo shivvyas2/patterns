@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem · Patterns</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="problems.html">Problems</a>
+        <a href="patterns.html">Pattern lab</a>
+        <a href="drills.html">Drills</a>
+        <a href="flashcards.html">Flashcards</a>
+      </nav>
+      <span class="bar"><button type="button" class="btn" id="look">Switch to dark</button></span>
+    </div>
+    <p class="small"><a id="back" href="problems.html">All problems</a> · <span id="pattern-name"></span></p>
+    <h1 id="title"></h1>
+    <div class="row" id="meta"></div>
+    <p class="lede" id="summary"></p>
+  </header>
+
+  <div class="cols">
+    <section class="panel lime" aria-labelledby="h-cue">
+      <h3 id="h-cue">Listen for</h3>
+      <ul class="chips" id="cues"></ul>
+      <h3>The idea</h3>
+      <p id="idea"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-app">
+      <h3 id="h-app">Approaches</h3>
+      <ol class="approaches" id="approaches"></ol>
+    </section>
+  </div>
+
+  <section class="panel solve" aria-labelledby="h-solve">
+    <div class="section-head">
+      <h2 id="h-solve">Solve it</h2>
+      <span class="row">
+        <button type="button" class="btn" id="reset">Start over</button>
+        <button type="button" class="btn" id="show">Show the solution</button>
+        <button type="button" class="btn primary" id="run">Run the checks</button>
+      </span>
+    </div>
+    <p class="small">Python. Runs in your browser; nothing is sent anywhere. ListNode and TreeNode are ready to use, as on LeetCode. The first run takes a few seconds to start Python.</p>
+    <textarea id="editor" spellcheck="false" aria-label="Your code" rows="16"></textarea>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <div class="cols">
+    <section class="panel coral-soft" aria-labelledby="h-traps">
+      <h3 id="h-traps">Traps</h3>
+      <ul class="trap-list" id="traps"></ul>
+    </section>
+    <section class="panel" aria-labelledby="h-follow">
+      <h3 id="h-follow">Follow-up questions</h3>
+      <div id="followups"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-cards">
+    <div class="section-head">
+      <h3 id="h-cards">Flashcards</h3>
+      <a class="btn" id="study" href="flashcards.html">Review these</a>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel soft" aria-labelledby="h-rel">
+    <h3 id="h-rel">Try next</h3>
+    <ul class="row" id="related"></ul>
+  </section>
+
+  <footer class="small foot-note">
+    The official problem statement is on LeetCode. The explanation, solution and checks here are original.
+  </footer>
+</div>
+
+<script src="problems-data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  const { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run } = window.Site;
+  look($("look"));
+  const P = window.PROBLEMS;
+  const slug = new URLSearchParams(location.search).get("p");
+  const p = P.problems.find((x) => x.slug === slug);
+  if (!p) { $("title").textContent = "Problem not found"; $("summary").innerHTML = '<a href="problems.html">See all 100 problems</a>'; return; }
+  const bySlug = Object.fromEntries(P.problems.map((x) => [x.slug, x]));
+
+  document.title = `${p.number}. ${p.title} · Patterns`;
+  $("title").textContent = `${p.number}. ${p.title}`;
+  $("pattern-name").textContent = PATTERN_NAME()[p.pattern];
+  $("back").href = "problems.html?pattern=" + p.pattern;
+  const meta = $("meta");
+  meta.appendChild(el("span", "pill diff-" + p.difficulty.toLowerCase(), p.difficulty));
+  for (const l of p.lists) meta.appendChild(el("span", "pill", LIST_NAME[l]));
+  const lc = el("a", "btn", p.premium ? "Read it on LeetCode (Premium)" : "Read it on LeetCode");
+  lc.href = p.url; lc.target = "_blank"; lc.rel = "noopener";
+  meta.appendChild(lc);
+  if (solved().has(p.slug)) meta.appendChild(el("span", "pill solved", "Solved"));
+  $("summary").textContent = p.summary;
+  for (const c of p.cues) $("cues").appendChild(el("li", "chip", c));
+  $("idea").textContent = p.idea;
+  for (const a of p.approaches) {
+    const li = el("li");
+    li.appendChild(el("strong", "", a.name));
+    li.appendChild(el("p", "", a.idea));
+    li.appendChild(el("p", "small mono", `Time ${a.time} · Space ${a.space}`));
+    $("approaches").appendChild(li);
+  }
+  for (const t of p.traps) $("traps").appendChild(el("li", "", t));
+  for (const f of p.followups) {
+    const d = el("details", "follow");
+    d.appendChild(el("summary", "", f.q));
+    d.appendChild(el("p", "", f.a));
+    $("followups").appendChild(d);
+  }
+  for (const c of p.flashcards) {
+    const card = el("button", "flash");
+    card.type = "button";
+    card.appendChild(el("span", "flash-front", c.front));
+    const back = el("span", "flash-back", c.back);
+    back.hidden = true;
+    card.appendChild(back);
+    card.addEventListener("click", () => { back.hidden = !back.hidden; });
+    $("cards").appendChild(card);
+  }
+  $("study").href = "flashcards.html?p=" + p.slug;
+  for (const r of p.related) {
+    const q = bySlug[r];
+    if (!q) continue;
+    const li = el("li"), a = el("a", "btn", q.title);
+    a.href = "problem.html?p=" + r;
+    li.appendChild(a);
+    $("related").appendChild(li);
+  }
+
+  // Your code is kept in this browser per problem.
+  const KEY = "patterns-code.v1";
+  const saved = read(KEY, {});
+  const editor = $("editor");
+  editor.value = saved[p.slug] || p.starter;
+  editor.addEventListener("input", () => { saved[p.slug] = editor.value; write(KEY, saved); });
+  editor.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const s = editor.selectionStart;
+      editor.setRangeText("    ", s, editor.selectionEnd, "end");
+      editor.dispatchEvent(new Event("input"));
+    }
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); check(); }
+  });
+  $("reset").addEventListener("click", () => {
+    editor.value = p.starter;
+    delete saved[p.slug]; write(KEY, saved);
+  });
+  $("show").addEventListener("click", () => {
+    const shown = $("show").dataset.shown === "1";
+    if (!shown) { $("show").dataset.mine = editor.value; editor.value = p.solution; $("show").textContent = "Back to my code"; }
+    else { editor.value = $("show").dataset.mine || p.starter; $("show").textContent = "Show the solution"; }
+    $("show").dataset.shown = shown ? "0" : "1";
+  });
+
+  async function check() {
+    const out = $("result");
+    out.textContent = "";
+    out.appendChild(el("p", "small", "Running…"));
+    $("run").disabled = true;
+    const report = await run(editor.value, p.tests);
+    $("run").disabled = false;
+    out.textContent = "";
+    if (report.compile_error) { out.appendChild(el("p", "note bad", report.compile_error)); return; }
+    const passed = report.cases.filter((c) => c.ok).length;
+    const all = passed === report.cases.length;
+    out.appendChild(el("p", "note " + (all ? "good" : "bad"), all ? `All ${passed} checks pass.` : `${passed} of ${report.cases.length} checks pass.`));
+    const ul = el("ul", "cases");
+    for (const c of report.cases) ul.appendChild(el("li", c.ok ? "ok" : "bad", (c.ok ? "Pass: " : "Fail: ") + c.name + (c.ok ? "" : ". " + c.why)));
+    out.appendChild(ul);
+    if (report.stdout) { const pre = el("pre", "", report.stdout); out.appendChild(pre); }
+    if (all && $("show").dataset.shown !== "1") markSolved(p.slug);
+  }
+  $("run").addEventListener("click", check);
+})();
+</script>
+</body>
+</html>

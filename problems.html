@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 LeetCode problems by pattern · Patterns</title>
+<meta name="description" content="The 100 most common LeetCode interview problems, grouped by pattern, with every Blind 75 problem. Filter by difficulty and list, then solve each one in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="problems.html" aria-current="page">Problems</a>
+        <a href="patterns.html">Pattern lab</a>
+        <a href="drills.html">Drills</a>
+        <a href="flashcards.html">Flashcards</a>
+      </nav>
+      <span class="bar"><button type="button" class="btn" id="look">Switch to dark</button></span>
+    </div>
+    <div class="section-head">
+      <h1>The <em>100</em></h1>
+      <span class="progress" id="progress"></span>
+    </div>
+    <p class="lede">Grouped by the pattern that solves them, easiest first in each group. Open one to see the cue, the idea, and a solution you can run.</p>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <label class="search">
+      <span class="small">Search</span>
+      <input type="search" id="q" placeholder="Name or number" autocomplete="off">
+    </label>
+    <div class="chips" role="group" aria-label="Difficulty" id="diff"></div>
+    <div class="chips" role="group" aria-label="List" id="list"></div>
+    <label class="search">
+      <span class="small">Pattern</span>
+      <select id="pattern"><option value="">All patterns</option></select>
+    </label>
+  </section>
+
+  <div id="groups"></div>
+  <p class="small" id="empty" hidden>No problem matches. Clear a filter to see more.</p>
+
+  <footer class="small foot-note">
+    Problem statements belong to LeetCode, and every problem links there. The explanations, solutions and checks here are original.
+  </footer>
+</div>
+
+<script src="problems-data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  const { $, el, look, PATTERN_NAME, LIST_NAME, solved } = window.Site;
+  look($("look"));
+  const P = window.PROBLEMS, names = PATTERN_NAME(), done = solved();
+  const state = { q: "", diff: "", list: "", pattern: new URLSearchParams(location.search).get("pattern") || "" };
+
+  function chips(box, key, options) {
+    for (const [value, label] of options) {
+      const b = el("button", "chip", label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state[key] === value));
+      b.addEventListener("click", () => {
+        state[key] = value;
+        for (const c of box.children) c.setAttribute("aria-pressed", String(c === b));
+        render();
+      });
+      box.appendChild(b);
+    }
+  }
+  chips($("diff"), "diff", [["", "Any difficulty"], ["Easy", "Easy"], ["Medium", "Medium"], ["Hard", "Hard"]]);
+  chips($("list"), "list", [["", "All 100"], ["b75", "Blind 75"], ["nc150", "NeetCode 150"]]);
+  for (const p of P.patterns) { const o = el("option", "", p.name); o.value = p.id; $("pattern").appendChild(o); }
+  $("pattern").value = state.pattern;
+  $("pattern").addEventListener("change", (e) => { state.pattern = e.target.value; render(); });
+  $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+  const order = { Easy: 0, Medium: 1, Hard: 2 };
+  function matches(p) {
+    if (state.diff && p.difficulty !== state.diff) return false;
+    if (state.list && !p.lists.includes(state.list)) return false;
+    if (state.pattern && p.pattern !== state.pattern) return false;
+    if (state.q && !(p.title.toLowerCase().includes(state.q) || String(p.number) === state.q)) return false;
+    return true;
+  }
+
+  function row(p) {
+    const li = el("li", "prob" + (done.has(p.slug) ? " done" : ""));
+    const a = el("a", "prob-title", p.title);
+    a.href = "problem.html?p=" + p.slug;
+    li.appendChild(el("span", "prob-num mono", String(p.number)));
+    li.appendChild(a);
+    const meta = el("span", "prob-meta");
+    meta.appendChild(el("span", "pill diff-" + p.difficulty.toLowerCase(), p.difficulty));
+    if (p.lists.includes("b75")) meta.appendChild(el("span", "pill", LIST_NAME.b75));
+    if (p.premium) meta.appendChild(el("span", "pill", "Premium on LeetCode"));
+    if (done.has(p.slug)) meta.appendChild(el("span", "pill solved", "Solved"));
+    li.appendChild(meta);
+    return li;
+  }
+
+  function render() {
+    const box = $("groups");
+    box.textContent = "";
+    let shown = 0;
+    for (const pat of P.patterns) {
+      const items = P.problems.filter((p) => p.pattern === pat.id && matches(p))
+        .sort((a, b) => order[a.difficulty] - order[b.difficulty]);
+      if (!items.length) continue;
+      shown += items.length;
+      const sec = el("section", "panel group");
+      const head = el("div", "section-head");
+      head.appendChild(el("h2", "", pat.name));
+      const all = P.problems.filter((p) => p.pattern === pat.id);
+      head.appendChild(el("span", "small", `${all.filter((p) => done.has(p.slug)).length} of ${all.length} solved`));
+      sec.appendChild(head);
+      const ul = el("ul", "prob-list");
+      items.forEach((p) => ul.appendChild(row(p)));
+      sec.appendChild(ul);
+      box.appendChild(sec);
+    }
+    $("empty").hidden = shown > 0;
+    $("progress").textContent = `${done.size} of ${P.problems.length} solved`;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

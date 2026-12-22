@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns: learn LeetCode by pattern</title>
+<meta name="description" content="100 common LeetCode problems grouped by the pattern that solves them, with the cue to listen for, a solution you can run in your browser, follow-up questions and flashcards. Free.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <nav class="site-nav" id="top-links" aria-label="Pages">
+        <a href="problems.html">Problems</a>
+        <a href="patterns.html">Pattern lab</a>
+        <a href="drills.html">Drills</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="patterns.html#quiz">Spot the pattern</a>
+      </nav>
+      <span class="bar">
+        <button type="button" class="btn" id="look">Switch to dark</button>
+      </span>
+    </div>
+    <div class="hero">
+      <h1>Learn LeetCode by <em>pattern</em></h1>
+      <p class="lede">100 common interview problems, grouped by the pattern that solves them. Each one has the cue to listen for, the idea, a solution you can run in your browser, the follow-up questions interviewers ask, and flashcards to keep it.</p>
+      <div class="row">
+        <a class="btn primary" href="problems.html">Browse the 100 problems</a>
+        <a class="btn" href="patterns.html">Start with the pattern lab</a>
+        <a class="btn" href="flashcards.html">Review flashcards</a>
+      </div>
+      <p class="small" id="counts"></p>
+    </div>
+  </header>
+
+  <section class="stack" id="map" aria-labelledby="h-map">
+    <div class="section-head">
+      <div>
+        <h2 id="h-map">Every pattern on <em>one screen</em></h2>
+        <p class="lede">Read the cue, say the pattern. If a cue doesn't ring a bell, open its lesson and watch the code run.</p>
+      </div>
+      <a class="btn primary" href="patterns.html#quiz">Quiz me on these</a>
+    </div>
+    <ul class="concepts" id="concepts"></ul>
+  </section>
+
+  <div class="cols">
+    <section class="panel lime" aria-labelledby="h-rules">
+      <h3 id="h-rules">How to practise</h3>
+      <ol>
+        <li>Time yourself and talk out loud the whole time, as you would in the interview.</li>
+        <li>No code until you have asked three questions and said the simple approach with its cost.</li>
+        <li>Before you run anything, trace one example by hand.</li>
+        <li>No solution, no hint and no AI until the timer ends.</li>
+        <li>When you get one wrong, add its flashcards and come back in a day.</li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="h-shape">
+      <h3 id="h-shape">A 45-minute coding interview</h3>
+      <div class="shape" aria-label="Minutes for each part of a coding interview">
+        <span style="flex-grow:5"><b>5</b>Clarify</span>
+        <span style="flex-grow:7"><b>7</b>Approach</span>
+        <span style="flex-grow:18"><b>18</b>Code</span>
+        <span style="flex-grow:8"><b>8</b>Trace by hand</span>
+        <span style="flex-grow:7"><b>7</b>Cost and tests</span>
+      </div>
+      <p class="small">Many interviews have no compiler, so tracing by hand is your only test run. Protect those minutes.</p>
+    </section>
+  </div>
+
+  <footer class="small foot-note">
+    Problem statements belong to LeetCode, and every problem links there. The explanations, solutions and checks here are original.
+    <a href="https://github.com/shivvyas2/patterns">Source on GitHub</a>
+  </footer>
+</div>
+
+<script src="patterns-data.js"></script>
+<script src="problems-data.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function counts() {
+    const P = window.PROBLEMS;
+    if (!P) return;
+    const by = (d) => P.problems.filter((p) => p.difficulty === d).length;
+    const blind = P.problems.filter((p) => p.lists.includes("b75")).length;
+    $("counts").textContent = `${P.problems.length} problems: ${by("Easy")} easy, ${by("Medium")} medium, ${by("Hard")} hard. Includes all ${blind} of the Blind 75, across ${P.patterns.length} patterns.`;
+  }
+
+  function patternMap() {
+    const lab = window.PATTERN_LAB;
+    if (!lab || !lab.quiz) { $("map").hidden = true; return; }
+    const q = lab.quiz, titles = {};
+    let learnedSet = new Set();
+    try { learnedSet = new Set(JSON.parse(localStorage.getItem("round1-learned") || "[]")); } catch (_) { /* storage may be off */ }
+    for (const p of lab.patterns) titles[p.id] = p.title;
+    const withLesson = Object.keys(q.names).filter((k) => q.lessons[k]);
+    const without = Object.keys(q.names).filter((k) => !q.lessons[k]);
+    for (const k of withLesson.concat(without)) {
+      const li = el("li"), card = el("div", "concept");
+      card.appendChild(el("h3", "", q.names[k]));
+      card.appendChild(el("p", "cue", q.tells[k]));
+      const sample = q.cards.find((c) => c.answer === k);
+      if (sample) card.appendChild(el("p", "", "Sounds like: “" + sample.prompt + "”"));
+      const foot = el("div", "foot");
+      if (q.lessons[k] && learnedSet.has(q.lessons[k])) foot.appendChild(el("span", "", "Learned"));
+      if (q.lessons[k]) { const a = el("a", "", "Open the lesson"); a.href = "patterns.html#" + q.lessons[k]; a.setAttribute("aria-label", "Open the lesson: " + q.names[k]); foot.appendChild(a); }
+      else foot.appendChild(el("span", "", "Quiz only, no lesson yet"));
+      card.appendChild(foot); li.appendChild(card); $("concepts").appendChild(li);
+    }
+  }
+
+  // ---------- look ----------
+  let look = "light";
+  try { look = localStorage.getItem("round1-look") === "dark" ? "dark" : "light"; } catch (_) { /* storage may be off */ }
+  function applyLook() {
+    document.documentElement.setAttribute("data-look", look);
+    $("look").textContent = look === "dark" ? "Switch to light" : "Switch to dark";
+  }
+  $("look").addEventListener("click", () => {
+    look = look === "dark" ? "light" : "dark";
+    try { localStorage.setItem("round1-look", look); } catch (_) { /* storage may be off */ }
+    applyLook();
+  });
+
+  applyLook();
+  counts();
+  patternMap();
+})();
+</script>
+</body>
+</html>
