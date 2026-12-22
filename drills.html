@@ -145,7 +145,8 @@ textarea#editor {
   textarea#editor { min-height: 340px; }
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=7ab351da">
+<link rel="stylesheet" href="theme.css?v=dcce3b6b">
+<script src="vendor/editor.js?v=b1dd62f9"></script>
 <script src="player.js?v=eae2ccaf"></script>
 </head>
 <body>
@@ -2141,6 +2142,7 @@ def run_cases(user_code, cases_json, setup=""):
   }
   function onKey(e) {
     const ed = e.target;
+    if (ed._cm) return; // the code editor handles indentation itself
     if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     const s = ed.selectionStart, v = ed.value;
     const lineStart = v.lastIndexOf("\n", s - 1) + 1;
@@ -2387,6 +2389,7 @@ def run_cases(user_code, cases_json, setup=""):
     load();
     if (data && data.code) merge(data);
     applyLook();
+    if (window.CodeEditor) { CodeEditor.upgrade($("editor")); CodeEditor.upgrade($("a-editor")); }
     showDrill();
     spawn();
     wireAlong();

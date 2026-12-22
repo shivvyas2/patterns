@@ -197,7 +197,8 @@ textarea { width: 100%; min-height: 260px; resize: vertical; padding: 12px 14px;
 }
 @media (prefers-reduced-motion: reduce) { .tile, .node .ball { transition: none; } }
 </style>
-<link rel="stylesheet" href="theme.css?v=7ab351da">
+<link rel="stylesheet" href="theme.css?v=dcce3b6b">
+<script src="vendor/editor.js?v=b1dd62f9"></script>
 <script src="player.js?v=eae2ccaf"></script>
 </head>
 <body>
@@ -643,8 +644,9 @@ textarea { width: 100%; min-height: 260px; resize: vertical; padding: 12px 14px;
     $("m-code").hidden = !hidden;
     $("m-show").textContent = hidden ? "Hide the template" : "Show the template to compare";
   });
+  if (window.CodeEditor) CodeEditor.upgrade($("m-text"));
   $("m-text").addEventListener("keydown", (e) => {
-    if (e.key !== "Tab" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (e.target._cm || e.key !== "Tab" || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
     const t = e.target;
     if (!document.execCommand || !document.execCommand("insertText", false, "    ")) t.setRangeText("    ", t.selectionStart, t.selectionEnd, "end");

@@ -6,7 +6,7 @@
 <title>Problem · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=7ab351da">
+<link rel="stylesheet" href="theme.css?v=dcce3b6b">
 </head>
 <body>
 <div class="wrap">
@@ -106,6 +106,7 @@
   </footer>
 </div>
 
+<script src="vendor/editor.js?v=b1dd62f9"></script>
 <script src="problems-data.js?v=649c9281"></script>
 <script src="site.js?v=0b9963c2"></script>
 <script src="player.js?v=eae2ccaf"></script>
@@ -181,6 +182,7 @@
   const starter = lcSetup ? lcSetup.starter : p.starter, solutionText = lcSetup ? lcSetup.solution : p.solution;
   const saved = read(KEY, {});
   const editor = $("editor");
+  if (window.CodeEditor) CodeEditor.upgrade(editor);  // Python colours and indentation; the textarea stays the handle
   // Code written before the LeetCode setup (plain functions) still passes Submit, so it is not hidden.
   editor.value = saved[p.slug] || (lcSetup && read("patterns-code.v1", {})[p.slug]) || starter;
   $("lc-open").href = p.url;

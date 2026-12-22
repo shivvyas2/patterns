@@ -142,7 +142,7 @@ def stamp_assets():
                 return m.group(0)
             digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:8]
             return f'{attr}="{name}?v={digest}"'
-        new = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))(?:\?v=\w+)?"', fresh, text)
+        new = re.sub(r'(src|href)="([\w./-]+\.(?:js|css))(?:\?v=\w+)?"', fresh, text)
         if new != text:
             page.write_text(new)
 

@@ -73,3 +73,13 @@
 **Alternatives.** Making you declare what to watch (precise, but nobody would). Or showing only the reference walkthrough (it never shows why your version goes wrong).
 
 **Tradeoffs.** Guessing pointers by name can miss (a pointer called `p`) or add noise. Watching everything can crowd the stage on big functions, which is why there's a cap of 12. Tracing in the browser is slower than running normally, which is one more reason for the 400-step cap.
+
+## 2026-12-21: A real code editor (Python colours and indentation)
+
+**What changed.** Every code box (Solve it, the Drills editor, Code along, Pattern lab's recall box) is now a CodeMirror 6 editor. It has Python colours that follow light and dark, line numbers, and indentation that works the way you'd expect: Enter keeps the indent and adds one level after a `:`, Tab and Shift-Tab indent or dedent the selected lines, Backspace removes a whole indent level, and brackets close themselves. It also has undo, search and a highlighted current line.
+
+**How.** `tools/editor/entry.js` is bundled once with esbuild into `vendor/editor.js`, so the site still has no build step and doesn't depend on a CDN (`npm run build` in that folder rebuilds it). `CodeEditor.upgrade(textarea)` puts the editor where the textarea was and keeps the textarea as the page's handle. Its `value`, `selectionStart`, `setSelectionRange()` and `focus()` reach the editor, and the editor fires the textarea's `input`, `select`, `keyup`, `click` and `focus` events. So no page code that reads or watches the box had to change. Keys with Cmd, Ctrl or Alt go to the page's own handlers first, at the highest precedence, so Cmd+Enter still submits instead of inserting a line.
+
+**Alternatives.** A coloured copy of the code drawn under a transparent textarea: no dependency, but the cursor, scrolling and wrapping drift out of line, and indentation would still have to be written by hand. Or loading CodeMirror from a CDN at runtime: no file in the repo, but the editor would break whenever the CDN did.
+
+**Tradeoffs.** 138 KB gzipped (small next to Python itself, which the page already loads). The textarea stand-in only covers the properties the pages use; a page that used something else would need it added to `upgrade`.
