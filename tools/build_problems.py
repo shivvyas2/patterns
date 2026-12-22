@@ -147,7 +147,81 @@ def stamp_assets():
             page.write_text(new)
 
 
-APP_PAGES = {"home.html", "problems.html", "problem.html", "patterns.html", "drills.html", "flashcards.html",
+def check_assignment(label, a):
+    """The reference must pass every check; the starter must not (or the assignment teaches nothing)."""
+    errors = []
+    for key in ("func", "prompt", "starter", "solution", "tests"):
+        if not a.get(key):
+            errors.append(f"{label}: assignment is missing {key}")
+    if errors:
+        return errors
+    good = json.loads(harness.run_drill(a["solution"], a["tests"], HELPERS))
+    if good["compile_error"] or not good["cases"] or not all(c["ok"] for c in good["cases"]):
+        errors.append(f"{label}: reference fails: {good['compile_error'] or [c for c in good['cases'] if not c['ok']]}")
+    bad = json.loads(harness.run_drill(a["starter"], a["tests"], HELPERS))
+    if bad["compile_error"]:
+        errors.append(f"{label}: starter doesn't compile: {bad['compile_error']}")
+    elif all(c["ok"] for c in bad["cases"]):
+        errors.append(f"{label}: the starter already passes every check")
+    return errors
+
+
+def make_course(problems):
+    """Unit 0 plus one unit per pattern: video, idea, quiz, assignment, then the pattern's problems."""
+    import random
+    import course
+    level = {"Easy": 0, "Medium": 1, "Hard": 2}
+    names = dict(PATTERNS)
+    units, errors = [], check_assignment("basics", course.BASICS["assignment"])
+    b = course.BASICS
+    units.append({"id": "basics", "part": 0, "title": b["title"], "video": b["video"], "deeper": b["deeper"],
+                  "idea": b["idea"], "quiz": b["quiz"], "assignment": b["assignment"], "problems": []})
+    for part, (pid, name) in enumerate(PATTERNS, start=1):
+        spec = course.UNITS.get(pid)
+        if not spec:
+            errors.append(f"{pid}: no unit in content/course.py")
+            continue
+        errors += check_assignment(pid, spec["assignment"])
+        mine = sorted([p for p in problems if p["pattern"] == pid], key=lambda p: (level[p["difficulty"]], problems.index(p)))
+        with_video = [p for p in mine if p["video"]]
+        if not with_video:
+            errors.append(f"{pid}: no problem with a video to lead the unit")
+            continue
+        lead = with_video[0]
+        # Quiz: three flashcards (wrong options are other cards' answers from this pattern) and two
+        # "which pattern?" questions from the problems' cues. Seeded, so the build is repeatable.
+        rng = random.Random(pid)
+        quiz = []
+        cards = [(p["slug"], c) for p in mine for c in p["flashcards"]]
+        picked, used = [], set()
+        for slug, card in cards:
+            if slug not in used:
+                picked.append((slug, card)); used.add(slug)
+            if len(picked) == 3:
+                break
+        for slug, card in picked:
+            wrong = [c["back"] for s, c in cards if c["back"] != card["back"] and s != slug]
+            if len(wrong) < 3:
+                wrong += [c["back"] for p in problems if p["pattern"] != pid for c in p["flashcards"]][:3 - len(wrong)]
+            options = [card["back"]] + rng.sample(wrong, 3)
+            rng.shuffle(options)
+            quiz.append({"q": card["front"], "options": options, "answer": options.index(card["back"]), "why": card["back"]})
+        others = [n for i, n in PATTERNS if i != pid]
+        for p in rng.sample(mine, min(2, len(mine))):
+            options = [name] + rng.sample(others, 3)
+            rng.shuffle(options)
+            quiz.append({"q": f"A problem says: “{p['cues'][0]}”. Which pattern fits?", "options": options,
+                         "answer": options.index(name), "why": f"{p['title']} is a {name.lower()} problem."})
+        units.append({
+            "id": pid, "part": part, "title": name,
+            "video": {"id": lead["video"], "title": f"{lead['title']}, explained", "channel": "NeetCode"},
+            "idea": spec["idea"], "quiz": quiz, "assignment": spec["assignment"],
+            "problems": [p["slug"] for p in mine],
+        })
+    return units, errors
+
+
+APP_PAGES = {"course.html", "unit.html", "home.html", "problems.html", "problem.html", "patterns.html", "drills.html", "flashcards.html",
              "progress.html", "profile.html"}
 
 
@@ -217,6 +291,17 @@ def main(only):
         sys.exit(1)
     if only:
         return
+    units, course_errors = make_course(out)
+    if course_errors:
+        print("\nCourse:")
+        for e in course_errors:
+            print(f"FAIL {e}")
+        sys.exit(1)
+    (ROOT / "course-data.js").write_text(
+        "// Built by tools/build_problems.py from content/course.py. Do not edit by hand.\n"
+        f"window.COURSE = {json.dumps({'units': units}, ensure_ascii=False, indent=1)};\n"
+    )
+    print(f"course: {len(units)} units, every assignment checked")
     data = {"patterns": [{"id": i, "name": n} for i, n in PATTERNS], "helpers": HELPERS, "harness": (ROOT / "tools" / "harness.py").read_text(), "lc_setup": harness.LEETCODE_SETUP, "walker": (ROOT / "tools" / "walk.py").read_text(), "problems": out}
     (ROOT / "problems-data.js").write_text(
         "// Built by tools/build_problems.py from content/. Do not edit by hand.\n"

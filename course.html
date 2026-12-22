@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js?v=83ac8850"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course · Sheetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=2371f64c">
+</head>
+<body class="app">
+<!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
+<aside class="side" id="side" aria-label="Sheetcode">
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+  <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
+  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
+  <nav class="side-nav" aria-label="Pages">
+    <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="course.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Course</a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Pattern lab</a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Drills</a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile and plan</a>
+  </nav>
+  <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
+  <div class="side-foot">
+    <button type="button" class="btn" id="look-side">Switch to dark</button>
+    <a class="btn" id="auth-link" href="login.html">Log in</a>
+  </div>
+</aside>
+<!-- /shell -->
+<div class="wrap">
+  <header class="greet">
+    <h1>The <span class="serif">course</span></h1>
+    <p id="course-sub">Basics first, then one part per pattern. Each part: a video, the idea, a quiz, an assignment, then its LeetCode problems.</p>
+  </header>
+  <ol class="parts" id="parts"></ol>
+</div>
+<script src="problems-data.js?v=649c9281"></script>
+<script src="course-data.js?v=59361d5a"></script>
+<script src="site.js?v=9add3d31"></script>
+<script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="plan.js?v=64e50427"></script>
+<script src="shell.js?v=82588822"></script>
+<script>
+(function () {
+  const { $, el, courseProgress, unitDone, solved } = window.Site;
+  window.Site.look(null);
+  const units = window.COURSE.units;
+  function draw() {
+    const prog = courseProgress(), done = solved();
+    const list = $("parts"); list.textContent = "";
+    const nextId = (units.find((u) => !unitDone(prog[u.id])) || {}).id;
+    let finished = 0;
+    for (const u of units) {
+      const p = prog[u.id] || {}, isDone = unitDone(p);
+      if (isDone) finished++;
+      const solvedHere = u.problems.filter((s) => done.has(s)).length;
+      const a = el("a", "part-row" + (isDone ? " done" : (p.watched || p.quiz || p.done) ? " started" : "") + (u.id === nextId ? " next" : ""));
+      a.href = "unit.html?u=" + u.id;
+      const num = el("span", "part-num"); num.append(el("small", "", "Part."), String(u.part).padStart(2, "0"));
+      const mid = el("div"); mid.append(el("h3", "", u.title), el("p", "", u.idea[0]));
+      const dots = el("div", "steps-dots");
+      dots.append(el("span", p.watched ? "on" : "", "Watch"), el("span", (p.quiz || 0) >= 4 ? "on" : "", p.quiz ? `Quiz ${p.quiz}/5` : "Quiz"),
+        el("span", p.done ? "on" : "", "Assignment"));
+      if (u.problems.length) dots.append(el("span", solvedHere === u.problems.length ? "on" : "", `${solvedHere}/${u.problems.length} problems`));
+      mid.append(dots);
+      a.append(num, mid, el("span", "flag"), el("span", "vlabel", isDone ? "Done" : u.id === nextId ? "Up next" : u.id === "basics" ? "Basics" : "Pattern"));
+      const li = el("li"); li.append(a); list.append(li);
+    }
+    $("course-sub").textContent = `${finished} of ${units.length} parts done. Basics first, then one part per pattern: a video, the idea, a quiz, an assignment, then its LeetCode problems.`;
+  }
+  window.addEventListener("sheetcode:changed", () => setTimeout(draw));
+  draw();
+})();
+</script>
+</body>
+</html>

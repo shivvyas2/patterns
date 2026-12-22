@@ -129,3 +129,15 @@
 **Alternatives.** Gate on the server. It's a static site, so all problem data ships to the browser anyway, and real protection would mean serving content through an API. That's not worth it for a free learning site. The gate is a nudge, and the server still checks the token on everything it stores.
 
 **Tradeoffs.** Anyone who practised logged out before now has to sign up to see that progress. Signing up merges it in, so nothing is lost. `?next=` only accepts a bare page name, so a crafted link can't send people to another site after sign-in (an open redirect).
+
+## 2026-12-22: The course
+
+**What changed.** There's a course: Part 00 "Python for interviews", then one part per pattern (18). Each part has a video, the idea in two sentences, a five-question quiz (four right passes), an assignment you code and check in the browser, and then that pattern's LeetCode problems. The plan now puts each part in front of its pattern's first problem, at about 25 minutes. Course progress syncs like everything else.
+
+**How it's checked.** The content lives in `content/course.py`. The build runs every assignment's reference solution against its checks, and also runs the starter: if the starter already passes, the build fails, because the assignment would teach nothing. Pattern quizzes are generated from the problems' flashcards and cues. The wrong options are real answers from other problems in the same pattern, so they're plausible. They're seeded by the unit's id, so every build produces the same quiz. Each video was confirmed through YouTube's oEmbed endpoint (title and channel) before going in.
+
+**Merge rule for course progress.** Nothing earned is lost: watched or passed on either device counts on both, the best quiz score wins, and the newer copy of the code wins.
+
+**Alternatives.** Hand-write every quiz question: better questions, but 90 more things to keep correct. Lock the problems until a part is done: more course-like, but it gets in the way of people who already know a pattern.
+
+**Tradeoffs.** In generated questions the right answer is often the longest option, which a sharp student can game. Videos are NeetCode problem walkthroughs, not pattern lectures.

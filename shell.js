@@ -13,7 +13,7 @@
     const today = S.dayKey();
     const solvedToday = new Set(S.activity().filter((e) => e.type === "solve" && e.day === today).map((e) => e.slug));
     const solved = S.solved();
-    return window.Plan.buildPlan({ goal: profile, problems: P.problems, patterns: P.patterns, solved, solvedToday });
+    return window.Plan.buildPlan({ goal: profile, problems: P.problems, patterns: P.patterns, solved, solvedToday, units: (window.COURSE && window.COURSE.units) || [], unitsDone: new Set(Object.entries(window.Site.courseProgress()).filter(([, u]) => window.Site.unitDone(u)).map(([k]) => k)) });
   }
 
   function draw() {
@@ -38,7 +38,7 @@
     if (plan && plan.days[0]) {
       const d = plan.days[0], left = d.problems.filter((p) => !p.done).length;
       const line = d.kind === "review" ? "Today: review day" : d.kind === "light" ? "Today: rest and light review"
-        : left ? `Today: ${left} problem${left === 1 ? "" : "s"} left` : "Today's problems: done";
+        : left ? `Today: ${left} thing${left === 1 ? "" : "s"} left` : "Today's plan: done";
       card.append(Object.assign(document.createElement("span"), { textContent: line }));
     }
     const link = Object.assign(document.createElement("a"), { href: profile && profile.list ? "home.html#plan" : "profile.html",

@@ -10,7 +10,7 @@
   const read = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; }
   };
-  const SYNCED = new Set(["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", "patterns-log.v1", "sheetcode-profile.v1"]);
+  const SYNCED = new Set(["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", "patterns-log.v1", "sheetcode-profile.v1", "sheetcode-course.v1"]);
   const write = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* storage may be off */ }
     if (SYNCED.has(key)) window.dispatchEvent(new Event("sheetcode:changed")); // sync.js saves it soon after
@@ -147,7 +147,13 @@
   const profile = () => read(PROFILE_KEY, null);
   const saveProfile = (patch) => { const p = { ...(profile() || {}), ...patch, updated: Date.now() }; write(PROFILE_KEY, p); return p; };
 
-  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY, PROFILE_KEY];
+  // The course: per unit, { watched, quiz (best score of 5), done (assignment passed), code (your assignment) }.
+  const COURSE_KEY = "sheetcode-course.v1";
+  const courseProgress = () => read(COURSE_KEY, {});
+  const saveUnit = (id, patch) => { const all = courseProgress(); all[id] = { ...(all[id] || {}), ...patch, t: Date.now() }; write(COURSE_KEY, all); return all[id]; };
+  const unitDone = (u) => !!(u && u.done && (u.quiz || 0) >= 4);
+
+  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY, PROFILE_KEY, COURSE_KEY];
   // Signing out on a shared browser: forget this person's progress here (it's safe in their account).
   function clearProgress() {
     for (const k of [...KEYS, "patterns-cases.v1"]) { try { localStorage.removeItem(k); } catch (_) { /* storage may be off */ } }
@@ -182,6 +188,16 @@
     const cards = read("patterns-cards.v1", {});
     for (const [id, c] of Object.entries(data["patterns-cards.v1"] || {})) if (!cards[id] || c.due > cards[id].due) cards[id] = c;
     write("patterns-cards.v1", cards);
+    // Course: nothing earned on either device is lost. Watched or passed on one counts on both; the best quiz
+    // score wins; the code kept is the newer copy.
+    const course = courseProgress();
+    for (const [id, theirs] of Object.entries(data[COURSE_KEY] || {})) {
+      const mine = course[id] || {};
+      const newer = (theirs.t || 0) > (mine.t || 0) ? theirs : mine;
+      course[id] = { watched: !!(mine.watched || theirs.watched), done: !!(mine.done || theirs.done),
+        quiz: Math.max(mine.quiz || 0, theirs.quiz || 0), code: newer.code ?? mine.code ?? theirs.code, t: Math.max(mine.t || 0, theirs.t || 0) };
+    }
+    write(COURSE_KEY, course);
     const seen = new Set(activity().map((e) => e.t + e.slug));
     const log = [...activity(), ...(data[LOG_KEY] || []).filter((e) => !seen.has(e.t + e.slug))].sort((a, b) => a.t - b.t);
     write(LOG_KEY, log);
@@ -200,5 +216,5 @@
   document.addEventListener("DOMContentLoaded", badge);
 
   window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, walkMine, python,
-    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress, profile, saveProfile, clearProgress };
+    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress, profile, saveProfile, clearProgress, courseProgress, saveUnit, unitDone };
 })();

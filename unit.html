@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js?v=83ac8850"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course · Sheetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=2371f64c">
+</head>
+<body class="app">
+<!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
+<aside class="side" id="side" aria-label="Sheetcode">
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+  <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
+  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
+  <nav class="side-nav" aria-label="Pages">
+    <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Course</a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Pattern lab</a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Drills</a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile and plan</a>
+  </nav>
+  <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
+  <div class="side-foot">
+    <button type="button" class="btn" id="look-side">Switch to dark</button>
+    <a class="btn" id="auth-link" href="login.html">Log in</a>
+  </div>
+</aside>
+<!-- /shell -->
+<div class="wrap">
+  <header class="unit-head">
+    <span class="part-num" id="num"></span>
+    <h1 id="title"></h1>
+    <p class="small"><a href="course.html">All parts</a> · <span id="where"></span></p>
+  </header>
+
+  <section class="unit-step" id="s-watch" aria-labelledby="h-watch">
+    <span class="no">1</span>
+    <div class="body">
+      <h2 id="h-watch">Watch</h2>
+      <div class="player" id="video"></div>
+      <p class="small" id="video-credit"></p>
+      <div class="row"><button type="button" class="btn" id="watched">Mark as watched</button></div>
+    </div>
+  </section>
+
+  <section class="unit-step" id="s-idea" aria-labelledby="h-idea">
+    <span class="no">2</span>
+    <div class="body">
+      <h2 id="h-idea">The idea</h2>
+      <div class="idea-text" id="idea"></div>
+    </div>
+  </section>
+
+  <section class="unit-step" id="s-quiz" aria-labelledby="h-quiz">
+    <span class="no">3</span>
+    <div class="body">
+      <h2 id="h-quiz">Quiz</h2>
+      <p class="small">Five questions. Four right passes the part.</p>
+      <form id="quiz" class="stack"></form>
+      <div class="row"><button type="button" class="btn primary" id="check-quiz">Check my answers</button><span class="small" id="quiz-score" aria-live="polite"></span></div>
+    </div>
+  </section>
+
+  <section class="unit-step" id="s-assign" aria-labelledby="h-assign">
+    <span class="no">4</span>
+    <div class="body">
+      <h2 id="h-assign">Assignment</h2>
+      <p id="prompt"></p>
+      <textarea id="code" class="assign-editor" spellcheck="false" aria-label="Your code"></textarea>
+      <div class="row">
+        <button type="button" class="btn primary" id="run">Run the checks</button>
+        <button type="button" class="btn" id="reset">Start over</button>
+        <button type="button" class="btn" id="answer" hidden>Show an answer</button>
+        <span class="small" id="run-msg" aria-live="polite"></span>
+      </div>
+      <ul class="check-list" id="checks"></ul>
+      <pre class="code" id="answer-code" hidden></pre>
+    </div>
+  </section>
+
+  <section class="unit-step" id="s-problems" aria-labelledby="h-problems">
+    <span class="no">5</span>
+    <div class="body">
+      <h2 id="h-problems">Problems</h2>
+      <ul class="unit-problems" id="problems"></ul>
+      <div class="row"><a class="btn primary" id="next" href="course.html">Next part</a></div>
+    </div>
+  </section>
+</div>
+<script src="vendor/editor.js?v=b1dd62f9"></script>
+<script src="problems-data.js?v=649c9281"></script>
+<script src="course-data.js?v=59361d5a"></script>
+<script src="site.js?v=9add3d31"></script>
+<script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="plan.js?v=64e50427"></script>
+<script src="shell.js?v=82588822"></script>
+<script src="player.js?v=eae2ccaf"></script>
+<script>
+(function () {
+  const { $, el, courseProgress, saveUnit, unitDone, solved, logActivity } = window.Site;
+  window.Site.look(null);
+  const units = window.COURSE.units;
+  const id = new URLSearchParams(location.search).get("u") || "basics";
+  const i = Math.max(0, units.findIndex((u) => u.id === id));
+  const u = units[i];
+  const P = Object.fromEntries(window.PROBLEMS.problems.map((p) => [p.slug, p]));
+  const prog = () => courseProgress()[u.id] || {};
+  document.title = `Part ${u.part}: ${u.title} · Sheetcode`;
+  $("num").textContent = ""; $("num").append(el("small", "", "Part."), String(u.part).padStart(2, "0"));
+  $("title").textContent = u.title;
+  $("where").textContent = u.part === 0 ? "Start here" : `Pattern ${u.part} of ${units.length - 1}`;
+
+  // 1. Watch
+  mountPlayer($("video"), { id: u.video.id, title: u.video.title });
+  $("video-credit").textContent = `${u.video.title}, by ${u.video.channel} on YouTube.`;
+  if (u.deeper) { const a = el("a", "", `${u.deeper.title} (${u.deeper.channel})`); a.href = "https://www.youtube.com/watch?v=" + u.deeper.id; $("video-credit").append(" New to Python? Go deeper with ", a, "."); }
+  $("watched").addEventListener("click", () => { saveUnit(u.id, { watched: true }); draw(); });
+
+  // 2. Idea
+  for (const para of u.idea) $("idea").append(el("p", "", para));
+
+  // 3. Quiz
+  u.quiz.forEach((q, qi) => {
+    const box = el("fieldset", "quiz-q");
+    const legend = el("legend"); legend.innerHTML = (qi + 1) + ". " + q.q.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/`([^`]+)`/g, "<code>$1</code>");
+    box.append(legend);
+    q.options.forEach((o, oi) => {
+      const label = el("label"); const input = el("input"); input.type = "radio"; input.name = "q" + qi; input.value = oi;
+      const text = el("span"); text.innerHTML = o.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/`([^`]+)`/g, "<code>$1</code>");
+      label.append(input, text); box.append(label);
+    });
+    box.append(el("p", "why", "")); $("quiz").append(box);
+  });
+  $("check-quiz").addEventListener("click", () => {
+    let right = 0;
+    u.quiz.forEach((q, qi) => {
+      const box = $("quiz").children[qi], picked = box.querySelector("input:checked");
+      box.querySelectorAll("label").forEach((l, oi) => { l.classList.toggle("right", oi === q.answer && !!picked); l.classList.toggle("wrong", !!picked && Number(picked.value) === oi && oi !== q.answer); });
+      if (picked && Number(picked.value) === q.answer) right++;
+      box.querySelector(".why").textContent = picked ? (Number(picked.value) === q.answer ? "Right. " : "Not quite. ") + q.why : "Pick an answer.";
+    });
+    const best = Math.max(right, prog().quiz || 0);
+    saveUnit(u.id, { quiz: best });
+    $("quiz-score").textContent = right >= 4 ? `${right} of 5. Passed.` : `${right} of 5. Four passes: look at the notes and try again.`;
+    logActivity("quiz", u.id);
+    draw();
+  });
+
+  // 4. Assignment
+  const a = u.assignment;
+  $("prompt").textContent = a.prompt;
+  $("code").value = prog().code || a.starter;
+  if (window.CodeEditor) window.CodeEditor.upgrade($("code"));
+  let saveTimer;
+  $("code").addEventListener("input", () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveUnit(u.id, { code: $("code").value }), 800); });
+  $("reset").addEventListener("click", () => { $("code").value = a.starter; saveUnit(u.id, { code: a.starter }); });
+  let attempts = 0;
+  $("run").addEventListener("click", async () => {
+    $("run").disabled = true; $("run-msg").textContent = "Running…"; $("checks").textContent = "";
+    try {
+      const report = await window.Site.run($("code").value, a.tests);
+      saveUnit(u.id, { code: $("code").value });
+      if (report.compile_error) { $("checks").append(el("li", "bad", report.compile_error)); $("run-msg").textContent = "Your code didn't run."; }
+      for (const c of report.cases || []) $("checks").append(el("li", c.ok ? "ok" : "bad", (c.ok ? "✓ " : "✗ ") + c.name + (c.ok ? "" : ": " + c.why)));
+      const all = !report.compile_error && report.cases.length && report.cases.every((c) => c.ok);
+      if (all) { saveUnit(u.id, { done: true }); logActivity("assignment", u.id); $("run-msg").textContent = "All checks pass."; }
+      else { attempts++; if (!report.compile_error) $("run-msg").textContent = "Not yet."; }
+      $("answer").hidden = attempts < 2;
+    } catch (err) { $("run-msg").textContent = err.message || "Python didn't load. Check your connection."; }
+    finally { $("run").disabled = false; draw(); }
+  });
+  $("answer").addEventListener("click", () => { $("answer-code").textContent = a.solution; $("answer-code").hidden = false; });
+
+  // 5. Problems
+  function draw() {
+    const p = prog(), done = solved();
+    $("s-watch").classList.toggle("done", !!p.watched);
+    $("watched").textContent = p.watched ? "Watched" : "Mark as watched";
+    $("s-idea").classList.toggle("done", !!p.watched);
+    $("s-quiz").classList.toggle("done", (p.quiz || 0) >= 4);
+    $("s-assign").classList.toggle("done", !!p.done);
+    const list = $("problems"); list.textContent = "";
+    if (!u.problems.length) list.append(el("li", "small", "No LeetCode problems in this part. Next up: the patterns."));
+    for (const slug of u.problems) {
+      const pr = P[slug]; if (!pr) continue;
+      const link = el("a", done.has(slug) ? "solved" : ""); link.href = "problem.html?p=" + slug;
+      link.append(el("span", "", (done.has(slug) ? "✓ " : "") + pr.title), el("span", "pill diff-" + pr.difficulty.toLowerCase(), pr.difficulty));
+      const li = el("li"); li.append(link); list.append(li);
+    }
+    $("s-problems").classList.toggle("done", u.problems.length > 0 && u.problems.every((s) => done.has(s)));
+    const nxt = units[i + 1];
+    $("next").hidden = !nxt;
+    if (nxt) { $("next").href = "unit.html?u=" + nxt.id; $("next").textContent = `Next: Part ${nxt.part}, ${nxt.title}`; }
+  }
+  window.addEventListener("sheetcode:changed", () => setTimeout(draw));
+  draw();
+})();
+</script>
+</body>
+</html>

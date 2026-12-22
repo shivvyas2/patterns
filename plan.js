@@ -15,6 +15,7 @@
    (it never quietly drops problems). */
 (function () {
   const MINUTES = { Easy: 20, Medium: 35, Hard: 50 };
+  const UNIT_MINUTES = 25; // a course part: the video, the quiz and the assignment
   const REVIEW_EVERY = 7; // every 7th day is a review day
   const LISTS = { b75: "Blind 75", nc150: "NeetCode 150", all: "All 100" };
   const DAY = 86400000;
@@ -42,14 +43,27 @@
      solved: Set of slugs solved before today; solvedToday: Set solved today (they stay in today's slots, ticked)
      Returns { days: [{ date, kind: "learn" | "review" | "light", problems: [{ slug, title, difficulty, minutes, done }] }],
                left, total, fits, needMinutes, daysLeft } */
-  function buildPlan({ goal, problems, patterns, solved, solvedToday = new Set(), today = new Date(), horizon = 120 }) {
+  function buildPlan({ goal, problems, patterns, solved, solvedToday = new Set(), today = new Date(), horizon = 120,
+    units = [], unitsDone = new Set() }) {
     const list = goal.list || "b75";
     const pace = Math.max(10, Number(goal.daily_minutes) || 30);
     const all = queue(problems, patterns, list);
-    const todo = all.filter((p) => !solved.has(p.slug) || solvedToday.has(p.slug));
+    const left = all.filter((p) => !solved.has(p.slug) || solvedToday.has(p.slug));
+    // Course parts go in front of their pattern's first problem still to do (and the basics part first of all),
+    // unless that part is already done. They count as items, so they take a day's minutes like problems.
+    const unitFor = Object.fromEntries(units.map((u) => [u.id, u]));
+    const asItem = (u) => ({ slug: u.id, title: `Part ${u.part}: ${u.title}`, difficulty: "Course", unit: true });
+    const todo = [];
+    if (unitFor.basics && !unitsDone.has("basics")) todo.push(asItem(unitFor.basics));
+    let lastPattern = null;
+    for (const p of left) {
+      if (p.pattern !== lastPattern && unitFor[p.pattern] && !unitsDone.has(p.pattern)) todo.push(asItem(unitFor[p.pattern]));
+      lastPattern = p.pattern;
+      todo.push(p);
+    }
     const daysLeft = daysUntil(goal.interview_date, today);
     const lastDay = daysLeft != null && daysLeft > 0 ? daysLeft - 1 : null; // the day before the interview stays light
-    const cost = (p) => MINUTES[p.difficulty] || 35;
+    const cost = (p) => (p.unit ? UNIT_MINUTES : MINUTES[p.difficulty] || 35);
 
     // Does it fit? Count the learning days before the interview and the minutes the queue needs.
     const learnDays = (n) => { let c = 0; for (let i = 0; i < n; i++) if ((i + 1) % REVIEW_EVERY !== 0) c++; return c; };
@@ -90,7 +104,7 @@
       while (next < todo.length && takeNext()) {
         const p = todo[next++];
         used += cost(p);
-        day.problems.push({ slug: p.slug, title: p.title, difficulty: p.difficulty, minutes: cost(p), done: solvedToday.has(p.slug) && i === 0 });
+        day.problems.push({ slug: p.slug, title: p.title, difficulty: p.difficulty, minutes: cost(p), unit: !!p.unit, done: !p.unit && solvedToday.has(p.slug) && i === 0 });
       }
       learnIndex++;
       if (!day.problems.length) {
@@ -103,7 +117,7 @@
       }
       days.push(day);
     }
-    return { days, left: todo.length - [...solvedToday].filter((s) => todo.some((p) => p.slug === s)).length,
+    return { days, left: todo.filter((p) => !p.unit).length - [...solvedToday].filter((s) => todo.some((p) => p.slug === s)).length, partsLeft: todo.filter((p) => p.unit).length,
       total: all.length, fits, needMinutes, daysLeft, listName: LISTS[list] || list, pace, perDay };
   }
 
