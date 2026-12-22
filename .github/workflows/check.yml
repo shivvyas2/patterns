@@ -11,4 +11,4 @@ jobs:
       - name: Every solution passes its checks, and the data file is current
         run: |
           python tools/build_problems.py
-          git add -N walks && git diff --exit-code problems-data.js walks
+          git add -N walks && git diff --exit-code problems-data.js walks *.html

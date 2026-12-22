@@ -127,6 +127,26 @@ def make_leetcode(module):
             "reference": leetcode.reference_wrapper(spec), "solution": leetcode.solution_view(spec, module.SOLUTION)}, None
 
 
+def stamp_assets():
+    """Puts each script's and stylesheet's content hash in its URL in every page (site.js?v=1a2b3c4d).
+    Browsers keep these files for hours; a new hash makes them fetch the changed file."""
+    import hashlib
+    import re
+    pages = sorted(ROOT.glob("*.html"))
+    for page in pages:
+        text = page.read_text()
+        def fresh(m):
+            attr, name = m.group(1), m.group(2)
+            asset = ROOT / name
+            if not asset.exists():
+                return m.group(0)
+            digest = hashlib.sha256(asset.read_bytes()).hexdigest()[:8]
+            return f'{attr}="{name}?v={digest}"'
+        new = re.sub(r'(src|href)="([\w.-]+\.(?:js|css))(?:\?v=\w+)?"', fresh, text)
+        if new != text:
+            page.write_text(new)
+
+
 def main(only):
     rows = [p for p in PROBLEMS if not only or p[0] in only]
     out, walks, failed = [], {}, 0
@@ -184,6 +204,7 @@ def main(only):
             old.unlink()
     for slug, data in walks.items():
         (folder / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    stamp_assets()
     print(f"wrote problems-data.js and {len(walks)} walkthroughs")
 
 
