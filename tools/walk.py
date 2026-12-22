@@ -201,3 +201,105 @@ def record(solution, helpers, walk):
     if missing:
         raise ValueError(f"watched names never seen while running: {missing}")
     return steps, show(copy.copy(answer)), notes
+
+
+# ---------------------------------------------------------------- your own code, in the browser
+INDEX_NAMES = {"i", "j", "k", "l", "r", "left", "right", "lo", "hi", "low", "high", "mid", "start", "end",
+               "slow", "fast", "idx", "index", "pos", "read", "write", "begin", "p1", "p2"}
+ROW_NAMES, COL_NAMES = ("r", "row", "i", "y"), ("c", "col", "j", "x")
+MAX_WATCH = 12
+
+
+class _TooLong(Exception):
+    pass
+
+
+def _visible(value):
+    return not callable(value) or type(value).__name__ in ("ListNode", "TreeNode", "Node")
+
+
+def record_live(run, notes, max_steps=MAX_STEPS):
+    """Traces whatever code was compiled as "<solution>" while run() calls it. Unlike record(), nobody chose
+    what to watch: every variable the code creates is shown, in the order it first appears, plus self.fields.
+    Returns the walkthrough data and the error that stopped the code, if any."""
+    stack, steps, order, args = [], [], [], []
+    space = {}
+
+    def names_now(frames):
+        for frame in reversed(frames):  # outermost first, so a helper's variables come after its caller's
+            for name, value in list(frame.f_locals.items()):
+                if name.startswith("_") or name.startswith(".") or not _visible(value):
+                    continue
+                if name == "self":
+                    for field, inner in list(getattr(value, "__dict__", {}).items()):
+                        label = "self." + field
+                        if _visible(inner) and label not in order and len(order) < MAX_WATCH:
+                            order.append(label)
+                    continue
+                if name not in order and len(order) < MAX_WATCH:
+                    order.append(name)
+
+    def snap(event, frame, arg=None):
+        if len(steps) >= max_steps:
+            raise _TooLong()
+        frames = [frame] + [f for f in reversed(stack) if f is not frame]
+        names_now(frames)
+        v, t = {}, {}
+        for name in order:
+            found, value = lookup(frames, name, space)
+            if found:
+                v[name], t[name] = raw(value), show(value)
+        step = {"line": frame.f_lineno, "fn": frame.f_code.co_name, "d": len(stack), "v": v, "t": t}
+        if event == "return":
+            step["ret"] = show(arg)
+        steps.append(step)
+
+    def local(frame, event, arg):
+        if event == "line":
+            snap(event, frame)
+        elif event == "return":
+            snap(event, frame, arg)
+            if stack and stack[-1] is frame:
+                stack.pop()
+        return local
+
+    def tracer(frame, event, arg):
+        if frame.f_code.co_filename != "<solution>":
+            return None
+        if frame.f_code.co_name in ("<genexpr>", "<listcomp>", "<dictcomp>", "<setcomp>", "<lambda>", "<module>"):
+            return None
+        if not args:
+            code = frame.f_code
+            args.extend(n for n in code.co_varnames[:code.co_argcount] if n != "self")
+        stack.append(frame)
+        return local
+
+    answer, error, cut = None, None, False
+    sys.settrace(tracer)
+    try:
+        answer = run()
+    except _TooLong:
+        cut = True
+    except Exception as exc:  # noqa: BLE001  the user's bug: show the steps up to it
+        error = f"{type(exc).__name__}: {exc}" if str(exc) else type(exc).__name__
+    finally:
+        sys.settrace(None)
+
+    # Pointer arrows: index-like names point into the first list or string argument.
+    pointers = {}
+    target = next((a for a in args if any(isinstance(s["v"].get(a), (list, str)) for s in steps)), None)
+    if target:
+        sample = next(s["v"][target] for s in steps if target in s["v"])
+        ints = {n for n in order if any(isinstance(s["v"].get(n), int) and not isinstance(s["v"].get(n), bool) for s in steps)}
+        if isinstance(sample, list) and sample and isinstance(sample[0], list):
+            row = next((n for n in ROW_NAMES if n in ints), None)
+            col = next((n for n in COL_NAMES if n in ints and n != row), None)
+            if row and col:
+                pointers[f"{row},{col}"] = target
+        else:
+            for n in order:
+                if n in ints and n in INDEX_NAMES:
+                    pointers[n] = target
+    data = {"watch": order, "pointers": pointers, "notes": notes, "steps": steps,
+            "answer": "stopped early" if cut else ("error" if error else show(answer))}
+    return data, error, cut

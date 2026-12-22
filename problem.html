@@ -6,7 +6,7 @@
 <title>Problem · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=053593e3">
+<link rel="stylesheet" href="theme.css?v=7ab351da">
 </head>
 <body>
 <div class="wrap">
@@ -56,6 +56,7 @@
         <a class="btn" id="lc-open" target="_blank" rel="noopener">Open on LeetCode</a>
         <button type="button" class="btn" id="reset">Start over</button>
         <button type="button" class="btn" id="show">Show the solution</button>
+        <button type="button" class="btn" id="walk-mine" title="Trace your code on the selected test case">Walk through my code</button>
         <button type="button" class="btn" id="run" title="Ctrl or Cmd + '">Run</button>
         <button type="button" class="btn primary" id="submit" title="Ctrl or Cmd + Enter">Submit</button>
       </span>
@@ -73,6 +74,7 @@
       </div>
       <div id="result" role="tabpanel" aria-live="polite" hidden></div>
     </div>
+    <div class="walk my-walk" id="my-walk" hidden></div>
   </section>
 
   <div class="cols">
@@ -104,10 +106,10 @@
   </footer>
 </div>
 
-<script src="problems-data.js?v=94244c23"></script>
-<script src="site.js?v=16509bd1"></script>
+<script src="problems-data.js?v=649c9281"></script>
+<script src="site.js?v=0b9963c2"></script>
 <script src="player.js?v=eae2ccaf"></script>
-<script src="walk.js?v=e5118fd3"></script>
+<script src="walk.js?v=c9f54035"></script>
 <script>
 (function () {
   const { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run } = window.Site;
@@ -254,9 +256,30 @@
     });
   }
   if (lcSetup) drawCases();
-  else { $("run").hidden = true; $("tab-cases").hidden = true; tab("result"); }
+  else { $("run").hidden = true; $("walk-mine").hidden = true; $("tab-cases").hidden = true; tab("result"); }
 
-  const busy = (on) => { $("run").disabled = on; $("submit").disabled = on; };
+  const busy = (on) => { $("run").disabled = on; $("submit").disabled = on; $("walk-mine").disabled = on; };
+
+  // The same 3D walkthrough, traced from your code on the selected test case.
+  async function walkMine() {
+    const box = $("my-walk");
+    box.hidden = false; box.textContent = "";
+    box.appendChild(el("p", "small", "Tracing your code…"));
+    busy(true);
+    const out = await window.Site.walkMine(editor.value, cases[pick], lcSetup);
+    busy(false);
+    if (out.compile_error || out.error) {
+      box.textContent = "";
+      box.appendChild(el("p", "note bad", "Can't walk through it yet: " + (out.compile_error || out.error)));
+      return;
+    }
+    const data = out.walk;
+    data.call = labels.map((n, j) => `${n} = ${cases[pick][j]}`).join(", ");
+    await mountWalk(box, data, { title: `Your code on case ${pick + 1}`, level: "h3",
+      lead: "Every variable your code makes, step by step. Change the test case above and walk again." });
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("walk-mine").addEventListener("click", walkMine);
   function verdict(out, ok, title, detail) {
     const v = el("div", "verdict " + (ok ? "good" : "bad"));
     v.appendChild(el("strong", "", title));

@@ -192,7 +192,7 @@ def main(only):
         sys.exit(1)
     if only:
         return
-    data = {"patterns": [{"id": i, "name": n} for i, n in PATTERNS], "helpers": HELPERS, "harness": (ROOT / "tools" / "harness.py").read_text(), "lc_setup": harness.LEETCODE_SETUP, "problems": out}
+    data = {"patterns": [{"id": i, "name": n} for i, n in PATTERNS], "helpers": HELPERS, "harness": (ROOT / "tools" / "harness.py").read_text(), "lc_setup": harness.LEETCODE_SETUP, "walker": (ROOT / "tools" / "walk.py").read_text(), "problems": out}
     (ROOT / "problems-data.js").write_text(
         "// Built by tools/build_problems.py from content/. Do not edit by hand.\n"
         f"window.PROBLEMS = {json.dumps(data, ensure_ascii=False, indent=1)};\n"

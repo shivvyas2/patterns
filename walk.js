@@ -155,20 +155,25 @@
     return wrap;
   }
 
-  window.mountWalk = async function (box, slug) {
-    let data;
-    try {
-      const res = await fetch("walks/" + slug + ".json");
-      if (!res.ok) throw new Error();
-      data = await res.json();
-    } catch (_) { box.hidden = true; return; }
+  // source: a problem slug (loads walks/<slug>.json) or walkthrough data already in hand (your own code).
+  window.mountWalk = async function (box, source, opts = {}) {
+    let data = source;
+    if (typeof source === "string") {
+      try {
+        const res = await fetch("walks/" + source + ".json");
+        if (!res.ok) throw new Error();
+        data = await res.json();
+      } catch (_) { box.hidden = true; return; }
+    }
+    if (box._unmount) box._unmount();
     box.hidden = false;
     box.textContent = "";
 
     const head = el("div", "section-head");
-    head.appendChild(el("h2", "", "Walkthrough"));
+    head.appendChild(el(opts.level || "h2", "", opts.title || "Walkthrough"));
     head.appendChild(el("span", "small mono w-call", data.call.split("\n").join("; ")));
     box.appendChild(head);
+    if (opts.lead) box.appendChild(el("p", "small", opts.lead));
 
     const run = el("div", "w-run");
     const left = el("div", "w-left"), right = el("div", "w-right");
@@ -208,8 +213,11 @@
       let text = data.notes[s.line] || "";
       if (s.d > 1) text = `${text ? text + " " : ""}Inside ${s.fn}, ${s.d} calls deep.`;
       if ("ret" in s) text = `${s.fn} returns ${s.ret}.` + (data.notes[s.line] ? " " + data.notes[s.line] : "");
+      const last = at === data.steps.length - 1;
+      if (last && data.stopped) text = `Your code stopped here with ${data.stopped}.`;
+      if (last && data.cut) text = `That's the first ${data.steps.length} steps. If your code should have finished by now, look for a loop that never ends; otherwise try a smaller test case.`;
       note.textContent = text || "\u00a0";
-      count.textContent = `Step ${at + 1} of ${data.steps.length}` + (at === data.steps.length - 1 ? ` · answer ${data.answer}` : "");
+      count.textContent = `Step ${at + 1} of ${data.steps.length}` + (last && !data.stopped && !data.cut ? ` · answer ${data.answer}` : "");
       slider.value = at;
 
       plane.textContent = ""; scalars.textContent = "";
@@ -274,6 +282,7 @@
       if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(at - 1); }
     });
     addEventListener("resize", render);
+    box._unmount = () => { stop(); removeEventListener("resize", render); };
     render();
   };
 })();

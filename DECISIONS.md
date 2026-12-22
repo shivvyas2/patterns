@@ -63,3 +63,13 @@
 **Alternatives.** Rewrite everything in LeetCode style (more honest code, far more work and risk). Or keep plain functions and only link to LeetCode (simpler, but the code you practise isn't the code you type in the interview).
 
 **Tradeoffs.** Expected comes from our reference solution, not from LeetCode, so it is only as right as that solution; the build checks it against the hand-written cases. Premium problems use the commonly given signatures, since their pages can't be checked. Code saved before this change is still loaded, and it still passes Submit, because the adapter only fills in names your code hasn't defined.
+
+## 2026-12-21: Walk through your own code
+
+**What changed.** A "Walk through my code" button traces your code on the selected test case and plays it in the same 3D walkthrough as the reference: your lines, your variable names, pointer arrows, grids, linked lists and trees. If your code crashes, the last step shows the error on the line where it happened. If it runs too long, it stops at 400 steps and says so.
+
+**How.** The tracer that builds the reference walkthroughs (`tools/walk.py`, `sys.settrace`) now also ships to the browser and runs in the Pyodide worker. The reference walkthroughs use hand-picked watch lists and notes. For your code, `record_live` watches every variable your code creates, in the order it first appears (plus `self.` fields for design classes), up to 12. Index-like names (`i`, `left`, `mid`, `slow`…) become pointer arrows into your first list or string argument, and a row and column pair points into a grid. The line notes come from the plain-English explainer that already reads code without running it.
+
+**Alternatives.** Making you declare what to watch (precise, but nobody would). Or showing only the reference walkthrough (it never shows why your version goes wrong).
+
+**Tradeoffs.** Guessing pointers by name can miss (a pointer called `p`) or add noise. Watching everything can crowd the stage on big functions, which is why there's a cap of 12. Tracing in the browser is slower than running normally, which is one more reason for the 400-step cap.

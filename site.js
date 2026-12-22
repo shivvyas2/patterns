@@ -54,10 +54,14 @@
       'const boot = (async () => { py = await loadPyodide({ indexURL: "' + PY_BASE + '" }); })();',
       "self.onmessage = async (e) => {",
       "  const m = e.data; await boot;",
-      '  if (m.type === "init") { py.runPython(m.harness); self.postMessage({ id: m.id, ok: true }); return; }',
+      '  if (m.type === "init") {',
+      '    py.globals.set("_walker", m.walker || "");',
+      '    py.runPython("import sys, types\\n_w = types.ModuleType(\'walk\')\\nexec(_walker, _w.__dict__)\\nsys.modules[\'walk\'] = _w");',
+      '    py.runPython(m.harness); self.postMessage({ id: m.id, ok: true }); return;',
+      '  }',
       "  py.globals.set('_user_code', m.code); py.globals.set('_tests_code', m.tests || ''); py.globals.set('_prelude', m.prelude || '');",
       "  py.globals.set('_postlude', m.postlude || ''); py.globals.set('_spec', m.spec || ''); py.globals.set('_cases', m.cases || ''); py.globals.set('_reference', m.reference || '');",
-      "  const call = m.type === 'leetcode' ? 'run_leetcode(_user_code, _spec, _cases, _reference, _prelude)' : 'run_drill(_user_code, _tests_code, _prelude, _postlude)';",
+      "  const call = m.type === 'leetcode' ? 'run_leetcode(_user_code, _spec, _cases, _reference, _prelude)' : m.type === 'walk' ? 'walk_mine(_user_code, _spec, _cases, _prelude)' : 'run_drill(_user_code, _tests_code, _prelude, _postlude)';",
       "  try { self.postMessage({ id: m.id, report: py.runPython(call) }); }",
       "  catch (err) { self.postMessage({ id: m.id, error: String(err) }); }",
       "};",
@@ -65,7 +69,7 @@
     worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
     worker.onmessage = (e) => { const done = waiting.get(e.data.id); if (done) { waiting.delete(e.data.id); done(e.data); } };
     const send = (msg) => new Promise((resolve) => { const id = nextId++; waiting.set(id, resolve); worker.postMessage({ ...msg, id }); });
-    ready = send({ type: "init", harness: window.PROBLEMS.harness }).then(() => send);
+    ready = send({ type: "init", harness: window.PROBLEMS.harness, walker: window.PROBLEMS.walker }).then(() => send);
     return ready;
   }
 
@@ -88,6 +92,11 @@
     if (!lc) return ask({ type: "run", code, tests, prelude: helpers });
     const prelude = window.PROBLEMS.lc_setup + helpers + "\n" + (lc.spec.prelude || "");
     return ask({ type: "run", code, tests, prelude, postlude: lc.shim });
+  }
+  // Traces your code on one test case, for the walkthrough player.
+  function walkMine(code, testCase, lc) {
+    return ask({ type: "walk", code, spec: JSON.stringify(lc.spec), cases: JSON.stringify(testCase),
+      prelude: window.PROBLEMS?.helpers || "" });
   }
   // LeetCode's Run: each case is a list of input lines; Expected comes from the reference solution.
   function runCases(code, cases, lc, solution) {
@@ -166,6 +175,6 @@
   }
   document.addEventListener("DOMContentLoaded", badge);
 
-  window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, python,
+  window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, walkMine, python,
     dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress };
 })();

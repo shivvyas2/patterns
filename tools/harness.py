@@ -586,3 +586,34 @@ def run_leetcode(user_code, spec_json, cases_json, reference_code, prelude=""):
     finally:
         sys.stdout = real_stdout
     return json.dumps(report)
+
+
+def walk_mine(user_code, spec_json, case_json, prelude=""):
+    # Traces your own code on one Run test case for the walkthrough player.
+    import walk
+    spec, case = json.loads(spec_json), json.loads(case_json)
+    out = {"error": None}
+    real_stdout = sys.stdout
+    sys.stdout = io.StringIO()
+    try:
+        space = _lc_space(prelude, spec)
+        try:
+            exec(compile(user_code, "<solution>", "exec"), space)
+        except SyntaxError as exc:
+            out["error"] = f"line {exc.lineno}: {type(exc).__name__}: {exc.msg}"
+            return json.dumps(out)
+        except Exception as exc:
+            out["error"] = f"{type(exc).__name__}: {exc}"
+            return json.dumps(out)
+        notes = json.loads(explain_code(user_code))["notes"]
+        data, error, cut = walk.record_live(lambda: _lc_answer(space, spec, case), notes)
+        if not data["steps"]:
+            out["error"] = error or "Your code didn't run any lines for this test case."
+            return json.dumps(out)
+        data["code"] = user_code.split("\n")
+        data["stopped"] = error
+        data["cut"] = cut
+        out["walk"] = data
+    finally:
+        sys.stdout = real_stdout
+    return json.dumps(out, allow_nan=False)

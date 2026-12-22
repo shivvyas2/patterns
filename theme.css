@@ -518,3 +518,5 @@ li.chip { border-radius: 999px; }
 pre.io { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--mist); font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre.io.bad { background: var(--coral-soft); }
 .console .verdict { border: 0; background: none; padding: 0; border-radius: 0; }
+.my-walk { margin-top: 4px; padding-top: 16px; border-top: 2px dashed var(--line); }
+.my-walk h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; }
