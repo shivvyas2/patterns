@@ -1,4 +1,4 @@
-# Seetcode
+# Sheetcode
 
 Learn LeetCode by pattern. 100 common interview problems, including all of the Blind 75, grouped by the pattern that solves them. Each problem has:
 

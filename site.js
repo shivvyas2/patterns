@@ -120,17 +120,17 @@
   // Everything this site saves, for moving progress to another browser.
   const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-cards.v1", LOG_KEY];
   function exportProgress() {
-    const data = { app: "seetcode", version: 1, exported: new Date().toISOString() };
+    const data = { app: "sheetcode", version: 1, exported: new Date().toISOString() };
     for (const k of KEYS) data[k] = read(k, null);
     const a = el("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
-    a.download = `seetcode-progress-${dayKey()}.json`;
+    a.download = `sheetcode-progress-${dayKey()}.json`;
     a.click();
   }
   // Merges an export into this browser: solved sets and logs are combined, cards keep the later review.
   async function importProgress(file) {
     const data = JSON.parse(await file.text());
-    if (data.app !== "seetcode") throw new Error("This file is not a Seetcode export.");
+    if (data.app !== "sheetcode" && data.app !== "seetcode") throw new Error("This file is not a Sheetcode export.");
     write("patterns-solved.v1", [...new Set([...read("patterns-solved.v1", []), ...(data["patterns-solved.v1"] || [])])]);
     write("patterns-code.v1", { ...(data["patterns-code.v1"] || {}), ...read("patterns-code.v1", {}) });
     const cards = read("patterns-cards.v1", {});
