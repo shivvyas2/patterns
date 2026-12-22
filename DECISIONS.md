@@ -95,3 +95,15 @@
 **Why Neon over Supabase.** Supabase would have let the browser query the database directly, using row-level security, but free Supabase projects pause after a week of no activity and both free slots on the main accounts are taken. Neon sleeps when idle and wakes on the next request. The cost is one small API function, which also keeps the security rule as one readable `WHERE user_id = $1` instead of SQL policies.
 
 **Tradeoffs.** Sessions use bearer tokens kept in localStorage instead of Neon's cookies, because those cookies are third-party on this domain and Safari blocks them. A script injected into the page could read the token, which matters less on a site that renders no user-written HTML. Sync only merges, so something deleted on one device (code cleared with Start over) can come back from another. The site is no longer purely static: it now has a root `package.json` and an `api/` folder.
+
+## 2026-12-22: A home, log in and a study plan, in the SATistics look
+
+**What changed.** Sheetcode now looks and behaves like a sibling of SATistics. There's a landing page with a sign-up call to action, split-screen Log in and Sign up pages (sign-up is three steps: account, name and colour, goal), and a sidebar on every app page with your countdown and today's plan. A new Home page shows today's problems, this week and the whole plan. The goal (interview date, list, minutes a day) is saved with your progress and synced.
+
+**How the plan works.** `plan.js` never stores a plan. It recomputes the plan from today, your goal and what you've solved every time a page draws it, so it adapts on its own: solve ahead and later days move up, miss a day and the rest is spread over the days left. Problems go in the site's pattern order, easiest first inside each pattern. Each problem costs an estimated 20, 35 or 50 minutes by difficulty, and a day fills up to your minutes. Every seventh day is a review day and the day before the interview is light. If the list doesn't fit at your pace, the plan says how many minutes a day would fit it and spreads every problem evenly: problem k goes on the learning day where its running total of minutes falls. Nothing is dropped.
+
+**Why.** A countdown on its own doesn't say what to do today, and a stored schedule goes stale the first day you miss. Deriving the plan from state keeps it right with no sync or migration work. Only the goal is synced, and the newest copy wins.
+
+**Alternatives.** Port Sheetcode to Next.js and Tailwind to share SATistics' components. That would mean one codebase style, but it would rewrite seven working static pages for a look CSS can match. Store the plan in the database and let people edit days: more control, but it needs a re-plan step and conflict rules.
+
+**Tradeoffs.** The time estimates are rough, the same for every problem of a difficulty. The sidebar is stamped into each page by the build from `tools/shell.html` (no framework), so changing it means rebuilding.

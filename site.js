@@ -10,7 +10,7 @@
   const read = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; }
   };
-  const SYNCED = new Set(["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", "patterns-log.v1"]);
+  const SYNCED = new Set(["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", "patterns-log.v1", "sheetcode-profile.v1"]);
   const write = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* storage may be off */ }
     if (SYNCED.has(key)) window.dispatchEvent(new Event("sheetcode:changed")); // sync.js saves it soon after
@@ -142,7 +142,12 @@
   }
 
   // Everything this site saves, for moving progress to another browser.
-  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY];
+  // Your name, avatar colour and goal (interview date, list, minutes a day). Synced; the newer copy wins.
+  const PROFILE_KEY = "sheetcode-profile.v1";
+  const profile = () => read(PROFILE_KEY, null);
+  const saveProfile = (patch) => { const p = { ...(profile() || {}), ...patch, updated: Date.now() }; write(PROFILE_KEY, p); return p; };
+
+  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY, PROFILE_KEY];
   // Everything worth keeping, as one object: the export file and the synced copy have this shape.
   function snapshot() {
     const data = { app: "sheetcode", version: 1, exported: new Date().toISOString() };
@@ -164,6 +169,8 @@
   function mergeProgress(data) {
     if (!data || (data.app !== "sheetcode" && data.app !== "seetcode")) throw new Error("This is not Sheetcode progress.");
     write("patterns-code.v2", { ...(data["patterns-code.v2"] || {}), ...read("patterns-code.v2", {}) });
+    const theirs = data[PROFILE_KEY], mine = profile();
+    if (theirs && (!mine || (theirs.updated || 0) > (mine.updated || 0))) write(PROFILE_KEY, theirs); // one goal: newest wins
     write("patterns-solved.v1", [...new Set([...read("patterns-solved.v1", []), ...(data["patterns-solved.v1"] || [])])]);
     write("patterns-code.v1", { ...(data["patterns-code.v1"] || {}), ...read("patterns-code.v1", {}) });
     const cards = read("patterns-cards.v1", {});
@@ -187,5 +194,5 @@
   document.addEventListener("DOMContentLoaded", badge);
 
   window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, walkMine, python,
-    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress };
+    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress, profile, saveProfile };
 })();

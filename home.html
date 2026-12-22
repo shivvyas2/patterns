@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Sheetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=608fe8f3">
+</head>
+<body class="app">
+<!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
+<aside class="side" id="side" aria-label="Sheetcode">
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+  <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
+  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
+  <nav class="side-nav" aria-label="Pages">
+    <a href="home.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Pattern lab</a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Drills</a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile and plan</a>
+  </nav>
+  <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
+  <div class="side-foot">
+    <button type="button" class="btn" id="look-side">Switch to dark</button>
+    <a class="btn" id="auth-link" href="login.html">Log in</a>
+  </div>
+</aside>
+<!-- /shell -->
+<div class="wrap">
+  <header class="greet">
+    <h1 id="hello">Hello</h1>
+    <p id="countdown"></p>
+  </header>
+
+  <div id="no-goal" class="empty-card" hidden>
+    <h2>Make your <span class="serif">plan</span></h2>
+    <p>Tell Sheetcode when your interview is, which list you want to cover and how long you can practise a day. It works out which problems to do on which day, and adjusts as you go.</p>
+    <a class="btn primary" href="profile.html#goal">Set your goal</a>
+  </div>
+
+  <div class="dash" id="dash" hidden>
+    <section class="up-next" aria-labelledby="h-today">
+      <span class="eyebrow-free" id="today-kind">Today's plan</span>
+      <h2 id="h-today">Up next</h2>
+      <ol class="today-list" id="today"></ol>
+      <div class="row">
+        <a class="btn primary" id="go" href="problems.html">Start</a>
+        <a class="btn" href="flashcards.html">Review flashcards</a>
+      </div>
+    </section>
+    <div class="stack">
+      <dl class="tiles-3">
+        <div><dt id="t-list">Solved</dt><dd id="t-solved">0</dd></div>
+        <div><dt>Streak</dt><dd id="t-streak">0</dd></div>
+        <div><dt>Cards due</dt><dd id="t-due">0</dd></div>
+      </dl>
+      <div class="warn-card" id="tight" hidden></div>
+      <section class="panel" aria-labelledby="h-week">
+        <h3 id="h-week">This week</h3>
+        <div class="week" id="week"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="stack" id="plan" aria-labelledby="h-plan" hidden>
+    <div class="section-head">
+      <h2 id="h-plan">Your whole <span class="serif">plan</span></h2>
+      <a class="btn" href="profile.html#goal">Change your goal</a>
+    </div>
+    <p class="small" id="plan-note"></p>
+    <div class="plan-weeks" id="weeks"></div>
+  </section>
+</div>
+<script src="problems-data.js?v=649c9281"></script>
+<script src="site.js?v=ee8e5e7c"></script>
+<script src="sync.js?v=25f9e127" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="plan.js?v=edc89556"></script>
+<script src="shell.js?v=a8c6b98a"></script>
+<script>
+(function () {
+  const { $, el, profile, solved, activity, streaks, dayKey, read } = window.Site;
+  const P = window.PROBLEMS, byslug = Object.fromEntries(P.problems.map((p) => [p.slug, p]));
+  window.Site.look(null);
+
+  const fmt = (key, opts) => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, opts); };
+  const part = () => { const h = new Date().getHours(); return h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"; };
+
+  function draw() {
+    const me = profile();
+    const name = me && me.name ? me.name.split(" ")[0] : "";
+    $("hello").textContent = "";
+    $("hello").append(`Good ${part()}${name ? ", " : ""}`, el("span", "serif", name ? name + "." : "."));
+    const goalSet = !!(me && me.list);
+    $("no-goal").hidden = goalSet;
+    $("dash").hidden = $("plan").hidden = !goalSet;
+    if (!goalSet) { $("countdown").textContent = "Set a goal and Sheetcode plans every day up to your interview."; return; }
+
+    const today = dayKey();
+    const solvedToday = new Set(activity().filter((e) => e.type === "solve" && e.day === today).map((e) => e.slug));
+    const done = solved();
+    const before = new Set([...done].filter((s) => !solvedToday.has(s)));
+    const plan = window.Plan.buildPlan({ goal: me, problems: P.problems, patterns: P.patterns, solved: before, solvedToday });
+
+    const days = plan.daysLeft;
+    $("countdown").textContent = (days == null ? "No interview date set. " : days < 0 ? "Your interview date has passed. Set a new one in your goal. "
+      : days === 0 ? "Your interview is today. " : `${days} day${days === 1 ? "" : "s"} until your interview. `) +
+      `${plan.listName}, about ${me.daily_minutes} minutes a day.`;
+
+    // Today
+    const d0 = plan.days[0];
+    const list = $("today"); list.textContent = "";
+    $("today-kind").textContent = !d0 ? "All done" : d0.kind === "review" ? "Review day" : d0.kind === "light" ? "The day before" : "Today's plan";
+    $("h-today").textContent = !d0 ? "You've covered the list" : d0.kind === "review" ? "Look back" : d0.kind === "light" ? "Rest and skim your cards" : "Up next";
+    for (const p of (d0 ? d0.problems : [])) {
+      const li = el("li", p.done ? "done" : ""), a = el("a");
+      a.href = "problem.html?p=" + p.slug;
+      a.append(el("span", "tick", p.done ? "✓" : ""), el("span", "t", p.title), el("span", "pill diff-" + p.difficulty.toLowerCase(), p.difficulty), el("span", "mins", `~${p.minutes} min`));
+      li.append(a); list.append(li);
+    }
+    if (d0 && !d0.problems.length) list.append(el("li", "", d0.kind === "light" ? "No new problems today. Skim your flashcards and sleep well." : "Flashcards today, and nothing new."));
+    const nextUp = d0 && d0.problems.find((p) => !p.done);
+    $("go").href = nextUp ? "problem.html?p=" + nextUp.slug : "flashcards.html";
+    $("go").textContent = nextUp ? `Start ${nextUp.title}` : "Review flashcards";
+
+    // Tiles
+    const inList = P.problems.filter((p) => me.list === "all" || (p.lists || []).includes(me.list));
+    $("t-list").textContent = `${plan.listName} solved`;
+    $("t-solved").textContent = `${inList.filter((p) => done.has(p.slug)).length}/${inList.length}`;
+    $("t-streak").textContent = String(streaks().current);
+    const cards = read("patterns-cards.v1", {});
+    $("t-due").textContent = String(Object.values(cards).filter((c) => c.due && c.due <= Date.now()).length);
+
+    $("tight").hidden = plan.fits;
+    if (!plan.fits) $("tight").textContent = plan.needMinutes
+      ? `At ${plan.pace} minutes a day the list doesn't fit before your interview, so this plan spreads it out at about ${plan.needMinutes} minutes a day. To lighten it, pick a later date or a shorter list.`
+      : "There are no practice days left before your interview. Review what you've solved, or set a new date.";
+
+    // This week
+    const week = $("week"); week.textContent = "";
+    for (const d of plan.days.slice(0, 7)) {
+      const box = el("div", "d " + d.kind + (d.date === today ? " today" : ""));
+      box.append(el("span", "", fmt(d.date, { weekday: "short" })), el("b", "", String(d.problems.length || "–")),
+        el("span", "small", d.kind === "review" ? "review" : d.kind === "light" ? "rest" : "new"));
+      box.title = d.problems.map((p) => p.title).join(", ") || (d.kind === "light" ? "Rest" : "Flashcards");
+      week.append(box);
+    }
+
+    // The whole plan, a week at a time
+    const weeks = $("weeks"); weeks.textContent = "";
+    $("plan-note").textContent = `${plan.left} problem${plan.left === 1 ? "" : "s"} left to learn. The plan updates itself as you solve problems or miss days.`;
+    for (let w = 0; w * 7 < plan.days.length; w++) {
+      const chunk = plan.days.slice(w * 7, w * 7 + 7);
+      const box = el("details"); if (w === 0) box.open = true;
+      const sum = el("summary", "", w === 0 ? "This week" : w === 1 ? "Next week" : `Week ${w + 1}`);
+      sum.append(el("span", "small", `${fmt(chunk[0].date, { month: "short", day: "numeric" })} – ${fmt(chunk[chunk.length - 1].date, { month: "short", day: "numeric" })} · ${chunk.reduce((n, d) => n + (d.kind === "learn" ? d.problems.length : 0), 0)} new`));
+      box.append(sum);
+      for (const d of chunk) {
+        const row = el("div", "plan-day " + d.kind);
+        row.append(el("span", "when", fmt(d.date, { weekday: "short", month: "short", day: "numeric" })));
+        const what = el("span", "what");
+        for (const p of d.problems) { const a = el("a", done.has(p.slug) ? "solved" : "", p.title); a.href = "problem.html?p=" + p.slug; what.append(a); }
+        if (!d.problems.length) what.append(el("span", "small", d.kind === "light" ? "Rest. Skim your flashcards." : "Flashcards only."));
+        row.append(what); box.append(row);
+      }
+      weeks.append(box);
+    }
+  }
+  window.addEventListener("sheetcode:changed", () => setTimeout(draw));
+  if (window.Sync) window.Sync.onChange(() => draw());
+  draw();
+})();
+</script>
+</body>
+</html>

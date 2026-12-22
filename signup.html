@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account · Sheetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=608fe8f3">
+</head>
+<body>
+<main class="auth">
+  <section class="auth-art" aria-hidden="true">
+    <a class="brand inverse" href="index.html"><svg class="mark" viewBox="0 0 30 30"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+    <div>
+      <h1>Your interview, <span class="serif">planned.</span></h1>
+      <p>Three short steps: an account, your name, and your goal. Sheetcode turns the goal into a day-by-day plan.</p>
+    </div>
+    <div class="hero-card">
+      <h3>Today's plan</h3>
+      <span class="muted-on">23 days until your interview</span>
+      <ol>
+        <li class="done">Two Sum <span class="tag">Easy</span></li>
+        <li>Group Anagrams <span class="tag">Medium</span></li>
+      </ol>
+      <div class="meter"><span style="width:38%"></span></div>
+    </div>
+  </section>
+  <section class="auth-form">
+    <div>
+      <div class="seg" aria-hidden="true"><span id="s1" class="on"></span><span id="s2"></span><span id="s3"></span></div>
+      <p class="small" id="step-name">Step 1 of 3: Account</p>
+
+      <form class="field-set" id="f1" novalidate>
+        <h2>Create your account</h2>
+        <label>Email<input class="field" type="email" id="email" autocomplete="email" required></label>
+        <label>Password <span class="hint">8 characters or more</span><input class="field" type="password" id="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm password<input class="field" type="password" id="confirm" autocomplete="new-password" minlength="8" required></label>
+        <p class="form-error" id="err1" role="alert"></p>
+        <button type="submit" class="btn primary">Next <span class="arrow" aria-hidden="true">↗</span></button>
+        <p class="small">Your account syncs your progress across devices. <a href="#" id="local">Continue without an account</a>: everything stays in this browser.</p>
+        <p class="small">Already have one? <a href="login.html">Log in</a></p>
+      </form>
+
+      <form class="field-set" id="f2" novalidate hidden>
+        <h2>What should we call you?</h2>
+        <label>Name<input class="field" id="name" autocomplete="given-name" maxlength="40" required></label>
+        <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Avatar colour</legend>
+          <div class="swatches" id="colors"></div>
+        </fieldset>
+        <div class="row"><button type="button" class="btn" data-back="1">Back</button><button type="submit" class="btn primary">Next <span class="arrow" aria-hidden="true">↗</span></button></div>
+      </form>
+
+      <form class="field-set" id="f3" novalidate hidden>
+        <h2>Your <span class="serif">goal</span></h2>
+        <label>Interview date <span class="hint">Optional. Powers your countdown and spreads the plan to fit.</span><input class="field" type="date" id="date"></label>
+        <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Which list?</legend><div class="choices" id="lists"></div></fieldset>
+        <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Practice a day</legend><div class="choices" id="minutes"></div></fieldset>
+        <p class="form-error" id="err3" role="alert"></p>
+        <div class="row"><button type="button" class="btn" data-back="2">Back</button><button type="submit" class="btn primary" id="finish">Make my plan <span class="arrow" aria-hidden="true">↗</span></button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="site.js?v=ee8e5e7c"></script>
+<script src="sync.js?v=25f9e127" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="profile-fields.js?v=26de83d0"></script>
+<script>
+(function () {
+  const { $ } = window.Site;
+  window.Site.look(null);
+  let local = false;
+  const names = ["Account", "Profile", "Goal"];
+  function step(n) {
+    [1, 2, 3].forEach((i) => { $("f" + i).hidden = i !== n; $("s" + i).classList.toggle("on", i <= n); });
+    $("step-name").textContent = `Step ${n} of 3: ${names[n - 1]}`;
+    const first = $("f" + n).querySelector("input"); if (first) first.focus();
+  }
+  window.ProfileFields.fill({ colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") }, window.Site.profile());
+  document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.back))));
+  $("local").addEventListener("click", (e) => { e.preventDefault(); local = true; step(2); });
+  $("f1").addEventListener("submit", (e) => {
+    e.preventDefault(); $("err1").textContent = "";
+    if (!$("f1").reportValidity()) return;
+    if ($("password").value !== $("confirm").value) { $("err1").textContent = "The two passwords don't match."; return; }
+    local = false; step(2);
+  });
+  $("f2").addEventListener("submit", (e) => { e.preventDefault(); if ($("f2").reportValidity()) step(3); });
+  $("f3").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("err3").textContent = "";
+    const goal = window.ProfileFields.read({ colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") });
+    window.Site.saveProfile({ name: $("name").value.trim(), ...goal });
+    if (local) { location.href = "home.html"; return; }
+    $("finish").disabled = true; $("finish").firstChild.textContent = "Creating your account… ";
+    try {
+      const r = await window.Sync.signIn("up", $("email").value.trim(), $("password").value, $("name").value.trim());
+      if (r === "error") throw new Error(window.Sync.state().error || "Your account was made, but the first sync failed.");
+      location.href = "home.html";
+    } catch (err) {
+      $("finish").disabled = false; $("finish").firstChild.textContent = "Make my plan ";
+      step(1);
+      $("err1").textContent = /exist|already/i.test(err.message) ? "There's already an account with that email. Log in instead." : err.message;
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+/* Fills in the sidebar that the build stamps into every app page (tools/shell.html): who you are, your
+   countdown and today's plan, Log in or Log out, the light/dark switch and the menu on narrow screens. */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const S = window.Site;
+  if (!$("side") || !S) return;
+
+  const initials = (name) => (name || "?").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+
+  function todayPlan(profile) {
+    const P = window.PROBLEMS;
+    if (!window.Plan || !P || !profile) return null;
+    const today = S.dayKey();
+    const solvedToday = new Set(S.activity().filter((e) => e.type === "solve" && e.day === today).map((e) => e.slug));
+    const solved = S.solved();
+    return window.Plan.buildPlan({ goal: profile, problems: P.problems, patterns: P.patterns, solved, solvedToday });
+  }
+
+  function draw() {
+    const profile = S.profile();
+    const sync = window.Sync ? window.Sync.state() : {};
+    $("who-name").textContent = (profile && profile.name) || (sync.email ? sync.email.split("@")[0] : "Guest");
+    $("who-sub").textContent = sync.signedIn ? (sync.email || "Signed in") : "Practising in this browser";
+    $("who-avatar").textContent = initials($("who-name").textContent);
+    $("who-avatar").style.background = (profile && profile.color) || "var(--lime)";
+
+    const card = $("goal-card");
+    card.textContent = "";
+    const days = profile && window.Plan ? window.Plan.daysUntil(profile.interview_date) : null;
+    if (days == null || days < 0) {
+      card.append(Object.assign(document.createElement("span"), { textContent: profile && profile.list ? "No interview date yet." : "No goal yet." }));
+    } else {
+      const big = document.createElement("b");
+      big.textContent = days === 0 ? "Today" : `${days} day${days === 1 ? "" : "s"}`;
+      card.append(big, Object.assign(document.createElement("span"), { textContent: days === 0 ? "Your interview is today. Good luck." : "until your interview" }));
+    }
+    const plan = todayPlan(profile);
+    if (plan && plan.days[0]) {
+      const d = plan.days[0], left = d.problems.filter((p) => !p.done).length;
+      const line = d.kind === "review" ? "Today: review day" : d.kind === "light" ? "Today: rest and light review"
+        : left ? `Today: ${left} problem${left === 1 ? "" : "s"} left` : "Today's problems: done";
+      card.append(Object.assign(document.createElement("span"), { textContent: line }));
+    }
+    const link = Object.assign(document.createElement("a"), { href: profile && profile.list ? "home.html#plan" : "profile.html",
+      textContent: profile && profile.list ? "See your plan" : "Set your goal" });
+    card.append(link);
+
+    const auth = $("auth-link");
+    if (sync.signedIn) { auth.textContent = "Log out"; auth.href = "#"; auth.onclick = async (e) => { e.preventDefault(); await window.Sync.signOut(); location.href = "index.html"; }; }
+    else { auth.textContent = "Log in"; auth.href = "login.html"; auth.onclick = null; }
+  }
+
+  // Light/dark: the same saved choice as the old header button (which is still on some pages, hidden).
+  function lookLabel() {
+    $("look-side").textContent = document.documentElement.getAttribute("data-look") === "dark" ? "Switch to light" : "Switch to dark";
+  }
+  $("look-side").addEventListener("click", () => {
+    const old = $("look");
+    if (old) old.click();
+    else {
+      const next = document.documentElement.getAttribute("data-look") === "dark" ? "light" : "dark";
+      try { localStorage.setItem("round1-look", next); } catch (_) { /* storage may be off */ }
+      document.documentElement.setAttribute("data-look", next);
+    }
+    lookLabel();
+  });
+  new MutationObserver(lookLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["data-look"] });
+
+  $("side-toggle").addEventListener("click", () => {
+    const open = $("side").classList.toggle("open");
+    $("side-toggle").setAttribute("aria-expanded", String(open));
+  });
+
+  window.addEventListener("sheetcode:changed", draw);
+  if (window.Sync) window.Sync.onChange(draw);
+  draw();
+  lookLabel();
+  window.Shell = { draw };
+})();

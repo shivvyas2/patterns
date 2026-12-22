@@ -81,10 +81,10 @@
     timer = setTimeout(syncNow, 4000);
   }
 
-  async function signIn(mode, email, password) {
+  async function signIn(mode, email, password, name) {
     const c = await auth();
     const fn = mode === "up" ? c.signUp.email : c.signIn.email;
-    const res = await fn({ email, password, name: email.split("@")[0] });
+    const res = await fn({ email, password, name: name || email.split("@")[0] });
     if (res && res.error) throw new Error(res.error.message || "That didn't work.");
     setState({ signedIn: true, email, error: null });
     return syncNow();

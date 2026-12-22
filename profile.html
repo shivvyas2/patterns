@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile and plan · Sheetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=608fe8f3">
+</head>
+<body class="app">
+<!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
+<aside class="side" id="side" aria-label="Sheetcode">
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+  <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
+  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
+  <nav class="side-nav" aria-label="Pages">
+    <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Pattern lab</a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Drills</a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
+    <a href="profile.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile and plan</a>
+  </nav>
+  <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
+  <div class="side-foot">
+    <button type="button" class="btn" id="look-side">Switch to dark</button>
+    <a class="btn" id="auth-link" href="login.html">Log in</a>
+  </div>
+</aside>
+<!-- /shell -->
+<div class="wrap">
+  <header class="greet">
+    <h1>Profile and <span class="serif">plan</span></h1>
+    <p>Your goal drives the countdown and the day-by-day plan on Home. It's saved in this browser, and synced when you're logged in.</p>
+  </header>
+  <div class="cols">
+    <form class="panel field-set" id="me" novalidate aria-labelledby="h-me">
+      <h3 id="h-me">You</h3>
+      <label>Name<input class="field" id="name" maxlength="40" autocomplete="given-name"></label>
+      <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Avatar colour</legend><div class="swatches" id="colors"></div></fieldset>
+      <p class="small" id="account"></p>
+    </form>
+    <form class="panel lime field-set" id="goal" novalidate aria-labelledby="h-goal">
+      <h3 id="h-goal">Goal</h3>
+      <label>Interview date <span class="hint">Leave empty if you don't have one yet.</span><input class="field" type="date" id="date"></label>
+      <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Which list?</legend><div class="choices" id="lists"></div></fieldset>
+      <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Practice a day</legend><div class="choices" id="minutes"></div></fieldset>
+    </form>
+  </div>
+  <div class="row"><button type="button" class="btn primary" id="save">Save and see my plan</button><span class="small" id="saved" aria-live="polite"></span></div>
+</div>
+<script src="problems-data.js?v=649c9281"></script>
+<script src="site.js?v=ee8e5e7c"></script>
+<script src="sync.js?v=25f9e127" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="plan.js?v=edc89556"></script>
+<script src="profile-fields.js?v=26de83d0"></script>
+<script src="shell.js?v=a8c6b98a"></script>
+<script>
+(function () {
+  const { $ } = window.Site;
+  window.Site.look(null);
+  const fields = { colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") };
+  function fill() {
+    const me = window.Site.profile() || {};
+    $("name").value = me.name || "";
+    window.ProfileFields.fill(fields, me);
+    const st = window.Sync.state();
+    $("account").textContent = "";
+    if (st.signedIn) $("account").append(`Logged in as ${st.email || "you"}. Your goal syncs with your progress.`);
+    else { $("account").append("Not logged in: this stays in this browser. "); const a = document.createElement("a"); a.href = "signup.html"; a.textContent = "Create an account"; $("account").append(a, " to sync it."); }
+  }
+  $("save").addEventListener("click", () => {
+    window.Site.saveProfile({ name: $("name").value.trim(), ...window.ProfileFields.read(fields) });
+    location.href = "home.html";
+  });
+  window.Sync.onChange(fill);
+  fill();
+})();
+</script>
+</body>
+</html>

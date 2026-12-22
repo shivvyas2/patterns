@@ -147,6 +147,31 @@ def stamp_assets():
             page.write_text(new)
 
 
+APP_PAGES = {"home.html", "problems.html", "problem.html", "patterns.html", "drills.html", "flashcards.html",
+             "progress.html", "profile.html"}
+
+
+def stamp_shell():
+    """The sidebar on every app page, from tools/shell.html, with that page's own link marked as current."""
+    import re
+    template = (ROOT / "tools" / "shell.html").read_text().strip()
+    for name in sorted(APP_PAGES):
+        page = ROOT / name
+        if not page.exists():
+            continue
+        text = page.read_text()
+        shell = template.replace(f'<a href="{name}">', f'<a href="{name}" aria-current="page">', 1)
+        if "<!-- shell" in text:
+            new = re.sub(r"<!-- shell.*?<!-- /shell -->", lambda _: shell, text, count=1, flags=re.S)
+        else:
+            new = re.sub(r"<body([^>]*)>", lambda m: f"<body{m.group(1)}>\n{shell}", text, count=1)
+        new = re.sub(r'<body(?![^>]*class="[^"]*\bapp\b)([^>]*)>',
+                     lambda m: f'<body class="app"{m.group(1)}>' if "class=" not in m.group(1)
+                     else "<body" + m.group(1).replace('class="', 'class="app ', 1) + ">", new, count=1)
+        if new != text:
+            page.write_text(new)
+
+
 def main(only):
     rows = [p for p in PROBLEMS if not only or p[0] in only]
     out, walks, failed = [], {}, 0
@@ -204,6 +229,7 @@ def main(only):
             old.unlink()
     for slug, data in walks.items():
         (folder / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    stamp_shell()
     stamp_assets()
     print(f"wrote problems-data.js and {len(walks)} walkthroughs")
 

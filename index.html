@@ -7,36 +7,51 @@
 <meta name="description" content="100 common LeetCode problems grouped by the pattern that solves them, with the cue to listen for, a solution you can run in your browser, follow-up questions and flashcards. Free.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=23669c94">
+<link rel="stylesheet" href="theme.css?v=608fe8f3">
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="top-row">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sheetcode</a>
-      <nav class="site-nav" id="top-links" aria-label="Pages">
-        <a href="problems.html">Problems</a>
-        <a href="patterns.html">Pattern lab</a>
-        <a href="drills.html">Drills</a>
-        <a href="flashcards.html">Flashcards</a>
-        <a href="progress.html">Progress</a>
-        <a href="patterns.html#quiz">Spot the pattern</a>
-      </nav>
-      <span class="bar">
-        <button type="button" class="btn" id="look">Switch to dark</button>
-      </span>
+  <header class="land-head">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+    <nav class="land-nav" aria-label="Pages">
+      <a href="problems.html">Problems</a>
+      <a href="patterns.html">Pattern lab</a>
+      <a href="drills.html">Drills</a>
+      <a href="flashcards.html">Flashcards</a>
+    </nav>
+    <div class="land-actions">
+      <button type="button" class="btn" id="look">Switch to dark</button>
+      <a class="text-link" id="login-link" href="login.html">Log in</a>
+      <a class="btn ink" id="start-link" href="signup.html">Start free <span class="arrow" aria-hidden="true">↗</span></a>
     </div>
-    <div class="hero">
-      <h1>Learn LeetCode by <em>pattern</em></h1>
-      <p class="lede">100 common interview problems, grouped by the pattern that solves them. Each one has the cue to listen for, the idea, a solution you can run in your browser, the follow-up questions interviewers ask, and flashcards to keep it.</p>
+  </header>
+  <section class="hero-land">
+    <div>
+      <h1>Learn LeetCode by pattern.<span class="serif">Walk into the interview ready.</span></h1>
+      <p class="lede">100 common interview problems, grouped by the pattern that solves them. Run your code in the browser against LeetCode-style tests, watch it step through in 3D, and follow a day-by-day plan up to your interview date.</p>
       <div class="row">
-        <a class="btn primary" href="problems.html">Browse the 100 problems</a>
-        <a class="btn" href="patterns.html">Start with the pattern lab</a>
-        <a class="btn" href="flashcards.html">Review flashcards</a>
+        <a class="btn lime" href="signup.html">Make my plan <span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn" href="problems.html">Browse the 100 problems</a>
       </div>
       <p class="small" id="counts"></p>
     </div>
-  </header>
+    <div class="hero-card" aria-hidden="true">
+      <h3>Today's plan</h3>
+      <span class="muted-on">23 days until your interview · Blind 75</span>
+      <ol>
+        <li class="done">Two Sum <span class="tag">Easy</span></li>
+        <li>Group Anagrams <span class="tag">Medium</span></li>
+        <li>Top K Frequent Elements <span class="tag">Medium</span></li>
+      </ol>
+      <div class="meter"><span style="width:34%"></span></div>
+      <span class="muted-on">26 of 75 solved</span>
+    </div>
+  </section>
+  <section class="steps-land" aria-label="How it works">
+    <div class="panel"><span class="num">1</span><h3>Set your goal</h3><p>Your interview date, a list (Blind 75, NeetCode 150 or all 100) and how long you can practise a day.</p></div>
+    <div class="panel"><span class="num">2</span><h3>Follow the plan</h3><p>Each day gets the next problems in pattern order, easiest first, with a review day every week. Miss a day and it re-plans.</p></div>
+    <div class="panel"><span class="num">3</span><h3>Solve like it's real</h3><p>LeetCode's own function setup, Run and Submit, and a 3D walk through your own code when it goes wrong.</p></div>
+  </section>
 
   <section class="stack" id="map" aria-labelledby="h-map">
     <div class="section-head">
@@ -73,9 +88,13 @@
     </section>
   </div>
 
-  <footer class="small foot-note">
-    Problem statements belong to LeetCode, and every problem links there. The explanations, solutions and checks here are original.
-    <a href="https://github.com/shivvyas2/patterns">Source on GitHub</a>
+  <section class="cta-band">
+    <h2>Your interview, <span class="serif">planned day by day.</span></h2>
+    <a class="btn lime" href="signup.html">Start free <span class="arrow" aria-hidden="true">↗</span></a>
+  </section>
+  <footer class="family">
+    <a class="sister" href="https://www.satistic.tech"><svg class="bubble" viewBox="0 0 22 22" aria-hidden="true"><circle class="on" cx="11" cy="5" r="3.4"/><circle cx="5" cy="11" r="3.4"/><circle cx="17" cy="11" r="3.4"/><circle cx="11" cy="17" r="3.4"/></svg>SATistics <small>SAT practice, a sister site</small></a>
+    <p class="small">Made by <a href="https://www.shivvyas.com">Shiv Vyas</a> · <a href="https://www.linkedin.com/in/shivvyas/">LinkedIn</a> · <a href="https://github.com/shivvyas2/patterns">Source on GitHub</a><br>Problem statements belong to LeetCode, and every problem links there. The explanations, solutions and checks here are original.</p>
   </footer>
 </div>
 
@@ -135,7 +154,18 @@
   patternMap();
 })();
 </script>
-<script src="site.js?v=dd1ccbe6"></script>
-<script src="sync.js?v=c90522c5" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="site.js?v=ee8e5e7c"></script>
+<script src="sync.js?v=25f9e127" data-auth="vendor/auth.js?v=736a078b"></script>
+<script>
+(function () {
+  // Signed in, or practising with a goal already: the header goes straight to Home.
+  const known = (window.Sync && window.Sync.state().signedIn) || (window.Site && window.Site.profile());
+  if (!known) return;
+  document.getElementById("login-link").hidden = true;
+  const start = document.getElementById("start-link");
+  start.href = "home.html";
+  start.firstChild.textContent = "Open Sheetcode ";
+})();
+</script>
 </body>
 </html>
