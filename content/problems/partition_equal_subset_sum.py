@@ -83,3 +83,11 @@ WALK = {
 }
 
 VIDEO = "IsvocB5BJhw"
+
+LEETCODE = {
+    "method": "canPartition",
+    "params": ["nums: List[int]"],
+    "returns": "bool",
+    "ours": "can_partition",
+    "examples": [['[1,5,11,5]'], ['[1,2,3,5]']],
+}

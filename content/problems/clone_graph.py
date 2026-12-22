@@ -135,3 +135,39 @@ WALK = {
         "return copies[node]": "The copy of the start node leads to the whole cloned graph."
     },
 }
+
+LEETCODE = {
+    "method": "cloneGraph",
+    "params": ["node: Optional['Node']"],
+    "returns": "Optional['Node']",
+    "ours": "clone_graph",
+    "argnames": ["adjList"],
+    "note": "Definition for a Node.\nclass Node:\n    def __init__(self, val = 0, neighbors = None):\n        self.val = val\n        self.neighbors = neighbors if neighbors is not None else []",
+    "prelude": (
+        "class Node:\n"
+        "    def __init__(self, val=0, neighbors=None):\n"
+        "        self.val = val\n"
+        "        self.neighbors = neighbors if neighbors is not None else []\n"
+    ),
+    "examples": [["[[2,4],[1,3],[2,4],[1,3]]"], ["[[]]"], ["[]"]],
+    "driver": (
+        "def drive(ns, args):\n"
+        "    adj = args[0]\n"
+        "    Node = ns['Node']\n"
+        "    nodes = [Node(i + 1) for i in range(len(adj))]\n"
+        "    for i, nbs in enumerate(adj):\n"
+        "        nodes[i].neighbors = [nodes[j - 1] for j in nbs]\n"
+        "    copy = ns['Solution']().cloneGraph(nodes[0] if nodes else None)\n"
+        "    if copy is None:\n"
+        "        return []\n"
+        "    seen, order = {copy.val: copy}, [copy]\n"
+        "    for n in order:\n"
+        "        if any(n is o for o in nodes):\n"
+        "            raise ValueError('returned an original node, not a copy')\n"
+        "        for m in n.neighbors:\n"
+        "            if m.val not in seen:\n"
+        "                seen[m.val] = m\n"
+        "                order.append(m)\n"
+        "    return [[m.val for m in seen[v].neighbors] for v in sorted(seen)]\n"
+    ),
+}

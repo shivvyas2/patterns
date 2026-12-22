@@ -124,3 +124,13 @@ WALK = {'call': 'm = MedianFinder()\nm.add_num(1)\nm.add_num(2)\nm.find_median()
            'return (-self.low[0] + self.high[0]) / 2': 'Even count: average the two middles.'}}
 
 VIDEO = 'itmhHWaHupI'
+
+
+LEETCODE = {
+    "design": "MedianFinder",
+    "methods": {"__init__": [], "addNum": ["num: int"], "findMedian": []},
+    "returns": {"addNum": "None", "findMedian": "float"},
+    "rename": {"addNum": "add_num", "findMedian": "find_median"},
+    "examples": [['["MedianFinder","addNum","addNum","findMedian","addNum","findMedian"]',
+                  '[[],[1],[2],[],[3],[]]']],
+}

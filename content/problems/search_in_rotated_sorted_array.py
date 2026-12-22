@@ -100,3 +100,8 @@ WALK = {
         "return -1": "No half could hold the target."
     }
 }
+
+LEETCODE = {
+    "method": "search", "params": ["nums: List[int]", "target: int"], "returns": "int", "ours": "search_rotated",
+    "examples": [["[4,5,6,7,0,1,2]", "0"], ["[4,5,6,7,0,1,2]", "3"], ["[1]", "0"]],
+}

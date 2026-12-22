@@ -77,3 +77,11 @@ WALK = {
 }
 
 VIDEO = "5WZl3MMT0Eg"
+
+LEETCODE = {
+    "method": "maxSubArray",
+    "params": ["nums: List[int]"],
+    "returns": "int",
+    "ours": "max_sub_array",
+    "examples": [['[-2,1,-3,4,-1,2,1,-5,4]'], ['[1]'], ['[5,4,-1,7,8]']],
+}

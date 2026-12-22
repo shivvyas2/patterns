@@ -89,3 +89,11 @@ WALK = {
 }
 
 VIDEO = "Sx9NNgInc3A"
+
+LEETCODE = {
+    "method": "wordBreak",
+    "params": ["s: str", "wordDict: List[str]"],
+    "returns": "bool",
+    "ours": "word_break",
+    "examples": [['"leetcode"', '["leet","code"]'], ['"applepenapple"', '["apple","pen"]'], ['"catsandog"', '["cats","dog","sand","and","cat"]']],
+}

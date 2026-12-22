@@ -105,3 +105,10 @@ WALK = {
         "if first_col": "Same for the first column."
     },
 }
+
+
+LEETCODE = {
+    "method": "setZeroes", "params": ["matrix: List[List[int]]"], "returns": "None", "ours": "set_zeroes",
+    "inplace": 0, "note": "Do not return anything, modify matrix in-place instead.",
+    "examples": [["[[1,1,1],[1,0,1],[1,1,1]]"], ["[[0,1,2,0],[3,4,5,2],[1,3,1,5]]"]],
+}

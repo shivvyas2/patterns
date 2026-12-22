@@ -81,3 +81,23 @@ WALK = {'call': 'max_sliding_window([1, 3, -1, -3, 5], 3)',
            'out.append(nums[window[0]])': 'The front is always the current maximum.'}}
 
 VIDEO = 'DfljaUwZsOk'
+
+LEETCODE = {
+    "method": "maxSlidingWindow",
+    "params": [
+        "nums: List[int]",
+        "k: int"
+    ],
+    "returns": "List[int]",
+    "ours": "max_sliding_window",
+    "examples": [
+        [
+            "[1,3,-1,-3,5,3,6,7]",
+            "3"
+        ],
+        [
+            "[1]",
+            "1"
+        ]
+    ]
+}

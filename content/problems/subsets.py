@@ -75,3 +75,12 @@ WALK = {
         "return result": "After the last number, every combination of in and out is here."
     },
 }
+
+LEETCODE = {
+    "method": "subsets",
+    "params": ["nums: List[int]"],
+    "returns": "List[List[int]]",
+    "ours": "subsets",
+    "order": "any-nested",
+    "examples": [["[1,2,3]"], ["[0]"]],
+}

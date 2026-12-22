@@ -81,3 +81,11 @@ WALK = {
 }
 
 VIDEO = "IlEsdxuD4lY"
+
+LEETCODE = {
+    "method": "uniquePaths",
+    "params": ["m: int", "n: int"],
+    "returns": "int",
+    "ours": "unique_paths",
+    "examples": [['3', '7'], ['3', '2']],
+}

@@ -101,3 +101,9 @@ WALK = {
         "out.append(matrix[r][left])": "Walk the left column, bottom to top."
     },
 }
+
+
+LEETCODE = {
+    "method": "spiralOrder", "params": ["matrix: List[List[int]]"], "returns": "List[int]", "ours": "spiral_order",
+    "examples": [["[[1,2,3],[4,5,6],[7,8,9]]"], ["[[1,2,3,4],[5,6,7,8],[9,10,11,12]]"]],
+}

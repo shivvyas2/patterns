@@ -85,3 +85,9 @@ WALK = {
         "result.extend(intervals[i:])": "Everything left starts after it, so copy it over."
     },
 }
+
+
+LEETCODE = {
+    "method": "insert", "params": ["intervals: List[List[int]]", "newInterval: List[int]"], "returns": "List[List[int]]", "ours": "insert",
+    "examples": [["[[1,3],[6,9]]", "[2,5]"], ["[[1,2],[3,5],[6,7],[8,10],[12,16]]", "[4,8]"]],
+}

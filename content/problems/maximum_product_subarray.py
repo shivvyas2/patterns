@@ -80,3 +80,11 @@ WALK = {
 }
 
 VIDEO = "lXVy6YWFcRM"
+
+LEETCODE = {
+    "method": "maxProduct",
+    "params": ["nums: List[int]"],
+    "returns": "int",
+    "ours": "max_product",
+    "examples": [['[2,3,-2,4]'], ['[-2,0,-1]']],
+}

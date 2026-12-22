@@ -91,3 +91,8 @@ WALK = {
         "return stack[0]": "One value is left: the answer."
     }
 }
+
+LEETCODE = {
+    "method": "evalRPN", "params": ["tokens: List[str]"], "returns": "int", "ours": "eval_rpn",
+    "examples": [["[\"2\",\"1\",\"+\",\"3\",\"*\"]"], ["[\"4\",\"13\",\"5\",\"/\",\"+\"]"], ["[\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]"]],
+}

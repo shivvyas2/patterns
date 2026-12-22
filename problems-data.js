@@ -75,7 +75,8 @@ window.PROBLEMS = {
   }
  ],
  "helpers": "\"\"\"Shared shapes for linked-list and tree problems.\n\nThese are loaded before your code and before the checks, the same way\nLeetCode provides ListNode and TreeNode.\n\"\"\"\n\n\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\n    def __repr__(self):\n        return f\"ListNode({to_list(self)})\"\n\n\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n    def __repr__(self):\n        return f\"TreeNode({to_level_list(self)})\"\n\n\ndef build_list(values):\n    \"\"\"[1, 2, 3] -> 1 -> 2 -> 3. Returns the head, or None for [].\"\"\"\n    head = None\n    for v in reversed(values):\n        head = ListNode(v, head)\n    return head\n\n\ndef to_list(head, limit=10_000):\n    \"\"\"1 -> 2 -> 3 -> [1, 2, 3]. Stops after `limit` nodes so a cycle can't hang.\"\"\"\n    out = []\n    while head is not None and len(out) < limit:\n        out.append(head.val)\n        head = head.next\n    return out\n\n\ndef build_tree(values):\n    \"\"\"Level order with None for gaps, as LeetCode writes trees: [3, 9, 20, None, None, 15, 7].\"\"\"\n    if not values or values[0] is None:\n        return None\n    nodes = [None if v is None else TreeNode(v) for v in values]\n    kids = iter(nodes[1:])\n    for node in nodes:\n        if node is None:\n            continue\n        node.left = next(kids, None)\n        node.right = next(kids, None)\n    return nodes[0]\n\n\ndef to_level_list(root):\n    \"\"\"The reverse of build_tree, trailing Nones trimmed.\"\"\"\n    out, queue = [], [root]\n    while queue:\n        node = queue.pop(0)\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n    while out and out[-1] is None:\n        out.pop()\n    return out\n",
- "harness": "import io\nimport json\nimport sys\nimport traceback\n\n\ndef _line_in_user_code(exc):\n    line = None\n    for frame in traceback.extract_tb(exc.__traceback__):\n        if frame.filename == \"<your code>\":\n            line = frame.lineno\n    return line\n\n\ndef _describe(exc):\n    line = _line_in_user_code(exc)\n    where = f\"line {line}: \" if line else \"\"\n    text = str(exc)\n    return f\"{where}{type(exc).__name__}\" + (f\": {text}\" if text else \"\")\n\n\ndef run_drill(user_code, tests_code, prelude=\"\"):\n    # prelude (ListNode, TreeNode, builders) runs first, so line numbers in errors match the user's code.\n    report = {\"compile_error\": None, \"cases\": [], \"stdout\": \"\"}\n    captured = io.StringIO()\n    real_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        space = {\"__name__\": \"__main__\"}\n        if prelude:\n            exec(compile(prelude, \"<helpers>\", \"exec\"), space)\n        try:\n            exec(compile(user_code, \"<your code>\", \"exec\"), space)\n        except SyntaxError as exc:\n            report[\"compile_error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n        except Exception as exc:\n            report[\"compile_error\"] = _describe(exc)\n        else:\n            def expect(got, want, what):\n                assert got == want and type(got) is type(want), f\"{what} returned {got!r}, expected {want!r}\"\n\n            space[\"expect\"] = expect\n            exec(compile(tests_code, \"<checks>\", \"exec\"), space)\n            for name, check in space[\"CASES\"]:\n                try:\n                    check()\n                except AssertionError as exc:\n                    report[\"cases\"].append({\"name\": name, \"ok\": False, \"why\": str(exc) or \"wrong answer\"})\n                except Exception as exc:\n                    report[\"cases\"].append({\"name\": name, \"ok\": False, \"why\": _describe(exc)})\n                else:\n                    report[\"cases\"].append({\"name\": name, \"ok\": True, \"why\": \"\"})\n    finally:\n        sys.stdout = real_stdout\n    report[\"stdout\"] = captured.getvalue()[-4000:]\n    return json.dumps(report)\n\n\nimport ast\n\n_SCRATCH_SETUP = \"\"\"\nfrom typing import *\nimport bisect, collections, functools, heapq, itertools, math, string\nfrom collections import Counter, OrderedDict, defaultdict, deque\nfrom functools import lru_cache\nfrom heapq import heapify, heappop, heappush\n\"\"\"\n\n\ndef run_scratch(user_code):\n    # Runs the scratch pad as written. A bare last line is shown as a value, as a notebook would.\n    report = {\"error\": None, \"stdout\": \"\", \"value\": None}\n    captured = io.StringIO()\n    real_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        space = {\"__name__\": \"__main__\"}\n        exec(_SCRATCH_SETUP, space)\n        try:\n            tree = ast.parse(user_code, \"<your code>\")\n            last = tree.body.pop() if tree.body and isinstance(tree.body[-1], ast.Expr) else None\n            exec(compile(tree, \"<your code>\", \"exec\"), space)\n            if last is not None:\n                value = eval(compile(ast.Expression(last.value), \"<your code>\", \"eval\"), space)\n                if value is not None:\n                    report[\"value\"] = repr(value)[:2000]\n        except SyntaxError as exc:\n            report[\"error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n        except Exception as exc:\n            report[\"error\"] = _describe(exc)\n    finally:\n        sys.stdout = real_stdout\n    report[\"stdout\"] = captured.getvalue()[-8000:]\n    return json.dumps(report)\n\n\ndef _short(node, limit=60):\n    try:\n        text = ast.unparse(node)\n    except Exception:\n        return \"this\"\n    return text if len(text) <= limit else text[:limit - 1] + \"…\"\n\n\ndef _call_name(node):\n    if not isinstance(node, ast.Call):\n        return None, None\n    if isinstance(node.func, ast.Attribute):\n        return node.func.attr, _short(node.func.value, 30)\n    if isinstance(node.func, ast.Name):\n        return node.func.id, None\n    return None, None\n\n\ndef _say_call(node, into=None):\n    name, owner = _call_name(node)\n    args = [_short(a, 40) for a in node.args]\n    first = args[0] if args else \"\"\n    got = f\" and names it {into}\" if into else \"\"\n    if name == \"heappush\" and len(args) == 2:\n        return f\"Pushes {args[1]} onto the heap {args[0]}. The smallest item stays on top.\"\n    if name == \"heappop\" and args:\n        return f\"Takes the smallest item off the heap {first}{got}.\"\n    if name == \"print\":\n        return f\"Prints {', '.join(args) or 'an empty line'}.\"\n    if not owner:\n        return None\n    if name == \"append\":\n        return f\"Adds {first} to the end of {owner}.\"\n    if name == \"appendleft\":\n        return f\"Adds {first} to the front of {owner}.\"\n    if name == \"popleft\":\n        return f\"Takes the oldest item out of {owner}{got}. First in, first out: a queue.\"\n    if name == \"pop\" and not args:\n        return f\"Takes the last item off {owner}{got}. Last in, first out: a stack.\"\n    if name == \"pop\":\n        return f\"Removes {first} from {owner}{got}.\"\n    if name == \"add\":\n        return f\"Adds {first} to the set {owner}.\"\n    if name == \"sort\":\n        return f\"Sorts {owner} in place. Sorting costs O(n log n).\"\n    if name == \"get\" and into:\n        return f\"Looks up {first} in {owner}{got}\" + (f\", or uses {args[1]} if it is missing.\" if len(args) > 1 else \".\")\n    return None\n\n\ndef _say_assign(node, targets, value):\n    target = \", \".join(_short(t, 40) for t in targets)\n    if len(targets) == 1 and isinstance(targets[0], ast.Tuple) and isinstance(value, ast.Tuple):\n        left = [_short(e, 30) for e in targets[0].elts]\n        right = [_short(e, 30) for e in value.elts]\n        if len(left) == 2 and left == right[::-1]:\n            return f\"Swaps {left[0]} and {left[1]} in one step.\"\n        if len(left) == 2 and len(right) == 2 and right[0] == \"0\" and right[1].startswith(\"len(\") and right[1].endswith(\"- 1\"):\n            return f\"Starts two pointers: {left[0]} at the front and {left[1]} at the back.\"\n        if len(left) == len(right):\n            return \"Sets \" + \" and \".join(f\"{a} to {b}\" for a, b in zip(left, right)) + \".\"\n    if len(targets) == 1 and isinstance(targets[0], ast.Subscript):\n        return f\"Stores {_short(value, 40)} in {_short(targets[0].value, 30)} at {_short(targets[0].slice, 30)}.\"\n    if isinstance(value, ast.Call):\n        said = _say_call(value, into=target)\n        if said:\n            return said\n        name, _ = _call_name(value)\n        args = [_short(a, 40) for a in value.args]\n        if name == \"dict\":\n            return f\"Creates {target}, a dict (hash map): finding a key takes one step.\"\n        if name == \"defaultdict\":\n            return f\"Creates {target}, a dict that fills in a default value for a missing key.\"\n        if name == \"Counter\":\n            return f\"Creates {target}, a dict that counts how often each item appears.\"\n        if name == \"set\":\n            return f\"Creates {target}, a set: asking 'have I seen this?' takes one step.\"\n        if name == \"deque\":\n            return f\"Creates {target}, a queue that is fast at both ends.\"\n        if name == \"len\" and args:\n            return f\"Stores the length of {args[0]} in {target}.\"\n        if name == \"sorted\" and args:\n            return f\"Makes a sorted copy of {args[0]} and names it {target}. Sorting costs O(n log n).\"\n        if name in (\"max\", \"min\") and len(args) == 2:\n            return f\"Keeps the {'larger' if name == 'max' else 'smaller'} of {args[0]} and {args[1]} in {target}.\"\n    if isinstance(value, (ast.Dict, ast.DictComp)):\n        empty = isinstance(value, ast.Dict) and not value.keys\n        return f\"Creates {target}, {'an empty' if empty else 'a'} dict (hash map): finding a key takes one step.\"\n    if isinstance(value, (ast.Set, ast.SetComp)):\n        return f\"Creates {target}, a set: asking 'have I seen this?' takes one step.\"\n    if isinstance(value, ast.List):\n        return f\"Creates {target}, an empty list.\" if not value.elts else f\"Creates the list {target}.\"\n    if isinstance(value, ast.ListComp):\n        return f\"Builds the list {target} in one line.\"\n    if isinstance(value, ast.BinOp) and isinstance(value.op, ast.FloorDiv) and _short(value.right) == \"2\":\n        return f\"Finds the middle position and names it {target}.\"\n    return f\"Sets {target} to {_short(value)}.\"\n\n\ndef _say(node):\n    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\n        args = [a.arg for a in node.args.args if a.arg != \"self\"]\n        takes = \" and \".join(args) if len(args) < 3 else \", \".join(args[:-1]) + \" and \" + args[-1]\n        return f\"Defines the function {node.name}, which takes {takes or 'nothing'}.\"\n    if isinstance(node, ast.ClassDef):\n        return f\"Starts the class {node.name}. LeetCode wraps each solution in a class; in a shared doc a plain function is fine.\"\n    if isinstance(node, (ast.Import, ast.ImportFrom)):\n        names = \", \".join(a.name for a in node.names)\n        return f\"Imports {names}\" + (f\" from {node.module}.\" if isinstance(node, ast.ImportFrom) else \".\")\n    if isinstance(node, ast.Assign):\n        return _say_assign(node, node.targets, node.value)\n    if isinstance(node, ast.AnnAssign):\n        return _say_assign(node, [node.target], node.value) if node.value else f\"Says what type {_short(node.target)} will hold.\"\n    if isinstance(node, ast.AugAssign):\n        t, v = _short(node.target, 40), _short(node.value, 40)\n        if isinstance(node.op, ast.Add):\n            return f\"Adds {v} to {t}.\"\n        if isinstance(node.op, ast.Sub):\n            return f\"Takes {v} away from {t}.\"\n        if isinstance(node.op, ast.Mult):\n            return f\"Multiplies {t} by {v}.\"\n        return f\"Updates {t} using {v}.\"\n    if isinstance(node, ast.For):\n        t, it = _short(node.target, 30), node.iter\n        name, owner = _call_name(it)\n        args = [_short(a, 30) for a in it.args] if isinstance(it, ast.Call) else []\n        if name == \"range\" and len(args) == 1:\n            inner, _ = _call_name(it.args[0])\n            if inner == \"len\" and it.args[0].args:\n                return f\"Loops over every position in {_short(it.args[0].args[0], 30)}, calling the position {t}.\"\n            return f\"Repeats {args[0]} times, counting {t} up from 0.\"\n        if name == \"range\" and len(args) >= 2:\n            return f\"Counts {t} from {args[0]} up to, but not including, {args[1]}\" + (f\", in steps of {args[2]}.\" if len(args) > 2 else \".\")\n        if name == \"enumerate\" and args:\n            return f\"Loops over {args[0]}, giving the position and the item together as {t}.\"\n        if name == \"items\" and owner:\n            return f\"Loops over every key and value in {owner}, as {t}.\"\n        if isinstance(it, (ast.Tuple, ast.List)) and len(it.elts) >= 2:\n            return f\"Tries each of the {len(it.elts)} options in turn, as {t}.\"\n        return f\"Loops over each item in {_short(it, 40)}, calling it {t}.\"\n    if isinstance(node, ast.While):\n        if isinstance(node.test, ast.Name):\n            return f\"Repeats until {node.test.id} is empty.\"\n        if isinstance(node.test, ast.Constant) and node.test.value is True:\n            return \"Repeats until a break or a return stops it.\"\n        return f\"Repeats while {_short(node.test)}.\"\n    if isinstance(node, ast.If):\n        test = node.test\n        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Name):\n            return f\"Checks whether {test.operand.id} is empty or false.\"\n        if isinstance(test, ast.Compare) and len(test.ops) == 1:\n            left, right = _short(test.left, 40), _short(test.comparators[0], 40)\n            if isinstance(test.ops[0], ast.In):\n                return f\"Checks whether {left} is in {right}.\"\n            if isinstance(test.ops[0], ast.NotIn):\n                return f\"Checks whether {left} is missing from {right}.\"\n            if isinstance(test.ops[0], ast.Eq):\n                return f\"Checks whether {left} equals {right}.\"\n        return f\"Checks whether {_short(test)}.\"\n    if isinstance(node, ast.Return):\n        return f\"Returns {_short(node.value)} and leaves the function.\" if node.value is not None else \"Leaves the function without a value.\"\n    if isinstance(node, ast.Expr):\n        if isinstance(node.value, ast.Call):\n            return _say_call(node.value) or f\"Calls {_short(node.value)}.\"\n        if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):\n            return \"A note for the reader. Python skips it.\"\n        return f\"Works out {_short(node.value)}. Run shows its value if this is the last line.\"\n    if isinstance(node, ast.Continue):\n        return \"Skips straight to the next turn of the loop.\"\n    if isinstance(node, ast.Break):\n        return \"Leaves the loop now.\"\n    if isinstance(node, ast.Pass):\n        return \"A placeholder: nothing happens here yet.\"\n    if isinstance(node, (ast.Nonlocal, ast.Global)):\n        return f\"Lets this function change {', '.join(node.names)} from outside it.\"\n    if isinstance(node, ast.Delete):\n        return f\"Removes {', '.join(_short(t, 30) for t in node.targets)}.\"\n    if isinstance(node, ast.Raise):\n        return \"Stops with an error.\"\n    if isinstance(node, ast.Try):\n        return \"Tries the lines below and catches an error if one happens.\"\n    if isinstance(node, ast.With):\n        return \"Opens something for the lines below and closes it afterwards.\"\n    return None\n\n\ndef _walk(body, notes, elif_of=None):\n    for node in body:\n        text = _say(node)\n        if text and elif_of is not None and isinstance(node, ast.If) and len(body) == 1 and node.col_offset == elif_of.col_offset:\n            text = \"Otherwise, \" + text[0].lower() + text[1:]\n        if text:\n            notes.setdefault(node.lineno, text)\n        for field in (\"body\", \"orelse\", \"finalbody\"):\n            child = getattr(node, field, None)\n            if isinstance(child, list):\n                _walk(child, notes, node if field == \"orelse\" and isinstance(node, ast.If) else None)\n        for handler in getattr(node, \"handlers\", []):\n            _walk(handler.body, notes)\n\n\ndef _patterns(tree):\n    nodes = list(ast.walk(tree))\n    calls = {_call_name(n)[0] for n in nodes if isinstance(n, ast.Call)}\n    found = []\n    keyed = any(isinstance(n, (ast.Dict, ast.DictComp, ast.Set, ast.SetComp)) for n in nodes) or calls & {\"dict\", \"defaultdict\", \"Counter\", \"set\"}\n    asked = any(isinstance(n, ast.Compare) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops) for n in nodes)\n    if keyed and asked:\n        found.append(\"Hash map or set look-up: remember what you have seen and find it again in one step. Usually O(n) time and O(n) space.\")\n    if \"popleft\" in calls:\n        found.append(\"Queue, first in first out: this is breadth-first search. Each cell or node is handled once.\")\n    if calls & {\"heappush\", \"heappop\"}:\n        found.append(\"Heap: it always hands back the smallest item next, and each push or pop costs O(log n). Dijkstra works this way.\")\n    bare_pop = any(isinstance(n, ast.Call) and _call_name(n)[0] == \"pop\" and not n.args and _call_name(n)[1] for n in nodes)\n    if bare_pop and \"append\" in calls and \"popleft\" not in calls:\n        found.append(\"Stack, last in first out: the most recent item is handled first.\")\n    halving = False\n    inward = False\n    for loop in (n for n in nodes if isinstance(n, ast.While)):\n        inside = list(ast.walk(loop))\n        if any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.FloorDiv) and _short(n.right) == \"2\" for n in inside):\n            halving = True\n        up = {_short(n.target) for n in inside if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Add)}\n        down = {_short(n.target) for n in inside if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Sub)}\n        if up and down and up != down:\n            inward = True\n    if halving:\n        found.append(\"Binary search: the range halves on every turn, so it takes O(log n) steps.\")\n    elif inward:\n        found.append(\"Two pointers moving toward each other: one pass, O(n) time and no extra space.\")\n    for fn in (n for n in nodes if isinstance(n, ast.FunctionDef)):\n        for n in ast.walk(fn):\n            name, owner = _call_name(n)\n            if name == fn.name and owner in (None, \"self\"):\n                found.append(f\"Recursion: {fn.name} calls itself. Say the stopping case out loud.\")\n                break\n        else:\n            continue\n        break\n    if calls & {\"sort\", \"sorted\"}:\n        found.append(\"Sorting first: that step alone costs O(n log n).\")\n    if not found:\n        for loop in (n for n in nodes if isinstance(n, ast.For)):\n            inner = [n for n in ast.walk(loop) if isinstance(n, ast.For) and n is not loop and not isinstance(n.iter, (ast.Tuple, ast.List))]\n            if inner:\n                found.append(\"A loop inside a loop: check whether that makes it O(n²), and whether a dict could remove the inner one.\")\n                break\n    return found[:4]\n\n\ndef explain_code(code):\n    # Reads the scratch pad without running it: a plain-English note per line, plus the patterns it can see.\n    out = {\"error\": None, \"notes\": {}, \"patterns\": []}\n    lines = code[:20000].split(\"\\n\")\n    tree = None\n    stand_in = 0\n    try:\n        tree = ast.parse(\"\\n\".join(lines))\n    except SyntaxError as exc:\n        bad = min(exc.lineno or len(lines), len(lines))\n        text = exc.msg or \"not finished\"\n        # \"soft\" means a block is only waiting for its body, as in a fresh starter. That is not a mistake.\n        out[\"error\"] = {\"line\": bad, \"text\": text, \"soft\": text.startswith(\"expected an indented block\")}\n        for cut in range(bad, max(0, bad - 15), -1):\n            part = lines[:cut]\n            while part and not part[-1].strip():\n                part.pop()\n            if not part:\n                break\n            stand_in = 0\n            if part[-1].rstrip().endswith(\":\"):\n                indent = len(part[-1]) - len(part[-1].lstrip())\n                part = part + [\" \" * (indent + 4) + \"pass\"]\n                stand_in = len(part)\n            try:\n                tree = ast.parse(\"\\n\".join(part))\n                break\n            except SyntaxError:\n                stand_in = 0\n                continue\n    except Exception:\n        return json.dumps(out)\n    if tree is not None:\n        notes = {}\n        _walk(tree.body, notes)\n        if out[\"error\"] and stand_in:\n            notes.pop(stand_in, None)\n        for number, text in enumerate(lines, 1):\n            if text.strip() == \"else:\":\n                notes.setdefault(number, \"Otherwise: these lines run when the check above did not hold.\")\n        out[\"notes\"] = {str(k): v for k, v in sorted(notes.items()) if k <= len(lines)}\n        out[\"patterns\"] = _patterns(tree)\n    return json.dumps(out)\n\n\ndef run_cases(user_code, cases_json, setup=\"\"):\n    # LeetCode-style tests for the code-along pad. Each case is data: a call, the value expected, and how to compare.\n    report = {\"compile_error\": None, \"cases\": [], \"stdout\": \"\"}\n    cases = json.loads(cases_json)\n    captured = io.StringIO()\n    real_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        space = {\"__name__\": \"__main__\"}\n        if setup:\n            exec(setup, space)\n        try:\n            exec(compile(user_code, \"<your code>\", \"exec\"), space)\n        except SyntaxError as exc:\n            report[\"compile_error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n        except Exception as exc:\n            report[\"compile_error\"] = _describe(exc)\n        else:\n            for case in cases:\n                name = case.get(\"name\") or case[\"call\"]\n                try:\n                    room = dict(space)\n                    if case.get(\"pre\"):\n                        exec(case[\"pre\"], room)\n                    want = eval(case[\"want\"], room)\n                    got = eval(case[\"call\"], room)\n                    if case.get(\"see\"):\n                        got = eval(case[\"see\"], room)\n                except Exception as exc:\n                    report[\"cases\"].append({\"name\": name, \"ok\": False, \"why\": _describe(exc)})\n                    continue\n                try:\n                    kind = case.get(\"check\", \"equal\")\n                    if kind == \"unordered\":\n                        ok = sorted(got) == sorted(want)\n                    elif kind == \"triples\":\n                        ok = sorted(sorted(t) for t in got) == sorted(sorted(t) for t in want)\n                    else:\n                        ok = got == want\n                except Exception:\n                    ok = False\n                said = f\"{case['see']} is now {got!r}\" if case.get(\"see\") else f\"returned {got!r}\"\n                report[\"cases\"].append({\"name\": name, \"ok\": bool(ok), \"why\": \"\" if ok else f\"{said}, expected {want!r}\"})\n    finally:\n        sys.stdout = real_stdout\n    report[\"stdout\"] = captured.getvalue()[-4000:]\n    return json.dumps(report)\n",
+ "harness": "import io\nimport json\nimport sys\nimport traceback\n\n\ndef _line_in_user_code(exc):\n    line = None\n    for frame in traceback.extract_tb(exc.__traceback__):\n        if frame.filename == \"<your code>\":\n            line = frame.lineno\n    return line\n\n\ndef _describe(exc):\n    line = _line_in_user_code(exc)\n    where = f\"line {line}: \" if line else \"\"\n    text = str(exc)\n    return f\"{where}{type(exc).__name__}\" + (f\": {text}\" if text else \"\")\n\n\ndef run_drill(user_code, tests_code, prelude=\"\", postlude=\"\"):\n    # prelude (ListNode, TreeNode, builders) runs first, so line numbers in errors match the user's code.\n    report = {\"compile_error\": None, \"cases\": [], \"stdout\": \"\"}\n    captured = io.StringIO()\n    real_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        space = {\"__name__\": \"__main__\"}\n        if prelude:\n            exec(compile(prelude, \"<helpers>\", \"exec\"), space)\n        try:\n            exec(compile(user_code, \"<your code>\", \"exec\"), space)\n        except SyntaxError as exc:\n            report[\"compile_error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n        except Exception as exc:\n            report[\"compile_error\"] = _describe(exc)\n        else:\n            if postlude:  # connects LeetCode-style code to the checks\n                exec(compile(postlude, \"<adapter>\", \"exec\"), space)\n\n            def expect(got, want, what):\n                assert got == want and type(got) is type(want), f\"{what} returned {got!r}, expected {want!r}\"\n\n            space[\"expect\"] = expect\n            exec(compile(tests_code, \"<checks>\", \"exec\"), space)\n            for name, check in space[\"CASES\"]:\n                try:\n                    check()\n                except AssertionError as exc:\n                    report[\"cases\"].append({\"name\": name, \"ok\": False, \"why\": str(exc) or \"wrong answer\"})\n                except Exception as exc:\n                    report[\"cases\"].append({\"name\": name, \"ok\": False, \"why\": _describe(exc)})\n                else:\n                    report[\"cases\"].append({\"name\": name, \"ok\": True, \"why\": \"\"})\n    finally:\n        sys.stdout = real_stdout\n    report[\"stdout\"] = captured.getvalue()[-4000:]\n    return json.dumps(report)\n\n\nimport ast\n\n_SCRATCH_SETUP = \"\"\"\nfrom typing import *\nimport bisect, collections, functools, heapq, itertools, math, string\nfrom collections import Counter, OrderedDict, defaultdict, deque\nfrom functools import lru_cache\nfrom heapq import heapify, heappop, heappush\n\"\"\"\n\n\ndef run_scratch(user_code):\n    # Runs the scratch pad as written. A bare last line is shown as a value, as a notebook would.\n    report = {\"error\": None, \"stdout\": \"\", \"value\": None}\n    captured = io.StringIO()\n    real_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        space = {\"__name__\": \"__main__\"}\n        exec(_SCRATCH_SETUP, space)\n        try:\n            tree = ast.parse(user_code, \"<your code>\")\n            last = tree.body.pop() if tree.body and isinstance(tree.body[-1], ast.Expr) else None\n            exec(compile(tree, \"<your code>\", \"exec\"), space)\n            if last is not None:\n                value = eval(compile(ast.Expression(last.value), \"<your code>\", \"eval\"), space)\n                if value is not None:\n                    report[\"value\"] = repr(value)[:2000]\n        except SyntaxError as exc:\n            report[\"error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n        except Exception as exc:\n            report[\"error\"] = _describe(exc)\n    finally:\n        sys.stdout = real_stdout\n    report[\"stdout\"] = captured.getvalue()[-8000:]\n    return json.dumps(report)\n\n\ndef _short(node, limit=60):\n    try:\n        text = ast.unparse(node)\n    except Exception:\n        return \"this\"\n    return text if len(text) <= limit else text[:limit - 1] + \"…\"\n\n\ndef _call_name(node):\n    if not isinstance(node, ast.Call):\n        return None, None\n    if isinstance(node.func, ast.Attribute):\n        return node.func.attr, _short(node.func.value, 30)\n    if isinstance(node.func, ast.Name):\n        return node.func.id, None\n    return None, None\n\n\ndef _say_call(node, into=None):\n    name, owner = _call_name(node)\n    args = [_short(a, 40) for a in node.args]\n    first = args[0] if args else \"\"\n    got = f\" and names it {into}\" if into else \"\"\n    if name == \"heappush\" and len(args) == 2:\n        return f\"Pushes {args[1]} onto the heap {args[0]}. The smallest item stays on top.\"\n    if name == \"heappop\" and args:\n        return f\"Takes the smallest item off the heap {first}{got}.\"\n    if name == \"print\":\n        return f\"Prints {', '.join(args) or 'an empty line'}.\"\n    if not owner:\n        return None\n    if name == \"append\":\n        return f\"Adds {first} to the end of {owner}.\"\n    if name == \"appendleft\":\n        return f\"Adds {first} to the front of {owner}.\"\n    if name == \"popleft\":\n        return f\"Takes the oldest item out of {owner}{got}. First in, first out: a queue.\"\n    if name == \"pop\" and not args:\n        return f\"Takes the last item off {owner}{got}. Last in, first out: a stack.\"\n    if name == \"pop\":\n        return f\"Removes {first} from {owner}{got}.\"\n    if name == \"add\":\n        return f\"Adds {first} to the set {owner}.\"\n    if name == \"sort\":\n        return f\"Sorts {owner} in place. Sorting costs O(n log n).\"\n    if name == \"get\" and into:\n        return f\"Looks up {first} in {owner}{got}\" + (f\", or uses {args[1]} if it is missing.\" if len(args) > 1 else \".\")\n    return None\n\n\ndef _say_assign(node, targets, value):\n    target = \", \".join(_short(t, 40) for t in targets)\n    if len(targets) == 1 and isinstance(targets[0], ast.Tuple) and isinstance(value, ast.Tuple):\n        left = [_short(e, 30) for e in targets[0].elts]\n        right = [_short(e, 30) for e in value.elts]\n        if len(left) == 2 and left == right[::-1]:\n            return f\"Swaps {left[0]} and {left[1]} in one step.\"\n        if len(left) == 2 and len(right) == 2 and right[0] == \"0\" and right[1].startswith(\"len(\") and right[1].endswith(\"- 1\"):\n            return f\"Starts two pointers: {left[0]} at the front and {left[1]} at the back.\"\n        if len(left) == len(right):\n            return \"Sets \" + \" and \".join(f\"{a} to {b}\" for a, b in zip(left, right)) + \".\"\n    if len(targets) == 1 and isinstance(targets[0], ast.Subscript):\n        return f\"Stores {_short(value, 40)} in {_short(targets[0].value, 30)} at {_short(targets[0].slice, 30)}.\"\n    if isinstance(value, ast.Call):\n        said = _say_call(value, into=target)\n        if said:\n            return said\n        name, _ = _call_name(value)\n        args = [_short(a, 40) for a in value.args]\n        if name == \"dict\":\n            return f\"Creates {target}, a dict (hash map): finding a key takes one step.\"\n        if name == \"defaultdict\":\n            return f\"Creates {target}, a dict that fills in a default value for a missing key.\"\n        if name == \"Counter\":\n            return f\"Creates {target}, a dict that counts how often each item appears.\"\n        if name == \"set\":\n            return f\"Creates {target}, a set: asking 'have I seen this?' takes one step.\"\n        if name == \"deque\":\n            return f\"Creates {target}, a queue that is fast at both ends.\"\n        if name == \"len\" and args:\n            return f\"Stores the length of {args[0]} in {target}.\"\n        if name == \"sorted\" and args:\n            return f\"Makes a sorted copy of {args[0]} and names it {target}. Sorting costs O(n log n).\"\n        if name in (\"max\", \"min\") and len(args) == 2:\n            return f\"Keeps the {'larger' if name == 'max' else 'smaller'} of {args[0]} and {args[1]} in {target}.\"\n    if isinstance(value, (ast.Dict, ast.DictComp)):\n        empty = isinstance(value, ast.Dict) and not value.keys\n        return f\"Creates {target}, {'an empty' if empty else 'a'} dict (hash map): finding a key takes one step.\"\n    if isinstance(value, (ast.Set, ast.SetComp)):\n        return f\"Creates {target}, a set: asking 'have I seen this?' takes one step.\"\n    if isinstance(value, ast.List):\n        return f\"Creates {target}, an empty list.\" if not value.elts else f\"Creates the list {target}.\"\n    if isinstance(value, ast.ListComp):\n        return f\"Builds the list {target} in one line.\"\n    if isinstance(value, ast.BinOp) and isinstance(value.op, ast.FloorDiv) and _short(value.right) == \"2\":\n        return f\"Finds the middle position and names it {target}.\"\n    return f\"Sets {target} to {_short(value)}.\"\n\n\ndef _say(node):\n    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):\n        args = [a.arg for a in node.args.args if a.arg != \"self\"]\n        takes = \" and \".join(args) if len(args) < 3 else \", \".join(args[:-1]) + \" and \" + args[-1]\n        return f\"Defines the function {node.name}, which takes {takes or 'nothing'}.\"\n    if isinstance(node, ast.ClassDef):\n        return f\"Starts the class {node.name}. LeetCode wraps each solution in a class; in a shared doc a plain function is fine.\"\n    if isinstance(node, (ast.Import, ast.ImportFrom)):\n        names = \", \".join(a.name for a in node.names)\n        return f\"Imports {names}\" + (f\" from {node.module}.\" if isinstance(node, ast.ImportFrom) else \".\")\n    if isinstance(node, ast.Assign):\n        return _say_assign(node, node.targets, node.value)\n    if isinstance(node, ast.AnnAssign):\n        return _say_assign(node, [node.target], node.value) if node.value else f\"Says what type {_short(node.target)} will hold.\"\n    if isinstance(node, ast.AugAssign):\n        t, v = _short(node.target, 40), _short(node.value, 40)\n        if isinstance(node.op, ast.Add):\n            return f\"Adds {v} to {t}.\"\n        if isinstance(node.op, ast.Sub):\n            return f\"Takes {v} away from {t}.\"\n        if isinstance(node.op, ast.Mult):\n            return f\"Multiplies {t} by {v}.\"\n        return f\"Updates {t} using {v}.\"\n    if isinstance(node, ast.For):\n        t, it = _short(node.target, 30), node.iter\n        name, owner = _call_name(it)\n        args = [_short(a, 30) for a in it.args] if isinstance(it, ast.Call) else []\n        if name == \"range\" and len(args) == 1:\n            inner, _ = _call_name(it.args[0])\n            if inner == \"len\" and it.args[0].args:\n                return f\"Loops over every position in {_short(it.args[0].args[0], 30)}, calling the position {t}.\"\n            return f\"Repeats {args[0]} times, counting {t} up from 0.\"\n        if name == \"range\" and len(args) >= 2:\n            return f\"Counts {t} from {args[0]} up to, but not including, {args[1]}\" + (f\", in steps of {args[2]}.\" if len(args) > 2 else \".\")\n        if name == \"enumerate\" and args:\n            return f\"Loops over {args[0]}, giving the position and the item together as {t}.\"\n        if name == \"items\" and owner:\n            return f\"Loops over every key and value in {owner}, as {t}.\"\n        if isinstance(it, (ast.Tuple, ast.List)) and len(it.elts) >= 2:\n            return f\"Tries each of the {len(it.elts)} options in turn, as {t}.\"\n        return f\"Loops over each item in {_short(it, 40)}, calling it {t}.\"\n    if isinstance(node, ast.While):\n        if isinstance(node.test, ast.Name):\n            return f\"Repeats until {node.test.id} is empty.\"\n        if isinstance(node.test, ast.Constant) and node.test.value is True:\n            return \"Repeats until a break or a return stops it.\"\n        return f\"Repeats while {_short(node.test)}.\"\n    if isinstance(node, ast.If):\n        test = node.test\n        if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Name):\n            return f\"Checks whether {test.operand.id} is empty or false.\"\n        if isinstance(test, ast.Compare) and len(test.ops) == 1:\n            left, right = _short(test.left, 40), _short(test.comparators[0], 40)\n            if isinstance(test.ops[0], ast.In):\n                return f\"Checks whether {left} is in {right}.\"\n            if isinstance(test.ops[0], ast.NotIn):\n                return f\"Checks whether {left} is missing from {right}.\"\n            if isinstance(test.ops[0], ast.Eq):\n                return f\"Checks whether {left} equals {right}.\"\n        return f\"Checks whether {_short(test)}.\"\n    if isinstance(node, ast.Return):\n        return f\"Returns {_short(node.value)} and leaves the function.\" if node.value is not None else \"Leaves the function without a value.\"\n    if isinstance(node, ast.Expr):\n        if isinstance(node.value, ast.Call):\n            return _say_call(node.value) or f\"Calls {_short(node.value)}.\"\n        if isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):\n            return \"A note for the reader. Python skips it.\"\n        return f\"Works out {_short(node.value)}. Run shows its value if this is the last line.\"\n    if isinstance(node, ast.Continue):\n        return \"Skips straight to the next turn of the loop.\"\n    if isinstance(node, ast.Break):\n        return \"Leaves the loop now.\"\n    if isinstance(node, ast.Pass):\n        return \"A placeholder: nothing happens here yet.\"\n    if isinstance(node, (ast.Nonlocal, ast.Global)):\n        return f\"Lets this function change {', '.join(node.names)} from outside it.\"\n    if isinstance(node, ast.Delete):\n        return f\"Removes {', '.join(_short(t, 30) for t in node.targets)}.\"\n    if isinstance(node, ast.Raise):\n        return \"Stops with an error.\"\n    if isinstance(node, ast.Try):\n        return \"Tries the lines below and catches an error if one happens.\"\n    if isinstance(node, ast.With):\n        return \"Opens something for the lines below and closes it afterwards.\"\n    return None\n\n\ndef _walk(body, notes, elif_of=None):\n    for node in body:\n        text = _say(node)\n        if text and elif_of is not None and isinstance(node, ast.If) and len(body) == 1 and node.col_offset == elif_of.col_offset:\n            text = \"Otherwise, \" + text[0].lower() + text[1:]\n        if text:\n            notes.setdefault(node.lineno, text)\n        for field in (\"body\", \"orelse\", \"finalbody\"):\n            child = getattr(node, field, None)\n            if isinstance(child, list):\n                _walk(child, notes, node if field == \"orelse\" and isinstance(node, ast.If) else None)\n        for handler in getattr(node, \"handlers\", []):\n            _walk(handler.body, notes)\n\n\ndef _patterns(tree):\n    nodes = list(ast.walk(tree))\n    calls = {_call_name(n)[0] for n in nodes if isinstance(n, ast.Call)}\n    found = []\n    keyed = any(isinstance(n, (ast.Dict, ast.DictComp, ast.Set, ast.SetComp)) for n in nodes) or calls & {\"dict\", \"defaultdict\", \"Counter\", \"set\"}\n    asked = any(isinstance(n, ast.Compare) and any(isinstance(o, (ast.In, ast.NotIn)) for o in n.ops) for n in nodes)\n    if keyed and asked:\n        found.append(\"Hash map or set look-up: remember what you have seen and find it again in one step. Usually O(n) time and O(n) space.\")\n    if \"popleft\" in calls:\n        found.append(\"Queue, first in first out: this is breadth-first search. Each cell or node is handled once.\")\n    if calls & {\"heappush\", \"heappop\"}:\n        found.append(\"Heap: it always hands back the smallest item next, and each push or pop costs O(log n). Dijkstra works this way.\")\n    bare_pop = any(isinstance(n, ast.Call) and _call_name(n)[0] == \"pop\" and not n.args and _call_name(n)[1] for n in nodes)\n    if bare_pop and \"append\" in calls and \"popleft\" not in calls:\n        found.append(\"Stack, last in first out: the most recent item is handled first.\")\n    halving = False\n    inward = False\n    for loop in (n for n in nodes if isinstance(n, ast.While)):\n        inside = list(ast.walk(loop))\n        if any(isinstance(n, ast.BinOp) and isinstance(n.op, ast.FloorDiv) and _short(n.right) == \"2\" for n in inside):\n            halving = True\n        up = {_short(n.target) for n in inside if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Add)}\n        down = {_short(n.target) for n in inside if isinstance(n, ast.AugAssign) and isinstance(n.op, ast.Sub)}\n        if up and down and up != down:\n            inward = True\n    if halving:\n        found.append(\"Binary search: the range halves on every turn, so it takes O(log n) steps.\")\n    elif inward:\n        found.append(\"Two pointers moving toward each other: one pass, O(n) time and no extra space.\")\n    for fn in (n for n in nodes if isinstance(n, ast.FunctionDef)):\n        for n in ast.walk(fn):\n            name, owner = _call_name(n)\n            if name == fn.name and owner in (None, \"self\"):\n                found.append(f\"Recursion: {fn.name} calls itself. Say the stopping case out loud.\")\n                break\n        else:\n            continue\n        break\n    if calls & {\"sort\", \"sorted\"}:\n        found.append(\"Sorting first: that step alone costs O(n log n).\")\n    if not found:\n        for loop in (n for n in nodes if isinstance(n, ast.For)):\n            inner = [n for n in ast.walk(loop) if isinstance(n, ast.For) and n is not loop and not isinstance(n.iter, (ast.Tuple, ast.List))]\n            if inner:\n                found.append(\"A loop inside a loop: check whether that makes it O(n²), and whether a dict could remove the inner one.\")\n                break\n    return found[:4]\n\n\ndef explain_code(code):\n    # Reads the scratch pad without running it: a plain-English note per line, plus the patterns it can see.\n    out = {\"error\": None, \"notes\": {}, \"patterns\": []}\n    lines = code[:20000].split(\"\\n\")\n    tree = None\n    stand_in = 0\n    try:\n        tree = ast.parse(\"\\n\".join(lines))\n    except SyntaxError as exc:\n        bad = min(exc.lineno or len(lines), len(lines))\n        text = exc.msg or \"not finished\"\n        # \"soft\" means a block is only waiting for its body, as in a fresh starter. That is not a mistake.\n        out[\"error\"] = {\"line\": bad, \"text\": text, \"soft\": text.startswith(\"expected an indented block\")}\n        for cut in range(bad, max(0, bad - 15), -1):\n            part = lines[:cut]\n            while part and not part[-1].strip():\n                part.pop()\n            if not part:\n                break\n            stand_in = 0\n            if part[-1].rstrip().endswith(\":\"):\n                indent = len(part[-1]) - len(part[-1].lstrip())\n                part = part + [\" \" * (indent + 4) + \"pass\"]\n                stand_in = len(part)\n            try:\n                tree = ast.parse(\"\\n\".join(part))\n                break\n            except SyntaxError:\n                stand_in = 0\n                continue\n    except Exception:\n        return json.dumps(out)\n    if tree is not None:\n        notes = {}\n        _walk(tree.body, notes)\n        if out[\"error\"] and stand_in:\n            notes.pop(stand_in, None)\n        for number, text in enumerate(lines, 1):\n            if text.strip() == \"else:\":\n                notes.setdefault(number, \"Otherwise: these lines run when the check above did not hold.\")\n        out[\"notes\"] = {str(k): v for k, v in sorted(notes.items()) if k <= len(lines)}\n        out[\"patterns\"] = _patterns(tree)\n    return json.dumps(out)\n\n\ndef run_cases(user_code, cases_json, setup=\"\"):\n    # LeetCode-style tests for the code-along pad. Each case is data: a call, the value expected, and how to compare.\n    report = {\"compile_error\": None, \"cases\": [], \"stdout\": \"\"}\n    cases = json.loads(cases_json)\n    captured = io.StringIO()\n    real_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        space = {\"__name__\": \"__main__\"}\n        if setup:\n            exec(setup, space)\n        try:\n            exec(compile(user_code, \"<your code>\", \"exec\"), space)\n        except SyntaxError as exc:\n            report[\"compile_error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n        except Exception as exc:\n            report[\"compile_error\"] = _describe(exc)\n        else:\n            for case in cases:\n                name = case.get(\"name\") or case[\"call\"]\n                try:\n                    room = dict(space)\n                    if case.get(\"pre\"):\n                        exec(case[\"pre\"], room)\n                    want = eval(case[\"want\"], room)\n                    got = eval(case[\"call\"], room)\n                    if case.get(\"see\"):\n                        got = eval(case[\"see\"], room)\n                except Exception as exc:\n                    report[\"cases\"].append({\"name\": name, \"ok\": False, \"why\": _describe(exc)})\n                    continue\n                try:\n                    kind = case.get(\"check\", \"equal\")\n                    if kind == \"unordered\":\n                        ok = sorted(got) == sorted(want)\n                    elif kind == \"triples\":\n                        ok = sorted(sorted(t) for t in got) == sorted(sorted(t) for t in want)\n                    else:\n                        ok = got == want\n                except Exception:\n                    ok = False\n                said = f\"{case['see']} is now {got!r}\" if case.get(\"see\") else f\"returned {got!r}\"\n                report[\"cases\"].append({\"name\": name, \"ok\": bool(ok), \"why\": \"\" if ok else f\"{said}, expected {want!r}\"})\n    finally:\n        sys.stdout = real_stdout\n    report[\"stdout\"] = captured.getvalue()[-4000:]\n    return json.dumps(report)\n\n\n# ---------------------------------------------------------------- LeetCode-style Run\nLEETCODE_SETUP = \"\"\"\nfrom typing import *\nimport bisect, collections, functools, heapq, itertools, math, random, re, string\nfrom collections import Counter, OrderedDict, defaultdict, deque\nfrom functools import cache, lru_cache\nfrom heapq import heapify, heappop, heappush, heappushpop, heapreplace\n\"\"\"\n\n\ndef _lc_parse(text, kind, space):\n    value = json.loads(text)\n    if \"ListNode\" in kind:\n        if kind.replace(\"Optional[\", \"\").startswith(\"List[\"):\n            return [space[\"build_list\"](v or []) for v in value]\n        return space[\"build_list\"](value or [])\n    if \"TreeNode\" in kind:\n        return space[\"build_tree\"](value or [])\n    return value\n\n\ndef _lc_plain(value, space):\n    \"\"\"An answer as LeetCode prints it: linked lists and trees as lists, tuples as lists.\"\"\"\n    name = type(value).__name__\n    if name == \"ListNode\":\n        return space[\"to_list\"](value, 10_000)\n    if name == \"TreeNode\":\n        return space[\"to_level_list\"](value)\n    if isinstance(value, (list, tuple)):\n        return [_lc_plain(v, space) for v in value]\n    if isinstance(value, float):\n        return round(value, 5)\n    return value\n\n\ndef _lc_text(value):\n    return json.dumps(value, separators=(\",\", \":\"), ensure_ascii=False)\n\n\ndef _lc_same(got, want, order):\n    if order == \"any\" and isinstance(got, list) and isinstance(want, list):\n        return sorted(map(_lc_text, got)) == sorted(map(_lc_text, want))\n    if order == \"any-nested\" and isinstance(got, list) and isinstance(want, list):\n        norm = lambda xs: sorted(_lc_text(sorted(x, key=_lc_text) if isinstance(x, list) else x) for x in xs)\n        return norm(got) == norm(want)\n    if isinstance(got, float) or isinstance(want, float):\n        try:\n            return abs(float(got) - float(want)) < 1e-5\n        except (TypeError, ValueError):\n            return False\n    return _lc_text(got) == _lc_text(want)\n\n\ndef _lc_answer(space, spec, args_text):\n    \"\"\"Runs one case in a namespace that holds LeetCode-style code. Returns the plain answer.\"\"\"\n    import copy\n    if spec.get(\"driver\"):\n        room = dict(space)\n        exec(compile(spec[\"driver\"], \"<driver>\", \"exec\"), room)\n        args = [json.loads(a) for a in args_text]\n        return _lc_plain(room[\"drive\"](space, args), space)\n    if \"design\" in spec:\n        ops, params = json.loads(args_text[0]), json.loads(args_text[1])\n        if len(ops) != len(params):\n            raise ValueError(\"the two lines must have the same number of entries\")\n        obj, out = None, []\n        for op, arg in zip(ops, params):\n            if obj is None:\n                obj = space[op](*arg)\n                out.append(None)\n            else:\n                out.append(_lc_plain(getattr(obj, op)(*arg), space))\n        return out\n    params = spec[\"params\"]\n    if len(args_text) != len(params):\n        raise ValueError(f\"expected {len(params)} input lines, got {len(args_text)}\")\n    args = [_lc_parse(t, p.split(\":\", 1)[1].strip(), space) for t, p in zip(args_text, params)]\n    result = getattr(space[\"Solution\"](), spec[\"method\"])(*args)\n    if spec.get(\"inplace\") is not None:\n        return _lc_plain(args[spec[\"inplace\"]], space)\n    return _lc_plain(result, space)\n\n\ndef _lc_space(prelude, spec):\n    space = {\"__name__\": \"__main__\"}\n    exec(LEETCODE_SETUP, space)\n    if prelude:\n        exec(compile(prelude, \"<helpers>\", \"exec\"), space)\n    if spec.get(\"prelude\"):\n        exec(compile(spec[\"prelude\"], \"<leetcode>\", \"exec\"), space)\n    return space\n\n\ndef run_leetcode(user_code, spec_json, cases_json, reference_code, prelude=\"\"):\n    # Run, as on LeetCode: each case is a list of input lines. Expected comes from the reference solution.\n    spec, cases = json.loads(spec_json), json.loads(cases_json)\n    report = {\"compile_error\": None, \"cases\": []}\n    real_stdout = sys.stdout\n    try:\n        ref = _lc_space(prelude, spec)\n        exec(compile(reference_code, \"<reference>\", \"exec\"), ref)\n        mine = _lc_space(prelude, spec)\n        try:\n            sys.stdout = io.StringIO()\n            exec(compile(user_code, \"<your code>\", \"exec\"), mine)\n        except SyntaxError as exc:\n            report[\"compile_error\"] = f\"line {exc.lineno}: {type(exc).__name__}: {exc.msg}\"\n            return json.dumps(report)\n        except Exception as exc:\n            report[\"compile_error\"] = _describe(exc)\n            return json.dumps(report)\n        finally:\n            sys.stdout = real_stdout\n        for case in cases:\n            row = {\"ok\": False, \"output\": None, \"expected\": None, \"error\": None, \"stdout\": \"\"}\n            try:\n                sys.stdout = io.StringIO()\n                want = _lc_answer(ref, spec, case)\n            except Exception as exc:\n                row[\"error\"] = \"This input doesn't fit the problem: \" + (str(exc) or type(exc).__name__)\n                report[\"cases\"].append(row)\n                continue\n            finally:\n                sys.stdout = real_stdout\n            row[\"expected\"] = _lc_text(want)\n            captured = io.StringIO()\n            try:\n                sys.stdout = captured\n                got = _lc_answer(mine, spec, case)\n                row[\"output\"] = _lc_text(got)\n                if spec.get(\"accept\"):  # several right answers: the spec says which are fine\n                    judge = {}\n                    exec(compile(spec[\"accept\"], \"<accept>\", \"exec\"), judge)\n                    row[\"ok\"] = bool(judge[\"accept\"]([json.loads(a) for a in case], got, want))\n                else:\n                    row[\"ok\"] = _lc_same(got, want, spec.get(\"order\"))\n            except Exception as exc:\n                row[\"error\"] = _describe(exc)\n            finally:\n                sys.stdout = real_stdout\n                row[\"stdout\"] = captured.getvalue()[-2000:]\n            report[\"cases\"].append(row)\n    finally:\n        sys.stdout = real_stdout\n    return json.dumps(report)\n",
+ "lc_setup": "\nfrom typing import *\nimport bisect, collections, functools, heapq, itertools, math, random, re, string\nfrom collections import Counter, OrderedDict, defaultdict, deque\nfrom functools import cache, lru_cache\nfrom heapq import heapify, heappop, heappush, heappushpop, heapreplace\n",
  "problems": [
   {
    "slug": "contains-duplicate",
@@ -157,7 +158,31 @@ window.PROBLEMS = {
     "longest-consecutive-sequence"
    ],
    "video": "3OamzN90kPg",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "containsDuplicate",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[1,2,3,1]"
+      ],
+      [
+       "[1,2,3,4]"
+      ],
+      [
+       "[1,1,1,3,3,4,3,2,4,2]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        \n",
+    "shim": "if 'contains_duplicate' not in globals():\n    def contains_duplicate(*args, **kwargs):\n        return Solution().containsDuplicate(*args, **kwargs)\n",
+    "reference": "_reference_contains_duplicate = contains_duplicate\nclass Solution:\n    def containsDuplicate(self, *args, **kwargs):\n        return _reference_contains_duplicate(*args, **kwargs)\n",
+    "solution": "def contains_duplicate(nums: list[int]) -> bool:\n    seen = set()\n    for n in nums:\n        if n in seen:\n            return True\n        seen.add(n)\n    return False\n\n\nclass Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        return contains_duplicate(nums)\n"
+   }
   },
   {
    "slug": "valid-anagram",
@@ -234,7 +259,31 @@ window.PROBLEMS = {
     "contains-duplicate"
    ],
    "video": "9UtInBqnCgA",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "isAnagram",
+     "params": [
+      "s: str",
+      "t: str"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "\"anagram\"",
+       "\"nagaram\""
+      ],
+      [
+       "\"rat\"",
+       "\"car\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        \n",
+    "shim": "if 'is_anagram' not in globals():\n    def is_anagram(*args, **kwargs):\n        return Solution().isAnagram(*args, **kwargs)\n",
+    "reference": "_reference_is_anagram = is_anagram\nclass Solution:\n    def isAnagram(self, *args, **kwargs):\n        return _reference_is_anagram(*args, **kwargs)\n",
+    "solution": "def is_anagram(s: str, t: str) -> bool:\n    if len(s) != len(t):\n        return False\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in t:\n        if counts.get(ch, 0) == 0:\n            return False\n        counts[ch] -= 1\n    return True\n\n\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        return is_anagram(s, t)\n"
+   }
   },
   {
    "slug": "two-sum",
@@ -310,7 +359,35 @@ window.PROBLEMS = {
     "contains-duplicate"
    ],
    "video": "KLlXCFG5TnA",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "twoSum",
+     "params": [
+      "nums: List[int]",
+      "target: int"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[2,7,11,15]",
+       "9"
+      ],
+      [
+       "[3,2,4]",
+       "6"
+      ],
+      [
+       "[3,3]",
+       "6"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        \n",
+    "shim": "if 'two_sum' not in globals():\n    def two_sum(*args, **kwargs):\n        return Solution().twoSum(*args, **kwargs)\n",
+    "reference": "_reference_two_sum = two_sum\nclass Solution:\n    def twoSum(self, *args, **kwargs):\n        return _reference_two_sum(*args, **kwargs)\n",
+    "solution": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # number -> its index\n    for i, n in enumerate(nums):\n        partner = target - n\n        if partner in seen:\n            return [seen[partner], i]\n        seen[n] = i\n    return []\n\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        return two_sum(nums, target)\n"
+   }
   },
   {
    "slug": "group-anagrams",
@@ -393,7 +470,32 @@ window.PROBLEMS = {
     "contains-duplicate"
    ],
    "video": "vzdNOK2oB2E",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "groupAnagrams",
+     "params": [
+      "strs: List[str]"
+     ],
+     "returns": "List[List[str]]",
+     "examples": [
+      [
+       "[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]"
+      ],
+      [
+       "[\"\"]"
+      ],
+      [
+       "[\"a\"]"
+      ]
+     ],
+     "order": "any-nested"
+    },
+    "starter": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        \n",
+    "shim": "if 'group_anagrams' not in globals():\n    def group_anagrams(*args, **kwargs):\n        return Solution().groupAnagrams(*args, **kwargs)\n",
+    "reference": "_reference_group_anagrams = group_anagrams\nclass Solution:\n    def groupAnagrams(self, *args, **kwargs):\n        return _reference_group_anagrams(*args, **kwargs)\n",
+    "solution": "def group_anagrams(strs: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in strs:\n        key = \"\".join(sorted(word))  # same for every anagram of word\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())\n\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        return group_anagrams(strs)\n"
+   }
   },
   {
    "slug": "top-k-frequent-elements",
@@ -476,7 +578,36 @@ window.PROBLEMS = {
     "sliding-window-maximum"
    ],
    "video": "YPTqKIgVk-k",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "topKFrequent",
+     "params": [
+      "nums: List[int]",
+      "k: int"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[1,1,1,2,2,3]",
+       "2"
+      ],
+      [
+       "[1]",
+       "1"
+      ],
+      [
+       "[1,2,1,2,1,2,3,1,3,2]",
+       "2"
+      ]
+     ],
+     "order": "any"
+    },
+    "starter": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        \n",
+    "shim": "if 'top_k_frequent' not in globals():\n    def top_k_frequent(*args, **kwargs):\n        return Solution().topKFrequent(*args, **kwargs)\n",
+    "reference": "_reference_top_k_frequent = top_k_frequent\nclass Solution:\n    def topKFrequent(self, *args, **kwargs):\n        return _reference_top_k_frequent(*args, **kwargs)\n",
+    "solution": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    counts = {}\n    for n in nums:\n        counts[n] = counts.get(n, 0) + 1\n    buckets = [[] for _ in range(len(nums) + 1)]  # buckets[c] = values seen c times\n    for value, c in counts.items():\n        buckets[c].append(value)\n    out = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for value in buckets[c]:\n            out.append(value)\n            if len(out) == k:\n                return out\n    return out\n\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        return top_k_frequent(nums, k)\n"
+   }
   },
   {
    "slug": "encode-and-decode-strings",
@@ -554,7 +685,35 @@ window.PROBLEMS = {
     "valid-palindrome"
    ],
    "video": "B1k_sxOSgv8",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "encode": "str",
+      "decode": "List[str]"
+     },
+     "examples": [
+      [
+       "[\"encode\",\"decode\"]",
+       "[[[\"neet\",\"code\",\"love\",\"you\"]],[[\"we\",\"say\",\":\",\"yes\"]]]"
+      ]
+     ],
+     "driver": "def drive(ns, args):\n    out = []\n    for (strs,) in args[1]:\n        codec = ns['Codec']()\n        out.append(codec.decode(codec.encode(strs)))\n    return out\n",
+     "design": "Codec",
+     "methods": {
+      "encode": [
+       "strs: List[str]"
+      ],
+      "decode": [
+       "s: str"
+      ]
+     }
+    },
+    "starter": "class Codec:\n\n    def encode(self, strs: List[str]) -> str:\n        \n\n    def decode(self, s: str) -> List[str]:\n        \n",
+    "shim": "\n",
+    "reference": "\n",
+    "solution": "class Codec:\n    def encode(self, strs: list[str]) -> str:\n        return \"\".join(f\"{len(s)}#{s}\" for s in strs)\n\n    def decode(self, s: str) -> list[str]:\n        out, i = [], 0\n        while i < len(s):\n            j = s.index(\"#\", i)       # the length ends at the first '#'\n            size = int(s[i:j])\n            out.append(s[j + 1:j + 1 + size])\n            i = j + 1 + size          # skip the text we just took\n        return out\n"
+   }
   },
   {
    "slug": "product-of-array-except-self",
@@ -631,7 +790,28 @@ window.PROBLEMS = {
     "two-sum"
    ],
    "video": "bNvIQI2wAjk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "productExceptSelf",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[1,2,3,4]"
+      ],
+      [
+       "[-1,1,0,-3,3]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        \n",
+    "shim": "if 'product_except_self' not in globals():\n    def product_except_self(*args, **kwargs):\n        return Solution().productExceptSelf(*args, **kwargs)\n",
+    "reference": "_reference_product_except_self = product_except_self\nclass Solution:\n    def productExceptSelf(self, *args, **kwargs):\n        return _reference_product_except_self(*args, **kwargs)\n",
+    "solution": "def product_except_self(nums: list[int]) -> list[int]:\n    n = len(nums)\n    out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left          # product of everything left of i\n        left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right        # times product of everything right of i\n        right *= nums[i]\n    return out\n\n\nclass Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        return product_except_self(nums)\n"
+   }
   },
   {
    "slug": "longest-consecutive-sequence",
@@ -708,7 +888,31 @@ window.PROBLEMS = {
     "top-k-frequent-elements"
    ],
    "video": "P6RZZMu_maU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "longestConsecutive",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[100,4,200,1,3,2]"
+      ],
+      [
+       "[0,3,7,2,5,8,4,6,0,1]"
+      ],
+      [
+       "[1,0,1,2]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'longest_consecutive' not in globals():\n    def longest_consecutive(*args, **kwargs):\n        return Solution().longestConsecutive(*args, **kwargs)\n",
+    "reference": "_reference_longest_consecutive = longest_consecutive\nclass Solution:\n    def longestConsecutive(self, *args, **kwargs):\n        return _reference_longest_consecutive(*args, **kwargs)\n",
+    "solution": "def longest_consecutive(nums: list[int]) -> int:\n    values = set(nums)\n    best = 0\n    for n in values:\n        if n - 1 in values:\n            continue           # not the start of a run\n        length = 1\n        while n + length in values:\n            length += 1\n        best = max(best, length)\n    return best\n\n\nclass Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        return longest_consecutive(nums)\n"
+   }
   },
   {
    "slug": "valid-palindrome",
@@ -785,7 +989,31 @@ window.PROBLEMS = {
     "valid-anagram"
    ],
    "video": "jJXJ16kPFWg",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "isPalindrome",
+     "params": [
+      "s: str"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "\"A man, a plan, a canal: Panama\""
+      ],
+      [
+       "\"race a car\""
+      ],
+      [
+       "\" \""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        \n",
+    "shim": "if 'is_palindrome' not in globals():\n    def is_palindrome(*args, **kwargs):\n        return Solution().isPalindrome(*args, **kwargs)\n",
+    "reference": "_reference_is_palindrome = is_palindrome\nclass Solution:\n    def isPalindrome(self, *args, **kwargs):\n        return _reference_is_palindrome(*args, **kwargs)\n",
+    "solution": "def is_palindrome(s: str) -> bool:\n    left, right = 0, len(s) - 1\n    while left < right:\n        if not s[left].isalnum():\n            left += 1\n        elif not s[right].isalnum():\n            right -= 1\n        else:\n            if s[left].lower() != s[right].lower():\n                return False\n            left += 1\n            right -= 1\n    return True\n\n\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        return is_palindrome(s)\n"
+   }
   },
   {
    "slug": "two-sum-ii",
@@ -861,7 +1089,35 @@ window.PROBLEMS = {
     "container-with-most-water"
    ],
    "video": "cQ1Oz4ckceM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "twoSum",
+     "params": [
+      "numbers: List[int]",
+      "target: int"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[2,7,11,15]",
+       "9"
+      ],
+      [
+       "[2,3,4]",
+       "6"
+      ],
+      [
+       "[-1,0]",
+       "-1"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        \n",
+    "shim": "if 'two_sum_ii' not in globals():\n    def two_sum_ii(*args, **kwargs):\n        return Solution().twoSum(*args, **kwargs)\n",
+    "reference": "_reference_two_sum_ii = two_sum_ii\nclass Solution:\n    def twoSum(self, *args, **kwargs):\n        return _reference_two_sum_ii(*args, **kwargs)\n",
+    "solution": "def two_sum_ii(numbers: list[int], target: int) -> list[int]:\n    left, right = 0, len(numbers) - 1\n    while left < right:\n        total = numbers[left] + numbers[right]\n        if total == target:\n            return [left + 1, right + 1]   # answers are 1-based\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return []\n\n\nclass Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        return two_sum_ii(numbers, target)\n"
+   }
   },
   {
    "slug": "3sum",
@@ -938,7 +1194,32 @@ window.PROBLEMS = {
     "container-with-most-water"
    ],
    "video": "jzZsG8n2R9A",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "threeSum",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[-1,0,1,2,-1,-4]"
+      ],
+      [
+       "[0,1,1]"
+      ],
+      [
+       "[0,0,0]"
+      ]
+     ],
+     "order": "any-nested"
+    },
+    "starter": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        \n",
+    "shim": "if 'three_sum' not in globals():\n    def three_sum(*args, **kwargs):\n        return Solution().threeSum(*args, **kwargs)\n",
+    "reference": "_reference_three_sum = three_sum\nclass Solution:\n    def threeSum(self, *args, **kwargs):\n        return _reference_three_sum(*args, **kwargs)\n",
+    "solution": "def three_sum(nums: list[int]) -> list[list[int]]:\n    nums = sorted(nums)\n    out = []\n    for i, first in enumerate(nums):\n        if first > 0:\n            break                       # the rest are positive, no zero sum possible\n        if i > 0 and first == nums[i - 1]:\n            continue                    # same first value as before\n        left, right = i + 1, len(nums) - 1\n        while left < right:\n            total = first + nums[left] + nums[right]\n            if total < 0:\n                left += 1\n            elif total > 0:\n                right -= 1\n            else:\n                out.append([first, nums[left], nums[right]])\n                left += 1\n                while left < right and nums[left] == nums[left - 1]:\n                    left += 1           # skip repeated second values\n    return out\n\n\nclass Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        return three_sum(nums)\n"
+   }
   },
   {
    "slug": "container-with-most-water",
@@ -1015,7 +1296,28 @@ window.PROBLEMS = {
     "3sum"
    ],
    "video": "UuiTKBwPgAo",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxArea",
+     "params": [
+      "height: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[1,8,6,2,5,4,8,3,7]"
+      ],
+      [
+       "[1,1]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def maxArea(self, height: List[int]) -> int:\n        \n",
+    "shim": "if 'max_area' not in globals():\n    def max_area(*args, **kwargs):\n        return Solution().maxArea(*args, **kwargs)\n",
+    "reference": "_reference_max_area = max_area\nclass Solution:\n    def maxArea(self, *args, **kwargs):\n        return _reference_max_area(*args, **kwargs)\n",
+    "solution": "def max_area(height: list[int]) -> int:\n    left, right = 0, len(height) - 1\n    best = 0\n    while left < right:\n        h = min(height[left], height[right])\n        best = max(best, h * (right - left))\n        if height[left] < height[right]:\n            left += 1       # the shorter bar can't do better with a smaller width\n        else:\n            right -= 1\n    return best\n\n\nclass Solution:\n    def maxArea(self, height: List[int]) -> int:\n        return max_area(height)\n"
+   }
   },
   {
    "slug": "trapping-rain-water",
@@ -1091,7 +1393,28 @@ window.PROBLEMS = {
     "two-sum-ii"
    ],
    "video": "ZI2z5pq0TqA",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "trap",
+     "params": [
+      "height: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[0,1,0,2,1,0,1,3,2,1,2,1]"
+      ],
+      [
+       "[4,2,0,3,2,5]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def trap(self, height: List[int]) -> int:\n        \n",
+    "shim": "if 'trap' not in globals():\n    def trap(*args, **kwargs):\n        return Solution().trap(*args, **kwargs)\n",
+    "reference": "_reference_trap = trap\nclass Solution:\n    def trap(self, *args, **kwargs):\n        return _reference_trap(*args, **kwargs)\n",
+    "solution": "def trap(height: list[int]) -> int:\n    left, right = 0, len(height) - 1\n    left_max = right_max = 0\n    water = 0\n    while left < right:\n        if height[left] < height[right]:\n            left_max = max(left_max, height[left])\n            water += left_max - height[left]   # right side is at least as tall\n            left += 1\n        else:\n            right_max = max(right_max, height[right])\n            water += right_max - height[right]\n            right -= 1\n    return water\n\n\nclass Solution:\n    def trap(self, height: List[int]) -> int:\n        return trap(height)\n"
+   }
   },
   {
    "slug": "best-time-to-buy-and-sell-stock",
@@ -1168,7 +1491,28 @@ window.PROBLEMS = {
     "trapping-rain-water"
    ],
    "video": "1pkOgXD63yU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxProfit",
+     "params": [
+      "prices: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[7,1,5,3,6,4]"
+      ],
+      [
+       "[7,6,4,3,1]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        \n",
+    "shim": "if 'max_profit' not in globals():\n    def max_profit(*args, **kwargs):\n        return Solution().maxProfit(*args, **kwargs)\n",
+    "reference": "_reference_max_profit = max_profit\nclass Solution:\n    def maxProfit(self, *args, **kwargs):\n        return _reference_max_profit(*args, **kwargs)\n",
+    "solution": "def max_profit(prices: list[int]) -> int:\n    lowest = float(\"inf\")\n    best = 0\n    for price in prices:\n        lowest = min(lowest, price)\n        best = max(best, price - lowest)\n    return best\n\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        return max_profit(prices)\n"
+   }
   },
   {
    "slug": "longest-substring-without-repeating-characters",
@@ -1245,7 +1589,31 @@ window.PROBLEMS = {
     "permutation-in-string"
    ],
    "video": "wiGpQwVHdE0",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "lengthOfLongestSubstring",
+     "params": [
+      "s: str"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "\"abcabcbb\""
+      ],
+      [
+       "\"bbbbb\""
+      ],
+      [
+       "\"pwwkew\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        \n",
+    "shim": "if 'length_of_longest_substring' not in globals():\n    def length_of_longest_substring(*args, **kwargs):\n        return Solution().lengthOfLongestSubstring(*args, **kwargs)\n",
+    "reference": "_reference_length_of_longest_substring = length_of_longest_substring\nclass Solution:\n    def lengthOfLongestSubstring(self, *args, **kwargs):\n        return _reference_length_of_longest_substring(*args, **kwargs)\n",
+    "solution": "def length_of_longest_substring(s: str) -> int:\n    last = {}   # character -> index where we last saw it\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1       # drop everything up to the earlier copy\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best\n\n\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        return length_of_longest_substring(s)\n"
+   }
   },
   {
    "slug": "longest-repeating-character-replacement",
@@ -1322,7 +1690,31 @@ window.PROBLEMS = {
     "minimum-window-substring"
    ],
    "video": "gqXU1UyA8pk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "characterReplacement",
+     "params": [
+      "s: str",
+      "k: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "\"ABAB\"",
+       "2"
+      ],
+      [
+       "\"AABABBA\"",
+       "1"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        \n",
+    "shim": "if 'character_replacement' not in globals():\n    def character_replacement(*args, **kwargs):\n        return Solution().characterReplacement(*args, **kwargs)\n",
+    "reference": "_reference_character_replacement = character_replacement\nclass Solution:\n    def characterReplacement(self, *args, **kwargs):\n        return _reference_character_replacement(*args, **kwargs)\n",
+    "solution": "def character_replacement(s: str, k: int) -> int:\n    counts = {}\n    left = 0\n    most = 0   # highest count of one letter seen in any window so far\n    best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n        most = max(most, counts[ch])\n        while (right - left + 1) - most > k:\n            counts[s[left]] -= 1\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n\n\nclass Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        return character_replacement(s, k)\n"
+   }
   },
   {
    "slug": "permutation-in-string",
@@ -1398,7 +1790,31 @@ window.PROBLEMS = {
     "longest-repeating-character-replacement"
    ],
    "video": "UbyhOgBN834",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "checkInclusion",
+     "params": [
+      "s1: str",
+      "s2: str"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "\"ab\"",
+       "\"eidbaooo\""
+      ],
+      [
+       "\"ab\"",
+       "\"eidboaoo\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        \n",
+    "shim": "if 'check_inclusion' not in globals():\n    def check_inclusion(*args, **kwargs):\n        return Solution().checkInclusion(*args, **kwargs)\n",
+    "reference": "_reference_check_inclusion = check_inclusion\nclass Solution:\n    def checkInclusion(self, *args, **kwargs):\n        return _reference_check_inclusion(*args, **kwargs)\n",
+    "solution": "def check_inclusion(s1: str, s2: str) -> bool:\n    m = len(s1)\n    if m > len(s2):\n        return False\n    need = {}\n    for ch in s1:\n        need[ch] = need.get(ch, 0) + 1\n    window = {}\n    for i, ch in enumerate(s2):\n        window[ch] = window.get(ch, 0) + 1\n        if i >= m:                       # drop the character that left the window\n            old = s2[i - m]\n            window[old] -= 1\n            if window[old] == 0:\n                del window[old]\n        if window == need:\n            return True\n    return False\n\n\nclass Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        return check_inclusion(s1, s2)\n"
+   }
   },
   {
    "slug": "minimum-window-substring",
@@ -1476,7 +1892,35 @@ window.PROBLEMS = {
     "sliding-window-maximum"
    ],
    "video": "jSto0O4AJbM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "minWindow",
+     "params": [
+      "s: str",
+      "t: str"
+     ],
+     "returns": "str",
+     "examples": [
+      [
+       "\"ADOBECODEBANC\"",
+       "\"ABC\""
+      ],
+      [
+       "\"a\"",
+       "\"a\""
+      ],
+      [
+       "\"a\"",
+       "\"aa\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        \n",
+    "shim": "if 'min_window' not in globals():\n    def min_window(*args, **kwargs):\n        return Solution().minWindow(*args, **kwargs)\n",
+    "reference": "_reference_min_window = min_window\nclass Solution:\n    def minWindow(self, *args, **kwargs):\n        return _reference_min_window(*args, **kwargs)\n",
+    "solution": "def min_window(s: str, t: str) -> str:\n    if not t or len(t) > len(s):\n        return \"\"\n    need = {}\n    for ch in t:\n        need[ch] = need.get(ch, 0) + 1\n    missing = len(t)          # characters of t not yet covered, with repeats\n    best_start, best_len = 0, float(\"inf\")\n    left = 0\n    for right, ch in enumerate(s):\n        if need.get(ch, 0) > 0:\n            missing -= 1\n        need[ch] = need.get(ch, 0) - 1\n        while missing == 0:   # window is valid, try to shrink it\n            if right - left + 1 < best_len:\n                best_start, best_len = left, right - left + 1\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n    return \"\" if best_len == float(\"inf\") else s[best_start:best_start + best_len]\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        return min_window(s, t)\n"
+   }
   },
   {
    "slug": "sliding-window-maximum",
@@ -1552,7 +1996,31 @@ window.PROBLEMS = {
     "best-time-to-buy-and-sell-stock"
    ],
    "video": "DfljaUwZsOk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxSlidingWindow",
+     "params": [
+      "nums: List[int]",
+      "k: int"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[1,3,-1,-3,5,3,6,7]",
+       "3"
+      ],
+      [
+       "[1]",
+       "1"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        \n",
+    "shim": "if 'max_sliding_window' not in globals():\n    def max_sliding_window(*args, **kwargs):\n        return Solution().maxSlidingWindow(*args, **kwargs)\n",
+    "reference": "_reference_max_sliding_window = max_sliding_window\nclass Solution:\n    def maxSlidingWindow(self, *args, **kwargs):\n        return _reference_max_sliding_window(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    out = []\n    window = deque()   # indices, values decreasing from front to back\n    for i, n in enumerate(nums):\n        while window and nums[window[-1]] <= n:\n            window.pop()                 # smaller values can never be the max again\n        window.append(i)\n        if window[0] <= i - k:\n            window.popleft()             # front index slid out of the window\n        if i >= k - 1:\n            out.append(nums[window[0]])\n    return out\n\n\nclass Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        return max_sliding_window(nums, k)\n"
+   }
   },
   {
    "slug": "valid-parentheses",
@@ -1633,7 +2101,34 @@ window.PROBLEMS = {
     "daily-temperatures"
    ],
    "video": "WTzjTskDFMg",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "isValid",
+     "params": [
+      "s: str"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "\"()\""
+      ],
+      [
+       "\"()[]{}\""
+      ],
+      [
+       "\"(]\""
+      ],
+      [
+       "\"([])\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def isValid(self, s: str) -> bool:\n        \n",
+    "shim": "if 'is_valid' not in globals():\n    def is_valid(*args, **kwargs):\n        return Solution().isValid(*args, **kwargs)\n",
+    "reference": "_reference_is_valid = is_valid\nclass Solution:\n    def isValid(self, *args, **kwargs):\n        return _reference_is_valid(*args, **kwargs)\n",
+    "solution": "def is_valid(s: str) -> bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return not stack  # leftover openers mean unclosed brackets\n\n\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        return is_valid(s)\n"
+   }
   },
   {
    "slug": "min-stack",
@@ -1709,7 +2204,37 @@ window.PROBLEMS = {
     "evaluate-reverse-polish-notation"
    ],
    "video": "qkLl7nAwDPo",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "push": "None",
+      "pop": "None",
+      "top": "int",
+      "getMin": "int"
+     },
+     "examples": [
+      [
+       "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]",
+       "[[],[-2],[0],[-3],[],[],[],[]]"
+      ]
+     ],
+     "design": "MinStack",
+     "methods": {
+      "__init__": [],
+      "push": [
+       "val: int"
+      ],
+      "pop": [],
+      "top": [],
+      "getMin": []
+     }
+    },
+    "starter": "class MinStack:\n\n    def __init__(self):\n        \n\n    def push(self, val: int) -> None:\n        \n\n    def pop(self) -> None:\n        \n\n    def top(self) -> int:\n        \n\n    def getMin(self) -> int:\n        \n",
+    "shim": "MinStack.get_min = MinStack.getMin\n",
+    "reference": "MinStack.getMin = MinStack.get_min\n",
+    "solution": "class MinStack:\n    def __init__(self):\n        self.stack = []  # pairs of (value, smallest value at or below this entry)\n\n    def push(self, val: int) -> None:\n        smallest = min(val, self.stack[-1][1]) if self.stack else val\n        self.stack.append((val, smallest))\n\n    def pop(self) -> None:\n        self.stack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1][0]\n\n    def get_min(self) -> int:\n        return self.stack[-1][1]\n\nMinStack.getMin = MinStack.get_min\n"
+   }
   },
   {
    "slug": "evaluate-reverse-polish-notation",
@@ -1789,7 +2314,31 @@ window.PROBLEMS = {
     "daily-temperatures"
    ],
    "video": "iu0082c4HDE",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "evalRPN",
+     "params": [
+      "tokens: List[str]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[\"2\",\"1\",\"+\",\"3\",\"*\"]"
+      ],
+      [
+       "[\"4\",\"13\",\"5\",\"/\",\"+\"]"
+      ],
+      [
+       "[\"10\",\"6\",\"9\",\"3\",\"+\",\"-11\",\"*\",\"/\",\"*\",\"17\",\"+\",\"5\",\"+\"]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        \n",
+    "shim": "if 'eval_rpn' not in globals():\n    def eval_rpn(*args, **kwargs):\n        return Solution().evalRPN(*args, **kwargs)\n",
+    "reference": "_reference_eval_rpn = eval_rpn\nclass Solution:\n    def evalRPN(self, *args, **kwargs):\n        return _reference_eval_rpn(*args, **kwargs)\n",
+    "solution": "def eval_rpn(tokens: list[str]) -> int:\n    stack = []\n    for t in tokens:\n        if t in (\"+\", \"-\", \"*\", \"/\"):\n            b = stack.pop()  # the right operand is on top\n            a = stack.pop()\n            if t == \"+\":\n                stack.append(a + b)\n            elif t == \"-\":\n                stack.append(a - b)\n            elif t == \"*\":\n                stack.append(a * b)\n            else:\n                stack.append(int(a / b))  # int() truncates toward zero\n        else:\n            stack.append(int(t))\n    return stack[0]\n\n\nclass Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        return eval_rpn(tokens)\n"
+   }
   },
   {
    "slug": "generate-parentheses",
@@ -1869,7 +2418,29 @@ window.PROBLEMS = {
     "daily-temperatures"
    ],
    "video": "s9fokUqJ76A",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "generateParenthesis",
+     "params": [
+      "n: int"
+     ],
+     "returns": "List[str]",
+     "examples": [
+      [
+       "3"
+      ],
+      [
+       "1"
+      ]
+     ],
+     "order": "any"
+    },
+    "starter": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        \n",
+    "shim": "if 'generate_parenthesis' not in globals():\n    def generate_parenthesis(*args, **kwargs):\n        return Solution().generateParenthesis(*args, **kwargs)\n",
+    "reference": "_reference_generate_parenthesis = generate_parenthesis\nclass Solution:\n    def generateParenthesis(self, *args, **kwargs):\n        return _reference_generate_parenthesis(*args, **kwargs)\n",
+    "solution": "def generate_parenthesis(n: int) -> list[str]:\n    result = []\n    path = []\n\n    def build(opens: int, closes: int) -> None:\n        if len(path) == 2 * n:\n            result.append(\"\".join(path))\n            return\n        if opens < n:\n            path.append(\"(\")\n            build(opens + 1, closes)\n            path.pop()\n        if closes < opens:  # a close is only legal if something is open\n            path.append(\")\")\n            build(opens, closes + 1)\n            path.pop()\n\n    build(0, 0)\n    return result\n\n\nclass Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        return generate_parenthesis(n)\n"
+   }
   },
   {
    "slug": "daily-temperatures",
@@ -1949,7 +2520,31 @@ window.PROBLEMS = {
     "valid-parentheses"
    ],
    "video": "cTBiBSnjO3c",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "dailyTemperatures",
+     "params": [
+      "temperatures: List[int]"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[73,74,75,71,69,72,76,73]"
+      ],
+      [
+       "[30,40,50,60]"
+      ],
+      [
+       "[30,60,90]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        \n",
+    "shim": "if 'daily_temperatures' not in globals():\n    def daily_temperatures(*args, **kwargs):\n        return Solution().dailyTemperatures(*args, **kwargs)\n",
+    "reference": "_reference_daily_temperatures = daily_temperatures\nclass Solution:\n    def dailyTemperatures(self, *args, **kwargs):\n        return _reference_daily_temperatures(*args, **kwargs)\n",
+    "solution": "def daily_temperatures(temperatures: list[int]) -> list[int]:\n    answer = [0] * len(temperatures)\n    waiting = []  # indices of days with no warmer day found yet\n    for i, t in enumerate(temperatures):\n        while waiting and temperatures[waiting[-1]] < t:\n            j = waiting.pop()\n            answer[j] = i - j\n        waiting.append(i)\n    return answer\n\n\nclass Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        return daily_temperatures(temperatures)\n"
+   }
   },
   {
    "slug": "largest-rectangle-in-histogram",
@@ -2029,7 +2624,28 @@ window.PROBLEMS = {
     "valid-parentheses"
    ],
    "video": "zx5Sw9130L0",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "largestRectangleArea",
+     "params": [
+      "heights: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[2,1,5,6,2,3]"
+      ],
+      [
+       "[2,4]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        \n",
+    "shim": "if 'largest_rectangle_area' not in globals():\n    def largest_rectangle_area(*args, **kwargs):\n        return Solution().largestRectangleArea(*args, **kwargs)\n",
+    "reference": "_reference_largest_rectangle_area = largest_rectangle_area\nclass Solution:\n    def largestRectangleArea(self, *args, **kwargs):\n        return _reference_largest_rectangle_area(*args, **kwargs)\n",
+    "solution": "def largest_rectangle_area(heights: list[int]) -> int:\n    best = 0\n    stack = []  # indices of bars with increasing heights\n    for i, h in enumerate(heights + [0]):  # trailing 0 pops everything\n        while stack and heights[stack[-1]] >= h:\n            height = heights[stack.pop()]\n            left = stack[-1] if stack else -1  # first shorter bar on the left\n            best = max(best, height * (i - left - 1))\n        stack.append(i)\n    return best\n\n\nclass Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        return largest_rectangle_area(heights)\n"
+   }
   },
   {
    "slug": "binary-search",
@@ -2109,7 +2725,31 @@ window.PROBLEMS = {
     "koko-eating-bananas"
    ],
    "video": "s4DPM8ct1pI",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "search",
+     "params": [
+      "nums: List[int]",
+      "target: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[-1,0,3,5,9,12]",
+       "9"
+      ],
+      [
+       "[-1,0,3,5,9,12]",
+       "2"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        \n",
+    "shim": "if 'search' not in globals():\n    def search(*args, **kwargs):\n        return Solution().search(*args, **kwargs)\n",
+    "reference": "_reference_search = search\nclass Solution:\n    def search(self, *args, **kwargs):\n        return _reference_search(*args, **kwargs)\n",
+    "solution": "def search(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        return search(nums, target)\n"
+   }
   },
   {
    "slug": "search-a-2d-matrix",
@@ -2185,7 +2825,31 @@ window.PROBLEMS = {
     "koko-eating-bananas"
    ],
    "video": "Ber2pi2C0j0",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "searchMatrix",
+     "params": [
+      "matrix: List[List[int]]",
+      "target: int"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[[1,3,5,7],[10,11,16,20],[23,30,34,60]]",
+       "3"
+      ],
+      [
+       "[[1,3,5,7],[10,11,16,20],[23,30,34,60]]",
+       "13"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        \n",
+    "shim": "if 'search_matrix' not in globals():\n    def search_matrix(*args, **kwargs):\n        return Solution().searchMatrix(*args, **kwargs)\n",
+    "reference": "_reference_search_matrix = search_matrix\nclass Solution:\n    def searchMatrix(self, *args, **kwargs):\n        return _reference_search_matrix(*args, **kwargs)\n",
+    "solution": "def search_matrix(matrix: list[list[int]], target: int) -> bool:\n    if not matrix or not matrix[0]:\n        return False\n    rows, cols = len(matrix), len(matrix[0])\n    lo, hi = 0, rows * cols - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        value = matrix[mid // cols][mid % cols]\n        if value == target:\n            return True\n        if value < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return False\n\n\nclass Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        return search_matrix(matrix, target)\n"
+   }
   },
   {
    "slug": "koko-eating-bananas",
@@ -2265,7 +2929,35 @@ window.PROBLEMS = {
     "median-of-two-sorted-arrays"
    ],
    "video": "U2SozAs9RzA",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "minEatingSpeed",
+     "params": [
+      "piles: List[int]",
+      "h: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[3,6,7,11]",
+       "8"
+      ],
+      [
+       "[30,11,23,4,20]",
+       "5"
+      ],
+      [
+       "[30,11,23,4,20]",
+       "6"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        \n",
+    "shim": "if 'min_eating_speed' not in globals():\n    def min_eating_speed(*args, **kwargs):\n        return Solution().minEatingSpeed(*args, **kwargs)\n",
+    "reference": "_reference_min_eating_speed = min_eating_speed\nclass Solution:\n    def minEatingSpeed(self, *args, **kwargs):\n        return _reference_min_eating_speed(*args, **kwargs)\n",
+    "solution": "def min_eating_speed(piles: list[int], h: int) -> int:\n    def hours_needed(k: int) -> int:\n        return sum((p + k - 1) // k for p in piles)  # ceiling division\n\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if hours_needed(mid) <= h:\n            hi = mid  # mid works, so the answer is mid or smaller\n        else:\n            lo = mid + 1\n    return lo\n\n\nclass Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        return min_eating_speed(piles, h)\n"
+   }
   },
   {
    "slug": "find-minimum-in-rotated-sorted-array",
@@ -2346,7 +3038,31 @@ window.PROBLEMS = {
     "median-of-two-sorted-arrays"
    ],
    "video": "nIVW4P8b1VA",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "findMin",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[3,4,5,1,2]"
+      ],
+      [
+       "[4,5,6,7,0,1,2]"
+      ],
+      [
+       "[11,13,15,17]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'find_min' not in globals():\n    def find_min(*args, **kwargs):\n        return Solution().findMin(*args, **kwargs)\n",
+    "reference": "_reference_find_min = find_min\nclass Solution:\n    def findMin(self, *args, **kwargs):\n        return _reference_find_min(*args, **kwargs)\n",
+    "solution": "def find_min(nums: list[int]) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] > nums[hi]:\n            lo = mid + 1  # the drop is to the right of mid\n        else:\n            hi = mid  # mid could itself be the minimum\n    return nums[lo]\n\n\nclass Solution:\n    def findMin(self, nums: List[int]) -> int:\n        return find_min(nums)\n"
+   }
   },
   {
    "slug": "search-in-rotated-sorted-array",
@@ -2423,7 +3139,35 @@ window.PROBLEMS = {
     "search-a-2d-matrix"
    ],
    "video": "U8XENwh8Oy8",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "search",
+     "params": [
+      "nums: List[int]",
+      "target: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[4,5,6,7,0,1,2]",
+       "0"
+      ],
+      [
+       "[4,5,6,7,0,1,2]",
+       "3"
+      ],
+      [
+       "[1]",
+       "0"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        \n",
+    "shim": "if 'search_rotated' not in globals():\n    def search_rotated(*args, **kwargs):\n        return Solution().search(*args, **kwargs)\n",
+    "reference": "_reference_search_rotated = search_rotated\nclass Solution:\n    def search(self, *args, **kwargs):\n        return _reference_search_rotated(*args, **kwargs)\n",
+    "solution": "def search_rotated(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:  # left half is sorted\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:  # right half is sorted\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        return search_rotated(nums, target)\n"
+   }
   },
   {
    "slug": "median-of-two-sorted-arrays",
@@ -2503,7 +3247,31 @@ window.PROBLEMS = {
     "find-median-from-data-stream"
    ],
    "video": "q6IEA26hvXc",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "findMedianSortedArrays",
+     "params": [
+      "nums1: List[int]",
+      "nums2: List[int]"
+     ],
+     "returns": "float",
+     "examples": [
+      [
+       "[1,3]",
+       "[2]"
+      ],
+      [
+       "[1,2]",
+       "[3,4]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        \n",
+    "shim": "if 'find_median_sorted_arrays' not in globals():\n    def find_median_sorted_arrays(*args, **kwargs):\n        return Solution().findMedianSortedArrays(*args, **kwargs)\n",
+    "reference": "_reference_find_median_sorted_arrays = find_median_sorted_arrays\nclass Solution:\n    def findMedianSortedArrays(self, *args, **kwargs):\n        return _reference_find_median_sorted_arrays(*args, **kwargs)\n",
+    "solution": "def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:\n    a, b = nums1, nums2\n    if len(a) > len(b):\n        a, b = b, a  # always cut the shorter list\n    total = len(a) + len(b)\n    half = (total + 1) // 2  # size of the left side\n    inf = float(\"inf\")\n    lo, hi = 0, len(a)\n    while lo <= hi:\n        i = (lo + hi) // 2  # elements of a on the left side\n        j = half - i  # elements of b on the left side\n        a_left = a[i - 1] if i > 0 else -inf\n        a_right = a[i] if i < len(a) else inf\n        b_left = b[j - 1] if j > 0 else -inf\n        b_right = b[j] if j < len(b) else inf\n        if a_left <= b_right and b_left <= a_right:\n            if total % 2:\n                return float(max(a_left, b_left))\n            return (max(a_left, b_left) + min(a_right, b_right)) / 2\n        if a_left > b_right:\n            hi = i - 1  # took too many from a\n        else:\n            lo = i + 1\n    raise ValueError(\"lists must be sorted\")\n\n\nclass Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        return find_median_sorted_arrays(nums1, nums2)\n"
+   }
   },
   {
    "slug": "reverse-linked-list",
@@ -2580,7 +3348,31 @@ window.PROBLEMS = {
     "linked-list-cycle"
    ],
    "video": "G0_I-ZF0S38",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "reverseList",
+     "params": [
+      "head: Optional[ListNode]"
+     ],
+     "returns": "Optional[ListNode]",
+     "examples": [
+      [
+       "[1,2,3,4,5]"
+      ],
+      [
+       "[1,2]"
+      ],
+      [
+       "[]"
+      ]
+     ]
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        \n",
+    "shim": "if 'reverse_list' not in globals():\n    def reverse_list(*args, **kwargs):\n        return Solution().reverseList(*args, **kwargs)\n",
+    "reference": "_reference_reverse_list = reverse_list\nclass Solution:\n    def reverseList(self, *args, **kwargs):\n        return _reference_reverse_list(*args, **kwargs)\n",
+    "solution": "def reverse_list(head: ListNode | None) -> ListNode | None:\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next  # save before we overwrite it\n        curr.next = prev\n        prev, curr = curr, nxt\n    return prev  # prev is the old tail, the new head\n\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        return reverse_list(head)\n"
+   }
   },
   {
    "slug": "merge-two-sorted-lists",
@@ -2657,7 +3449,35 @@ window.PROBLEMS = {
     "add-two-numbers"
    ],
    "video": "XIdigk956u0",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "mergeTwoLists",
+     "params": [
+      "list1: Optional[ListNode]",
+      "list2: Optional[ListNode]"
+     ],
+     "returns": "Optional[ListNode]",
+     "examples": [
+      [
+       "[1,2,4]",
+       "[1,3,4]"
+      ],
+      [
+       "[]",
+       "[]"
+      ],
+      [
+       "[]",
+       "[0]"
+      ]
+     ]
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        \n",
+    "shim": "if 'merge_two_lists' not in globals():\n    def merge_two_lists(*args, **kwargs):\n        return Solution().mergeTwoLists(*args, **kwargs)\n",
+    "reference": "_reference_merge_two_lists = merge_two_lists\nclass Solution:\n    def mergeTwoLists(self, *args, **kwargs):\n        return _reference_merge_two_lists(*args, **kwargs)\n",
+    "solution": "def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode | None:\n    dummy = tail = ListNode()\n    while list1 and list2:\n        if list2.val < list1.val:\n            tail.next, list2 = list2, list2.next\n        else:  # ties take from list1, which keeps the merge stable\n            tail.next, list1 = list1, list1.next\n        tail = tail.next\n    tail.next = list1 or list2  # attach whichever list still has nodes\n    return dummy.next\n\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        return merge_two_lists(list1, list2)\n"
+   }
   },
   {
    "slug": "linked-list-cycle",
@@ -2738,7 +3558,39 @@ window.PROBLEMS = {
     "remove-nth-node-from-end-of-list"
    ],
    "video": "gBTe7lFR3vc",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "hasCycle",
+     "params": [
+      "head: Optional[ListNode]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[3,2,0,-4]",
+       "1"
+      ],
+      [
+       "[1,2]",
+       "0"
+      ],
+      [
+       "[1]",
+       "-1"
+      ]
+     ],
+     "driver": "def drive(ns, args):\n    values, pos = args\n    head = ns['build_list'](values)\n    if pos >= 0 and head:\n        tail, target, i = head, None, 0\n        node = head\n        while node:\n            if i == pos:\n                target = node\n            tail, node, i = node, node.next, i + 1\n        tail.next = target\n    return ns['Solution']().hasCycle(head)\n",
+     "argnames": [
+      "head",
+      "pos"
+     ]
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        \n",
+    "shim": "if 'has_cycle' not in globals():\n    def has_cycle(*args, **kwargs):\n        return Solution().hasCycle(*args, **kwargs)\n",
+    "reference": "_reference_has_cycle = has_cycle\nclass Solution:\n    def hasCycle(self, *args, **kwargs):\n        return _reference_has_cycle(*args, **kwargs)\n",
+    "solution": "def has_cycle(head: ListNode | None) -> bool:\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n        if slow is fast:\n            return True\n    return False\n\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        return has_cycle(head)\n"
+   }
   },
   {
    "slug": "reorder-list",
@@ -2815,7 +3667,29 @@ window.PROBLEMS = {
     "merge-two-sorted-lists"
    ],
    "video": "S5bfdUTrKLM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "reorderList",
+     "params": [
+      "head: Optional[ListNode]"
+     ],
+     "returns": "None",
+     "examples": [
+      [
+       "[1,2,3,4]"
+      ],
+      [
+       "[1,2,3,4,5]"
+      ]
+     ],
+     "inplace": 0
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n# Do not return anything, modify head in-place instead.\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        \n",
+    "shim": "if 'reorder_list' not in globals():\n    def reorder_list(*args, **kwargs):\n        return Solution().reorderList(*args, **kwargs)\n",
+    "reference": "_reference_reorder_list = reorder_list\nclass Solution:\n    def reorderList(self, *args, **kwargs):\n        return _reference_reorder_list(*args, **kwargs)\n",
+    "solution": "def reorder_list(head: ListNode | None) -> None:\n    if not head or not head.next:\n        return\n    # 1. find the middle\n    slow, fast = head, head\n    while fast.next and fast.next.next:\n        slow = slow.next\n        fast = fast.next.next\n    # 2. reverse the second half and cut the list in two\n    prev, curr = None, slow.next\n    slow.next = None\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev, curr = curr, nxt\n    # 3. weave: one node from the front half, one from the reversed half\n    first, second = head, prev\n    while second:\n        a, b = first.next, second.next\n        first.next = second\n        second.next = a\n        first, second = a, b\n\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        return reorder_list(head)\n"
+   }
   },
   {
    "slug": "remove-nth-node-from-end-of-list",
@@ -2896,7 +3770,35 @@ window.PROBLEMS = {
     "reverse-linked-list"
    ],
    "video": "XVuQxVej6y8",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "removeNthFromEnd",
+     "params": [
+      "head: Optional[ListNode]",
+      "n: int"
+     ],
+     "returns": "Optional[ListNode]",
+     "examples": [
+      [
+       "[1,2,3,4,5]",
+       "2"
+      ],
+      [
+       "[1]",
+       "1"
+      ],
+      [
+       "[1,2]",
+       "1"
+      ]
+     ]
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        \n",
+    "shim": "if 'remove_nth_from_end' not in globals():\n    def remove_nth_from_end(*args, **kwargs):\n        return Solution().removeNthFromEnd(*args, **kwargs)\n",
+    "reference": "_reference_remove_nth_from_end = remove_nth_from_end\nclass Solution:\n    def removeNthFromEnd(self, *args, **kwargs):\n        return _reference_remove_nth_from_end(*args, **kwargs)\n",
+    "solution": "def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:\n    dummy = ListNode(0, head)  # lets us delete the real head without a special case\n    slow = fast = dummy\n    for _ in range(n + 1):  # open a gap of n nodes between slow and the target\n        fast = fast.next\n    while fast:\n        slow = slow.next\n        fast = fast.next\n    slow.next = slow.next.next\n    return dummy.next\n\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        return remove_nth_from_end(head, n)\n"
+   }
   },
   {
    "slug": "add-two-numbers",
@@ -2972,7 +3874,35 @@ window.PROBLEMS = {
     "remove-nth-node-from-end-of-list"
    ],
    "video": "wgFPrzTjm7s",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "addTwoNumbers",
+     "params": [
+      "l1: Optional[ListNode]",
+      "l2: Optional[ListNode]"
+     ],
+     "returns": "Optional[ListNode]",
+     "examples": [
+      [
+       "[2,4,3]",
+       "[5,6,4]"
+      ],
+      [
+       "[0]",
+       "[0]"
+      ],
+      [
+       "[9,9,9,9,9,9,9]",
+       "[9,9,9,9]"
+      ]
+     ]
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        \n",
+    "shim": "if 'add_two_numbers' not in globals():\n    def add_two_numbers(*args, **kwargs):\n        return Solution().addTwoNumbers(*args, **kwargs)\n",
+    "reference": "_reference_add_two_numbers = add_two_numbers\nclass Solution:\n    def addTwoNumbers(self, *args, **kwargs):\n        return _reference_add_two_numbers(*args, **kwargs)\n",
+    "solution": "def add_two_numbers(l1: ListNode | None, l2: ListNode | None) -> ListNode | None:\n    dummy = tail = ListNode()\n    carry = 0\n    while l1 or l2 or carry:  # a leftover carry still needs a node\n        total = carry\n        if l1:\n            total += l1.val\n            l1 = l1.next\n        if l2:\n            total += l2.val\n            l2 = l2.next\n        carry, digit = divmod(total, 10)\n        tail.next = ListNode(digit)\n        tail = tail.next\n    return dummy.next\n\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        return add_two_numbers(l1, l2)\n"
+   }
   },
   {
    "slug": "lru-cache",
@@ -3048,7 +3978,38 @@ window.PROBLEMS = {
     "find-median-from-data-stream"
    ],
    "video": "7ABFKPK2hD4",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "get": "int",
+      "put": "None"
+     },
+     "examples": [
+      [
+       "[\"LRUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"put\",\"get\",\"get\",\"get\"]",
+       "[[2],[1,1],[2,2],[1],[3,3],[2],[4,4],[1],[3],[4]]"
+      ]
+     ],
+     "design": "LRUCache",
+     "methods": {
+      "__init__": [
+       "capacity: int"
+      ],
+      "get": [
+       "key: int"
+      ],
+      "put": [
+       "key: int",
+       "value: int"
+      ]
+     }
+    },
+    "starter": "class LRUCache:\n\n    def __init__(self, capacity: int):\n        \n\n    def get(self, key: int) -> int:\n        \n\n    def put(self, key: int, value: int) -> None:\n        \n",
+    "shim": "\n",
+    "reference": "\n",
+    "solution": "class _Node:\n    __slots__ = (\"key\", \"val\", \"prev\", \"next\")\n\n    def __init__(self, key=0, val=0):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.nodes = {}\n        self.head, self.tail = _Node(), _Node()  # sentinels: head.next is newest\n        self.head.next, self.tail.prev = self.tail, self.head\n\n    def _unlink(self, node):\n        node.prev.next, node.next.prev = node.next, node.prev\n\n    def _push_front(self, node):\n        node.prev, node.next = self.head, self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        node = self.nodes.get(key)\n        if node is None:\n            return -1\n        self._unlink(node)\n        self._push_front(node)\n        return node.val\n\n    def put(self, key: int, value: int) -> None:\n        node = self.nodes.get(key)\n        if node is not None:\n            node.val = value\n            self._unlink(node)\n        else:\n            node = _Node(key, value)\n            self.nodes[key] = node\n            if len(self.nodes) > self.capacity:\n                oldest = self.tail.prev\n                self._unlink(oldest)\n                del self.nodes[oldest.key]\n        self._push_front(node)\n"
+   }
   },
   {
    "slug": "merge-k-sorted-lists",
@@ -3135,7 +4096,31 @@ window.PROBLEMS = {
     "find-median-from-data-stream"
    ],
    "video": "q5a5OiGbT6Q",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "mergeKLists",
+     "params": [
+      "lists: List[Optional[ListNode]]"
+     ],
+     "returns": "Optional[ListNode]",
+     "examples": [
+      [
+       "[[1,4,5],[1,3,4],[2,6]]"
+      ],
+      [
+       "[]"
+      ],
+      [
+       "[[]]"
+      ]
+     ]
+    },
+    "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        \n",
+    "shim": "if 'merge_k_lists' not in globals():\n    def merge_k_lists(*args, **kwargs):\n        return Solution().mergeKLists(*args, **kwargs)\n",
+    "reference": "_reference_merge_k_lists = merge_k_lists\nclass Solution:\n    def mergeKLists(self, *args, **kwargs):\n        return _reference_merge_k_lists(*args, **kwargs)\n",
+    "solution": "import heapq\n\n\ndef merge_k_lists(lists: list[ListNode | None]) -> ListNode | None:\n    heap = []\n    for i, node in enumerate(lists):\n        if node:\n            heap.append((node.val, i, node))  # i breaks ties so nodes are never compared\n    heapq.heapify(heap)\n    dummy = tail = ListNode()\n    while heap:\n        _, i, node = heapq.heappop(heap)\n        tail.next = node\n        tail = node\n        if node.next:\n            heapq.heappush(heap, (node.next.val, i, node.next))\n    return dummy.next\n\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        return merge_k_lists(lists)\n"
+   }
   },
   {
    "slug": "invert-binary-tree",
@@ -3210,7 +4195,31 @@ window.PROBLEMS = {
     "subtree-of-another-tree"
    ],
    "video": "OnSn2XEQ4MY",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "invertTree",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "Optional[TreeNode]",
+     "examples": [
+      [
+       "[4,2,7,1,3,6,9]"
+      ],
+      [
+       "[2,1,3]"
+      ],
+      [
+       "[]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        \n",
+    "shim": "if 'invert_tree' not in globals():\n    def invert_tree(*args, **kwargs):\n        return Solution().invertTree(*args, **kwargs)\n",
+    "reference": "_reference_invert_tree = invert_tree\nclass Solution:\n    def invertTree(self, *args, **kwargs):\n        return _reference_invert_tree(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef invert_tree(root: TreeNode | None) -> TreeNode | None:\n    queue = deque([root] if root else [])\n    while queue:\n        node = queue.popleft()\n        node.left, node.right = node.right, node.left\n        if node.left:\n            queue.append(node.left)\n        if node.right:\n            queue.append(node.right)\n    return root\n\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        return invert_tree(root)\n"
+   }
   },
   {
    "slug": "maximum-depth-of-binary-tree",
@@ -3287,7 +4296,28 @@ window.PROBLEMS = {
     "binary-tree-level-order-traversal"
    ],
    "video": "hTM3phVI6YQ",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxDepth",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[3,9,20,null,null,15,7]"
+      ],
+      [
+       "[1,null,2]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        \n",
+    "shim": "if 'max_depth' not in globals():\n    def max_depth(*args, **kwargs):\n        return Solution().maxDepth(*args, **kwargs)\n",
+    "reference": "_reference_max_depth = max_depth\nclass Solution:\n    def maxDepth(self, *args, **kwargs):\n        return _reference_max_depth(*args, **kwargs)\n",
+    "solution": "def max_depth(root: TreeNode | None) -> int:\n    if root is None:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))\n\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        return max_depth(root)\n"
+   }
   },
   {
    "slug": "diameter-of-binary-tree",
@@ -3363,7 +4393,28 @@ window.PROBLEMS = {
     "same-tree"
    ],
    "video": "bkxqA8Rfv04",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "diameterOfBinaryTree",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[1,2,3,4,5]"
+      ],
+      [
+       "[1,2]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        \n",
+    "shim": "if 'diameter_of_binary_tree' not in globals():\n    def diameter_of_binary_tree(*args, **kwargs):\n        return Solution().diameterOfBinaryTree(*args, **kwargs)\n",
+    "reference": "_reference_diameter_of_binary_tree = diameter_of_binary_tree\nclass Solution:\n    def diameterOfBinaryTree(self, *args, **kwargs):\n        return _reference_diameter_of_binary_tree(*args, **kwargs)\n",
+    "solution": "def diameter_of_binary_tree(root: TreeNode | None) -> int:\n    best = 0\n\n    def height(node):  # nodes on the longest path down from node\n        nonlocal best\n        if node is None:\n            return 0\n        left, right = height(node.left), height(node.right)\n        best = max(best, left + right)  # path bending at this node, in edges\n        return 1 + max(left, right)\n\n    height(root)\n    return best\n\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        return diameter_of_binary_tree(root)\n"
+   }
   },
   {
    "slug": "same-tree",
@@ -3440,7 +4491,35 @@ window.PROBLEMS = {
     "validate-binary-search-tree"
    ],
    "video": "vRbbcKXCxOw",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "isSameTree",
+     "params": [
+      "p: Optional[TreeNode]",
+      "q: Optional[TreeNode]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[1,2,3]",
+       "[1,2,3]"
+      ],
+      [
+       "[1,2]",
+       "[1,null,2]"
+      ],
+      [
+       "[1,2,1]",
+       "[1,1,2]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        \n",
+    "shim": "if 'is_same_tree' not in globals():\n    def is_same_tree(*args, **kwargs):\n        return Solution().isSameTree(*args, **kwargs)\n",
+    "reference": "_reference_is_same_tree = is_same_tree\nclass Solution:\n    def isSameTree(self, *args, **kwargs):\n        return _reference_is_same_tree(*args, **kwargs)\n",
+    "solution": "def is_same_tree(p: TreeNode | None, q: TreeNode | None) -> bool:\n    if p is None and q is None:\n        return True\n    if p is None or q is None or p.val != q.val:\n        return False\n    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)\n\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        return is_same_tree(p, q)\n"
+   }
   },
   {
    "slug": "subtree-of-another-tree",
@@ -3517,7 +4596,31 @@ window.PROBLEMS = {
     "binary-tree-level-order-traversal"
    ],
    "video": "E36O5SWp-LE",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "isSubtree",
+     "params": [
+      "root: Optional[TreeNode]",
+      "subRoot: Optional[TreeNode]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[3,4,5,1,2]",
+       "[4,1,2]"
+      ],
+      [
+       "[3,4,5,1,2,null,null,null,null,0]",
+       "[4,1,2]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        \n",
+    "shim": "if 'is_subtree' not in globals():\n    def is_subtree(*args, **kwargs):\n        return Solution().isSubtree(*args, **kwargs)\n",
+    "reference": "_reference_is_subtree = is_subtree\nclass Solution:\n    def isSubtree(self, *args, **kwargs):\n        return _reference_is_subtree(*args, **kwargs)\n",
+    "solution": "def is_subtree(root: TreeNode | None, sub_root: TreeNode | None) -> bool:\n    def serialize(node):\n        out, stack = [], [node]\n        while stack:\n            cur = stack.pop()\n            if cur is None:\n                out.append(\"#\")\n            else:\n                out.append(\"^\" + str(cur.val))  # ^ keeps 12 from matching 2\n                stack.append(cur.right)\n                stack.append(cur.left)\n        return \",\".join(out) + \",\"\n\n    # The leading comma makes sure we match from the start of a token.\n    return \",\" + serialize(sub_root) in \",\" + serialize(root)\n\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        return is_subtree(root, subRoot)\n"
+   }
   },
   {
    "slug": "lowest-common-ancestor-of-a-bst",
@@ -3594,7 +4697,45 @@ window.PROBLEMS = {
     "same-tree"
    ],
    "video": "gs2LMfuOR9k",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "lowestCommonAncestor",
+     "params": [
+      "root: 'TreeNode'",
+      "p: 'TreeNode'",
+      "q: 'TreeNode'"
+     ],
+     "returns": "'TreeNode'",
+     "examples": [
+      [
+       "[6,2,8,0,4,7,9,null,null,3,5]",
+       "2",
+       "8"
+      ],
+      [
+       "[6,2,8,0,4,7,9,null,null,3,5]",
+       "2",
+       "4"
+      ],
+      [
+       "[2,1]",
+       "2",
+       "1"
+      ]
+     ],
+     "driver": "def drive(ns, args):\n    values, p, q = args\n    root = ns['build_tree'](values)\n    found, stack = {}, [root]\n    while stack:\n        node = stack.pop()\n        if node:\n            found[node.val] = node\n            stack += [node.left, node.right]\n    answer = ns['Solution']().lowestCommonAncestor(root, found[p], found[q])\n    return getattr(answer, 'val', answer)\n",
+     "argnames": [
+      "root",
+      "p",
+      "q"
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        \n",
+    "shim": "if 'lowest_common_ancestor' not in globals():\n    def lowest_common_ancestor(root, p, q):\n        def find(node, v):\n            while node.val != v:\n                node = node.left if v < node.val else node.right\n            return node\n        return Solution().lowestCommonAncestor(root, find(root, p), find(root, q)).val\n",
+    "reference": "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        value = lowest_common_ancestor(root, p.val, q.val)\n        node = root\n        while node.val != value:\n            node = node.left if value < node.val else node.right\n        return node\n",
+    "solution": "def lowest_common_ancestor(root: TreeNode, p: int, q: int) -> int:\n    node = root\n    while node:\n        if p < node.val and q < node.val:\n            node = node.left\n        elif p > node.val and q > node.val:\n            node = node.right\n        else:\n            return node.val  # they split here, or one of them is this node\n    return -1\n\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        value = lowest_common_ancestor(root, p.val, q.val)\n        node = root\n        while node.val != value:\n            node = node.left if value < node.val else node.right\n        return node\n"
+   }
   },
   {
    "slug": "binary-tree-level-order-traversal",
@@ -3671,7 +4812,31 @@ window.PROBLEMS = {
     "serialize-and-deserialize-binary-tree"
    ],
    "video": "6ZnyEApgFYg",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "levelOrder",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[3,9,20,null,null,15,7]"
+      ],
+      [
+       "[1]"
+      ],
+      [
+       "[]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        \n",
+    "shim": "if 'level_order' not in globals():\n    def level_order(*args, **kwargs):\n        return Solution().levelOrder(*args, **kwargs)\n",
+    "reference": "_reference_level_order = level_order\nclass Solution:\n    def levelOrder(self, *args, **kwargs):\n        return _reference_level_order(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef level_order(root: TreeNode | None) -> list[list[int]]:\n    levels = []\n    queue = deque([root] if root else [])\n    while queue:\n        level = []\n        for _ in range(len(queue)):  # exactly the nodes of this level\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        levels.append(level)\n    return levels\n\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        return level_order(root)\n"
+   }
   },
   {
    "slug": "binary-tree-right-side-view",
@@ -3747,7 +4912,34 @@ window.PROBLEMS = {
     "diameter-of-binary-tree"
    ],
    "video": "d4zLyf32e3I",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "rightSideView",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[1,2,3,null,5,null,4]"
+      ],
+      [
+       "[1,2,3,4,null,null,null,5]"
+      ],
+      [
+       "[1,null,3]"
+      ],
+      [
+       "[]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        \n",
+    "shim": "if 'right_side_view' not in globals():\n    def right_side_view(*args, **kwargs):\n        return Solution().rightSideView(*args, **kwargs)\n",
+    "reference": "_reference_right_side_view = right_side_view\nclass Solution:\n    def rightSideView(self, *args, **kwargs):\n        return _reference_right_side_view(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef right_side_view(root: TreeNode | None) -> list[int]:\n    view = []\n    queue = deque([root] if root else [])\n    while queue:\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        view.append(node.val)  # node is the last one taken from this level\n    return view\n\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        return right_side_view(root)\n"
+   }
   },
   {
    "slug": "validate-binary-search-tree",
@@ -3824,7 +5016,28 @@ window.PROBLEMS = {
     "same-tree"
    ],
    "video": "s6ATEkipzow",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "isValidBST",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[2,1,3]"
+      ],
+      [
+       "[5,1,4,null,null,3,6]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        \n",
+    "shim": "if 'is_valid_bst' not in globals():\n    def is_valid_bst(*args, **kwargs):\n        return Solution().isValidBST(*args, **kwargs)\n",
+    "reference": "_reference_is_valid_bst = is_valid_bst\nclass Solution:\n    def isValidBST(self, *args, **kwargs):\n        return _reference_is_valid_bst(*args, **kwargs)\n",
+    "solution": "def is_valid_bst(root: TreeNode | None) -> bool:\n    def check(node, low, high):\n        if node is None:\n            return True\n        if not (low < node.val < high):\n            return False\n        return check(node.left, low, node.val) and check(node.right, node.val, high)\n\n    return check(root, float(\"-inf\"), float(\"inf\"))\n\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        return is_valid_bst(root)\n"
+   }
   },
   {
    "slug": "kth-smallest-element-in-a-bst",
@@ -3901,7 +5114,31 @@ window.PROBLEMS = {
     "kth-largest-element-in-an-array"
    ],
    "video": "5LUXSvjmGCw",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "kthSmallest",
+     "params": [
+      "root: Optional[TreeNode]",
+      "k: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[3,1,4,null,2]",
+       "1"
+      ],
+      [
+       "[5,3,6,2,4,null,null,1]",
+       "3"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        \n",
+    "shim": "if 'kth_smallest' not in globals():\n    def kth_smallest(*args, **kwargs):\n        return Solution().kthSmallest(*args, **kwargs)\n",
+    "reference": "_reference_kth_smallest = kth_smallest\nclass Solution:\n    def kthSmallest(self, *args, **kwargs):\n        return _reference_kth_smallest(*args, **kwargs)\n",
+    "solution": "def kth_smallest(root: TreeNode, k: int) -> int:\n    stack = []\n    node = root\n    while stack or node:\n        while node:  # go as far left as possible\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        k -= 1\n        if k == 0:\n            return node.val\n        node = node.right\n    return -1\n\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        return kth_smallest(root, k)\n"
+   }
   },
   {
    "slug": "construct-binary-tree-from-preorder-and-inorder",
@@ -3982,7 +5219,31 @@ window.PROBLEMS = {
     "same-tree"
    ],
    "video": "ihj4IQGZ2zc",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "buildTree",
+     "params": [
+      "preorder: List[int]",
+      "inorder: List[int]"
+     ],
+     "returns": "Optional[TreeNode]",
+     "examples": [
+      [
+       "[3,9,20,15,7]",
+       "[9,3,15,20,7]"
+      ],
+      [
+       "[-1]",
+       "[-1]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        \n",
+    "shim": "if 'construct_tree' not in globals():\n    def construct_tree(*args, **kwargs):\n        return Solution().buildTree(*args, **kwargs)\n",
+    "reference": "_reference_construct_tree = construct_tree\nclass Solution:\n    def buildTree(self, *args, **kwargs):\n        return _reference_construct_tree(*args, **kwargs)\n",
+    "solution": "def construct_tree(preorder: list[int], inorder: list[int]) -> TreeNode | None:\n    where = {v: i for i, v in enumerate(inorder)}\n    roots = iter(preorder)  # preorder hands out roots in the order we need them\n\n    def build(lo, hi):  # builds from inorder[lo:hi]\n        if lo >= hi:\n            return None\n        val = next(roots)\n        mid = where[val]\n        node = TreeNode(val)\n        node.left = build(lo, mid)  # left must come first: preorder visits it first\n        node.right = build(mid + 1, hi)\n        return node\n\n    return build(0, len(inorder))\n\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        return construct_tree(preorder, inorder)\n"
+   }
   },
   {
    "slug": "binary-tree-maximum-path-sum",
@@ -4059,7 +5320,28 @@ window.PROBLEMS = {
     "validate-binary-search-tree"
    ],
    "video": "Hr5cWUld4vU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxPathSum",
+     "params": [
+      "root: Optional[TreeNode]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[1,2,3]"
+      ],
+      [
+       "[-10,9,20,null,null,15,7]"
+      ]
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        \n",
+    "shim": "if 'max_path_sum' not in globals():\n    def max_path_sum(*args, **kwargs):\n        return Solution().maxPathSum(*args, **kwargs)\n",
+    "reference": "_reference_max_path_sum = max_path_sum\nclass Solution:\n    def maxPathSum(self, *args, **kwargs):\n        return _reference_max_path_sum(*args, **kwargs)\n",
+    "solution": "def max_path_sum(root: TreeNode) -> int:\n    best = root.val\n\n    def gain(node):  # best sum of a path that starts at node and only goes down\n        nonlocal best\n        if node is None:\n            return 0\n        left = max(gain(node.left), 0)  # drop a side that would hurt\n        right = max(gain(node.right), 0)\n        best = max(best, node.val + left + right)  # path that bends here\n        return node.val + max(left, right)  # a parent can use only one side\n\n    gain(root)\n    return best\n\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        return max_path_sum(root)\n"
+   }
   },
   {
    "slug": "serialize-and-deserialize-binary-tree",
@@ -4136,7 +5418,40 @@ window.PROBLEMS = {
     "same-tree"
    ],
    "video": "u4JAi2JJhI8",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "serialize": "str",
+      "deserialize": "TreeNode"
+     },
+     "examples": [
+      [
+       "[1,2,3,null,null,4,5]"
+      ],
+      [
+       "[]"
+      ]
+     ],
+     "driver": "def drive(ns, args):\n    # LeetCode's judge: deserialize(serialize(root)) must give the same tree back.\n    root = ns['build_tree'](args[0])\n    return ns['Codec']().deserialize(ns['Codec']().serialize(root)) or []\n",
+     "design": "Codec",
+     "methods": {
+      "serialize": [
+       "root: TreeNode"
+      ],
+      "deserialize": [
+       "data: str"
+      ]
+     },
+     "argnames": [
+      "root"
+     ]
+    },
+    "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Codec:\n\n    def serialize(self, root: TreeNode) -> str:\n        \n\n    def deserialize(self, data: str) -> TreeNode:\n        \n",
+    "shim": "\n",
+    "reference": "\n",
+    "solution": "from collections import deque\n\n\nclass Codec:\n    def serialize(self, root: TreeNode | None) -> str:\n        tokens = []\n        queue = deque([root])\n        while queue:\n            node = queue.popleft()\n            if node is None:\n                tokens.append(\"#\")\n            else:\n                tokens.append(str(node.val))\n                queue.append(node.left)\n                queue.append(node.right)\n        return \",\".join(tokens)\n\n    def deserialize(self, data: str) -> TreeNode | None:\n        tokens = data.split(\",\")\n        if tokens[0] == \"#\":\n            return None\n        root = TreeNode(int(tokens[0]))\n        queue = deque([root])\n        i = 1\n        while queue:\n            node = queue.popleft()\n            if tokens[i] != \"#\":\n                node.left = TreeNode(int(tokens[i]))\n                queue.append(node.left)\n            if tokens[i + 1] != \"#\":\n                node.right = TreeNode(int(tokens[i + 1]))\n                queue.append(node.right)\n            i += 2\n        return root\n"
+   }
   },
   {
    "slug": "implement-trie",
@@ -4217,7 +5532,39 @@ window.PROBLEMS = {
     "find-median-from-data-stream"
    ],
    "video": "oobqoCJlHA0",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "insert": "None",
+      "search": "bool",
+      "startsWith": "bool"
+     },
+     "examples": [
+      [
+       "[\"Trie\",\"insert\",\"search\",\"search\",\"startsWith\",\"insert\",\"search\"]",
+       "[[],[\"apple\"],[\"apple\"],[\"app\"],[\"app\"],[\"app\"],[\"app\"]]"
+      ]
+     ],
+     "design": "Trie",
+     "methods": {
+      "__init__": [],
+      "insert": [
+       "word: str"
+      ],
+      "search": [
+       "word: str"
+      ],
+      "startsWith": [
+       "prefix: str"
+      ]
+     }
+    },
+    "starter": "class Trie:\n\n    def __init__(self):\n        \n\n    def insert(self, word: str) -> None:\n        \n\n    def search(self, word: str) -> bool:\n        \n\n    def startsWith(self, prefix: str) -> bool:\n        \n",
+    "shim": "Trie.starts_with = Trie.startsWith\n",
+    "reference": "Trie.startsWith = Trie.starts_with\n",
+    "solution": "class Trie:\n    def __init__(self):\n        self.root = {}  # each node: letter -> child node; \"$\" marks a word end\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[\"$\"] = True\n\n    def _walk(self, text):\n        node = self.root\n        for ch in text:\n            node = node.get(ch)\n            if node is None:\n                return None\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and \"$\" in node\n\n    def starts_with(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None\n\nTrie.startsWith = Trie.starts_with\n"
+   }
   },
   {
    "slug": "design-add-and-search-words",
@@ -4294,7 +5641,35 @@ window.PROBLEMS = {
     "find-median-from-data-stream"
    ],
    "video": "BTf05gs_8iU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "addWord": "None",
+      "search": "bool"
+     },
+     "examples": [
+      [
+       "[\"WordDictionary\",\"addWord\",\"addWord\",\"addWord\",\"search\",\"search\",\"search\",\"search\"]",
+       "[[],[\"bad\"],[\"dad\"],[\"mad\"],[\"pad\"],[\"bad\"],[\".ad\"],[\"b..\"]]"
+      ]
+     ],
+     "design": "WordDictionary",
+     "methods": {
+      "__init__": [],
+      "addWord": [
+       "word: str"
+      ],
+      "search": [
+       "word: str"
+      ]
+     }
+    },
+    "starter": "class WordDictionary:\n\n    def __init__(self):\n        \n\n    def addWord(self, word: str) -> None:\n        \n\n    def search(self, word: str) -> bool:\n        \n",
+    "shim": "WordDictionary.add_word = WordDictionary.addWord\n",
+    "reference": "WordDictionary.addWord = WordDictionary.add_word\n",
+    "solution": "class WordDictionary:\n    def __init__(self):\n        self.root = {}  # letter -> child; \"$\" marks a word end\n\n    def add_word(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[\"$\"] = True\n\n    def search(self, word: str) -> bool:\n        def match(i, node):\n            if i == len(word):\n                return \"$\" in node\n            ch = word[i]\n            if ch == \".\":\n                return any(match(i + 1, child) for key, child in node.items() if key != \"$\")\n            return ch in node and match(i + 1, node[ch])\n\n        return match(0, self.root)\n\nWordDictionary.addWord = WordDictionary.add_word\n"
+   }
   },
   {
    "slug": "word-search-ii",
@@ -4375,7 +5750,32 @@ window.PROBLEMS = {
     "find-median-from-data-stream"
    ],
    "video": "asbcE9mZz_U",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "findWords",
+     "params": [
+      "board: List[List[str]]",
+      "words: List[str]"
+     ],
+     "returns": "List[str]",
+     "examples": [
+      [
+       "[[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]]",
+       "[\"oath\",\"pea\",\"eat\",\"rain\"]"
+      ],
+      [
+       "[[\"a\",\"b\"],[\"c\",\"d\"]]",
+       "[\"abcb\"]"
+      ]
+     ],
+     "order": "any"
+    },
+    "starter": "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        \n",
+    "shim": "if 'find_words' not in globals():\n    def find_words(*args, **kwargs):\n        return Solution().findWords(*args, **kwargs)\n",
+    "reference": "_reference_find_words = find_words\nclass Solution:\n    def findWords(self, *args, **kwargs):\n        return _reference_find_words(*args, **kwargs)\n",
+    "solution": "def find_words(board: list[list[str]], words: list[str]) -> list[str]:\n    if not board or not board[0]:\n        return []\n    root = {}\n    for word in words:\n        node = root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[\"$\"] = word  # store the word itself at its end\n\n    rows, cols = len(board), len(board[0])\n    found = []\n\n    def dfs(r, c, parent):\n        ch = board[r][c]\n        node = parent[ch]\n        word = node.pop(\"$\", None)  # popping stops us from adding it twice\n        if word:\n            found.append(word)\n        board[r][c] = \"#\"  # mark this cell as used on the current path\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] in node:\n                dfs(nr, nc, node)\n        board[r][c] = ch\n        if not node:  # nothing left below this letter, so prune it\n            del parent[ch]\n\n    for r in range(rows):\n        for c in range(cols):\n            if board[r][c] in root:\n                dfs(r, c, root)\n    return found\n\n\nclass Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        return find_words(board, words)\n"
+   }
   },
   {
    "slug": "kth-largest-element-in-an-array",
@@ -4457,7 +5857,31 @@ window.PROBLEMS = {
     "kth-smallest-element-in-a-bst"
    ],
    "video": "XEmy13g1Qxc",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "findKthLargest",
+     "params": [
+      "nums: List[int]",
+      "k: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[3,2,1,5,6,4]",
+       "2"
+      ],
+      [
+       "[3,2,3,1,2,4,5,5,6]",
+       "4"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        \n",
+    "shim": "if 'find_kth_largest' not in globals():\n    def find_kth_largest(*args, **kwargs):\n        return Solution().findKthLargest(*args, **kwargs)\n",
+    "reference": "_reference_find_kth_largest = find_kth_largest\nclass Solution:\n    def findKthLargest(self, *args, **kwargs):\n        return _reference_find_kth_largest(*args, **kwargs)\n",
+    "solution": "import heapq\n\n\ndef find_kth_largest(nums: list[int], k: int) -> int:\n    heap = []  # min-heap holding the k largest numbers so far\n    for n in nums:\n        heapq.heappush(heap, n)\n        if len(heap) > k:\n            heapq.heappop(heap)  # drop the smallest of the k + 1\n    return heap[0]\n\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        return find_kth_largest(nums, k)\n"
+   }
   },
   {
    "slug": "k-closest-points-to-origin",
@@ -4533,7 +5957,32 @@ window.PROBLEMS = {
     "implement-trie"
    ],
    "video": "rI2EBUEMfTk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "kClosest",
+     "params": [
+      "points: List[List[int]]",
+      "k: int"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[[1,3],[-2,2]]",
+       "1"
+      ],
+      [
+       "[[3,3],[5,-1],[-2,4]]",
+       "2"
+      ]
+     ],
+     "order": "any"
+    },
+    "starter": "class Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        \n",
+    "shim": "if 'k_closest' not in globals():\n    def k_closest(*args, **kwargs):\n        return Solution().kClosest(*args, **kwargs)\n",
+    "reference": "_reference_k_closest = k_closest\nclass Solution:\n    def kClosest(self, *args, **kwargs):\n        return _reference_k_closest(*args, **kwargs)\n",
+    "solution": "import heapq\n\n\ndef k_closest(points: list[list[int]], k: int) -> list[list[int]]:\n    heap = []  # max-heap of the k closest: store negative distance\n    for x, y in points:\n        dist = x * x + y * y  # no square root needed to compare\n        if len(heap) < k:\n            heapq.heappush(heap, (-dist, x, y))\n        elif -dist > heap[0][0]:  # closer than the farthest we are keeping\n            heapq.heapreplace(heap, (-dist, x, y))\n    return [[x, y] for _, x, y in heap]\n\n\nclass Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        return k_closest(points, k)\n"
+   }
   },
   {
    "slug": "find-median-from-data-stream",
@@ -4614,7 +6063,33 @@ window.PROBLEMS = {
     "implement-trie"
    ],
    "video": "itmhHWaHupI",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "returns": {
+      "addNum": "None",
+      "findMedian": "float"
+     },
+     "examples": [
+      [
+       "[\"MedianFinder\",\"addNum\",\"addNum\",\"findMedian\",\"addNum\",\"findMedian\"]",
+       "[[],[1],[2],[],[3],[]]"
+      ]
+     ],
+     "design": "MedianFinder",
+     "methods": {
+      "__init__": [],
+      "addNum": [
+       "num: int"
+      ],
+      "findMedian": []
+     }
+    },
+    "starter": "class MedianFinder:\n\n    def __init__(self):\n        \n\n    def addNum(self, num: int) -> None:\n        \n\n    def findMedian(self) -> float:\n        \n",
+    "shim": "MedianFinder.add_num = MedianFinder.addNum\nMedianFinder.find_median = MedianFinder.findMedian\n",
+    "reference": "MedianFinder.addNum = MedianFinder.add_num\nMedianFinder.findMedian = MedianFinder.find_median\n",
+    "solution": "import heapq\n\n\nclass MedianFinder:\n    def __init__(self):\n        self.low = []   # max-heap (stored negated): the smaller half\n        self.high = []  # min-heap: the larger half\n\n    def add_num(self, num: int) -> None:\n        # Send num through low, then move low's largest up to high.\n        biggest_low = -heapq.heappushpop(self.low, -num)\n        heapq.heappush(self.high, biggest_low)\n        # Keep low the same size as high, or one bigger.\n        if len(self.high) > len(self.low):\n            heapq.heappush(self.low, -heapq.heappop(self.high))\n\n    def find_median(self) -> float:\n        if len(self.low) > len(self.high):\n            return float(-self.low[0])\n        return (-self.low[0] + self.high[0]) / 2\n\nMedianFinder.addNum = MedianFinder.add_num\nMedianFinder.findMedian = MedianFinder.find_median\n"
+   }
   },
   {
    "slug": "subsets",
@@ -4694,7 +6169,29 @@ window.PROBLEMS = {
     "generate-parentheses"
    ],
    "video": "REOH22Xwdkk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "subsets",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[1,2,3]"
+      ],
+      [
+       "[0]"
+      ]
+     ],
+     "order": "any-nested"
+    },
+    "starter": "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        \n",
+    "shim": "if 'subsets' not in globals():\n    def subsets(*args, **kwargs):\n        return Solution().subsets(*args, **kwargs)\n",
+    "reference": "_reference_subsets = subsets\nclass Solution:\n    def subsets(self, *args, **kwargs):\n        return _reference_subsets(*args, **kwargs)\n",
+    "solution": "def subsets(nums: list[int]) -> list[list[int]]:\n    result = [[]]\n    for n in nums:\n        # every existing subset, with and without n\n        result += [subset + [n] for subset in result]\n    return result\n\n\nclass Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        return subsets(nums)\n"
+   }
   },
   {
    "slug": "permutations",
@@ -4774,7 +6271,32 @@ window.PROBLEMS = {
     "generate-parentheses"
    ],
    "video": "s7AvT7cGdSo",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "permute",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[1,2,3]"
+      ],
+      [
+       "[0,1]"
+      ],
+      [
+       "[1]"
+      ]
+     ],
+     "order": "any-nested"
+    },
+    "starter": "class Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        \n",
+    "shim": "if 'permute' not in globals():\n    def permute(*args, **kwargs):\n        return Solution().permute(*args, **kwargs)\n",
+    "reference": "_reference_permute = permute\nclass Solution:\n    def permute(self, *args, **kwargs):\n        return _reference_permute(*args, **kwargs)\n",
+    "solution": "def permute(nums: list[int]) -> list[list[int]]:\n    result = []\n    path = []\n    used = [False] * len(nums)\n\n    def build():\n        if len(path) == len(nums):\n            result.append(path[:])  # copy, the path keeps changing\n            return\n        for i, n in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(n)\n            build()\n            path.pop()\n            used[i] = False\n\n    build()\n    return result\n\n\nclass Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        return permute(nums)\n"
+   }
   },
   {
    "slug": "word-search",
@@ -4855,7 +6377,35 @@ window.PROBLEMS = {
     "subsets"
    ],
    "video": "pfiQ_PS1g8E",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "exist",
+     "params": [
+      "board: List[List[str]]",
+      "word: str"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]",
+       "\"ABCCED\""
+      ],
+      [
+       "[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]",
+       "\"SEE\""
+      ],
+      [
+       "[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]",
+       "\"ABCB\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        \n",
+    "shim": "if 'exist' not in globals():\n    def exist(*args, **kwargs):\n        return Solution().exist(*args, **kwargs)\n",
+    "reference": "_reference_exist = exist\nclass Solution:\n    def exist(self, *args, **kwargs):\n        return _reference_exist(*args, **kwargs)\n",
+    "solution": "def exist(board: list[list[str]], word: str) -> bool:\n    rows, cols = len(board), len(board[0]) if board else 0\n    if not word:\n        return True\n\n    def dfs(r, c, k):\n        if board[r][c] != word[k]:\n            return False\n        if k == len(word) - 1:\n            return True\n        saved = board[r][c]\n        board[r][c] = \"#\"  # mark as used on this path\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and dfs(nr, nc, k + 1):\n                board[r][c] = saved\n                return True\n        board[r][c] = saved  # put it back for other paths\n        return False\n\n    return any(dfs(r, c, 0) for r in range(rows) for c in range(cols))\n\n\nclass Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        return exist(board, word)\n"
+   }
   },
   {
    "slug": "number-of-islands",
@@ -4942,7 +6492,28 @@ window.PROBLEMS = {
     "number-of-connected-components"
    ],
    "video": "pV2kpPD66nE",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "numIslands",
+     "params": [
+      "grid: List[List[str]]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[[\"1\",\"1\",\"1\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"1\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"0\",\"0\"]]"
+      ],
+      [
+       "[[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        \n",
+    "shim": "if 'num_islands' not in globals():\n    def num_islands(*args, **kwargs):\n        return Solution().numIslands(*args, **kwargs)\n",
+    "reference": "_reference_num_islands = num_islands\nclass Solution:\n    def numIslands(self, *args, **kwargs):\n        return _reference_num_islands(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef num_islands(grid: list[list[str]]) -> int:\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    seen = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != \"1\" or seen[r][c]:\n                continue\n            count += 1\n            seen[r][c] = True\n            queue = deque([(r, c)])\n            while queue:\n                x, y = queue.popleft()\n                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):\n                    if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == \"1\" and not seen[nx][ny]:\n                        seen[nx][ny] = True\n                        queue.append((nx, ny))\n    return count\n\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        return num_islands(grid)\n"
+   }
   },
   {
    "slug": "clone-graph",
@@ -5019,7 +6590,36 @@ window.PROBLEMS = {
     "graph-valid-tree"
    ],
    "video": "mQeF6bN8hMk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "cloneGraph",
+     "params": [
+      "node: Optional['Node']"
+     ],
+     "returns": "Optional['Node']",
+     "examples": [
+      [
+       "[[2,4],[1,3],[2,4],[1,3]]"
+      ],
+      [
+       "[[]]"
+      ],
+      [
+       "[]"
+      ]
+     ],
+     "driver": "def drive(ns, args):\n    adj = args[0]\n    Node = ns['Node']\n    nodes = [Node(i + 1) for i in range(len(adj))]\n    for i, nbs in enumerate(adj):\n        nodes[i].neighbors = [nodes[j - 1] for j in nbs]\n    copy = ns['Solution']().cloneGraph(nodes[0] if nodes else None)\n    if copy is None:\n        return []\n    seen, order = {copy.val: copy}, [copy]\n    for n in order:\n        if any(n is o for o in nodes):\n            raise ValueError('returned an original node, not a copy')\n        for m in n.neighbors:\n            if m.val not in seen:\n                seen[m.val] = m\n                order.append(m)\n    return [[m.val for m in seen[v].neighbors] for v in sorted(seen)]\n",
+     "prelude": "class Node:\n    def __init__(self, val=0, neighbors=None):\n        self.val = val\n        self.neighbors = neighbors if neighbors is not None else []\n",
+     "argnames": [
+      "adjList"
+     ]
+    },
+    "starter": "# Definition for a Node.\n# class Node:\n#     def __init__(self, val = 0, neighbors = None):\n#         self.val = val\n#         self.neighbors = neighbors if neighbors is not None else []\n\nclass Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        \n",
+    "shim": "if 'clone_graph' not in globals():\n    def clone_graph(*args, **kwargs):\n        return Solution().cloneGraph(*args, **kwargs)\n",
+    "reference": "_reference_clone_graph = clone_graph\nclass Solution:\n    def cloneGraph(self, *args, **kwargs):\n        return _reference_clone_graph(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\nclass Node:\n    def __init__(self, val=0, neighbors=None):\n        self.val = val\n        self.neighbors = neighbors if neighbors is not None else []\n\n\ndef clone_graph(node: \"Node | None\") -> \"Node | None\":\n    if node is None:\n        return None\n    copies = {node: Node(node.val)}  # original -> copy\n    queue = deque([node])\n    while queue:\n        cur = queue.popleft()\n        for nb in cur.neighbors:\n            if nb not in copies:\n                copies[nb] = Node(nb.val)\n                queue.append(nb)\n            copies[cur].neighbors.append(copies[nb])\n    return copies[node]\n\n\nclass Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        return clone_graph(node)\n"
+   }
   },
   {
    "slug": "pacific-atlantic-water-flow",
@@ -5100,7 +6700,29 @@ window.PROBLEMS = {
     "word-search"
    ],
    "video": "s-VkcjHqkGI",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "pacificAtlantic",
+     "params": [
+      "heights: List[List[int]]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]"
+      ],
+      [
+       "[[1]]"
+      ]
+     ],
+     "order": "any"
+    },
+    "starter": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        \n",
+    "shim": "if 'pacific_atlantic' not in globals():\n    def pacific_atlantic(*args, **kwargs):\n        return Solution().pacificAtlantic(*args, **kwargs)\n",
+    "reference": "_reference_pacific_atlantic = pacific_atlantic\nclass Solution:\n    def pacificAtlantic(self, *args, **kwargs):\n        return _reference_pacific_atlantic(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:\n    if not heights or not heights[0]:\n        return []\n    rows, cols = len(heights), len(heights[0])\n\n    def reach(starts):\n        seen = set(starts)\n        queue = deque(starts)\n        while queue:\n            r, c = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if (0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen\n                        and heights[nr][nc] >= heights[r][c]):  # going uphill\n                    seen.add((nr, nc))\n                    queue.append((nr, nc))\n        return seen\n\n    pacific = reach([(0, c) for c in range(cols)] + [(r, 0) for r in range(1, rows)])\n    atlantic = reach([(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows - 1)])\n    return [[r, c] for r, c in pacific & atlantic]\n\n\nclass Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        return pacific_atlantic(heights)\n"
+   }
   },
   {
    "slug": "rotting-oranges",
@@ -5180,7 +6802,31 @@ window.PROBLEMS = {
     "course-schedule"
    ],
    "video": "y704fEOx0s0",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "orangesRotting",
+     "params": [
+      "grid: List[List[int]]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[[2,1,1],[1,1,0],[0,1,1]]"
+      ],
+      [
+       "[[2,1,1],[0,1,1],[1,0,1]]"
+      ],
+      [
+       "[[0,2]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        \n",
+    "shim": "if 'oranges_rotting' not in globals():\n    def oranges_rotting(*args, **kwargs):\n        return Solution().orangesRotting(*args, **kwargs)\n",
+    "reference": "_reference_oranges_rotting = oranges_rotting\nclass Solution:\n    def orangesRotting(self, *args, **kwargs):\n        return _reference_oranges_rotting(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef oranges_rotting(grid: list[list[int]]) -> int:\n    rows, cols = len(grid), len(grid[0]) if grid else 0\n    cells = [row[:] for row in grid]  # don't change the caller's grid\n    queue = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if cells[r][c] == 2:\n                queue.append((r, c))\n            elif cells[r][c] == 1:\n                fresh += 1\n    minutes = 0\n    while queue and fresh:\n        for _ in range(len(queue)):  # one minute\n            r, c = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < rows and 0 <= nc < cols and cells[nr][nc] == 1:\n                    cells[nr][nc] = 2\n                    fresh -= 1\n                    queue.append((nr, nc))\n        minutes += 1\n    return -1 if fresh else minutes\n\n\nclass Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        return oranges_rotting(grid)\n"
+   }
   },
   {
    "slug": "course-schedule",
@@ -5261,7 +6907,31 @@ window.PROBLEMS = {
     "number-of-connected-components"
    ],
    "video": "EgI5nU9etnU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "canFinish",
+     "params": [
+      "numCourses: int",
+      "prerequisites: List[List[int]]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "2",
+       "[[1,0]]"
+      ],
+      [
+       "2",
+       "[[1,0],[0,1]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        \n",
+    "shim": "if 'can_finish' not in globals():\n    def can_finish(*args, **kwargs):\n        return Solution().canFinish(*args, **kwargs)\n",
+    "reference": "_reference_can_finish = can_finish\nclass Solution:\n    def canFinish(self, *args, **kwargs):\n        return _reference_can_finish(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool:\n    after = [[] for _ in range(num_courses)]  # after[b] = courses unlocked by b\n    waiting = [0] * num_courses  # unmet prerequisites per course\n    for a, b in prerequisites:\n        after[b].append(a)\n        waiting[a] += 1\n    queue = deque(i for i in range(num_courses) if waiting[i] == 0)\n    done = 0\n    while queue:\n        course = queue.popleft()\n        done += 1\n        for nxt in after[course]:\n            waiting[nxt] -= 1\n            if waiting[nxt] == 0:\n                queue.append(nxt)\n    return done == num_courses\n\n\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        return can_finish(numCourses, prerequisites)\n"
+   }
   },
   {
    "slug": "graph-valid-tree",
@@ -5342,7 +7012,31 @@ window.PROBLEMS = {
     "number-of-islands"
    ],
    "video": "bXsUuownnoQ",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "validTree",
+     "params": [
+      "n: int",
+      "edges: List[List[int]]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "5",
+       "[[0,1],[0,2],[0,3],[1,4]]"
+      ],
+      [
+       "5",
+       "[[0,1],[1,2],[2,3],[1,3],[1,4]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        \n",
+    "shim": "if 'valid_tree' not in globals():\n    def valid_tree(*args, **kwargs):\n        return Solution().validTree(*args, **kwargs)\n",
+    "reference": "_reference_valid_tree = valid_tree\nclass Solution:\n    def validTree(self, *args, **kwargs):\n        return _reference_valid_tree(*args, **kwargs)\n",
+    "solution": "def valid_tree(n: int, edges: list[list[int]]) -> bool:\n    if len(edges) != n - 1:\n        return False\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]  # path halving\n            x = parent[x]\n        return x\n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False  # already connected, so this edge closes a cycle\n        parent[ra] = rb\n    return True\n\n\nclass Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        return valid_tree(n, edges)\n"
+   }
   },
   {
    "slug": "number-of-connected-components",
@@ -5423,7 +7117,31 @@ window.PROBLEMS = {
     "course-schedule"
    ],
    "video": "8f1XPm4WOUc",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "countComponents",
+     "params": [
+      "n: int",
+      "edges: List[List[int]]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "5",
+       "[[0,1],[1,2],[3,4]]"
+      ],
+      [
+       "5",
+       "[[0,1],[1,2],[2,3],[3,4]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        \n",
+    "shim": "if 'count_components' not in globals():\n    def count_components(*args, **kwargs):\n        return Solution().countComponents(*args, **kwargs)\n",
+    "reference": "_reference_count_components = count_components\nclass Solution:\n    def countComponents(self, *args, **kwargs):\n        return _reference_count_components(*args, **kwargs)\n",
+    "solution": "def count_components(n: int, edges: list[list[int]]) -> int:\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]  # path halving\n            x = parent[x]\n        return x\n\n    groups = n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[ra] = rb\n            groups -= 1\n    return groups\n\n\nclass Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        return count_components(n, edges)\n"
+   }
   },
   {
    "slug": "network-delay-time",
@@ -5503,7 +7221,39 @@ window.PROBLEMS = {
     "alien-dictionary"
    ],
    "video": "EaphyqKU4PQ",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "networkDelayTime",
+     "params": [
+      "times: List[List[int]]",
+      "n: int",
+      "k: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[[2,1,1],[2,3,1],[3,4,1]]",
+       "4",
+       "2"
+      ],
+      [
+       "[[1,2,1]]",
+       "2",
+       "1"
+      ],
+      [
+       "[[1,2,1]]",
+       "2",
+       "2"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        \n",
+    "shim": "if 'network_delay_time' not in globals():\n    def network_delay_time(*args, **kwargs):\n        return Solution().networkDelayTime(*args, **kwargs)\n",
+    "reference": "_reference_network_delay_time = network_delay_time\nclass Solution:\n    def networkDelayTime(self, *args, **kwargs):\n        return _reference_network_delay_time(*args, **kwargs)\n",
+    "solution": "import heapq\n\n\ndef network_delay_time(times: list[list[int]], n: int, k: int) -> int:\n    graph = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times:\n        graph[u].append((v, w))\n    best = {}  # node -> shortest time, filled in as nodes are settled\n    heap = [(0, k)]\n    while heap:\n        t, node = heapq.heappop(heap)\n        if node in best:\n            continue  # a shorter route already settled it\n        best[node] = t\n        for nxt, w in graph[node]:\n            if nxt not in best:\n                heapq.heappush(heap, (t + w, nxt))\n    return max(best.values()) if len(best) == n else -1\n\n\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        return network_delay_time(times, n, k)\n"
+   }
   },
   {
    "slug": "alien-dictionary",
@@ -5584,7 +7334,32 @@ window.PROBLEMS = {
     "graph-valid-tree"
    ],
    "video": "6kTZYvNNyps",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "alienOrder",
+     "params": [
+      "words: List[str]"
+     ],
+     "returns": "str",
+     "examples": [
+      [
+       "[\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]"
+      ],
+      [
+       "[\"z\",\"x\"]"
+      ],
+      [
+       "[\"z\",\"x\",\"z\"]"
+      ]
+     ],
+     "accept": "def accept(args, got, want):\n    # Any order that fits the words is right; an impossible list must give \"\".\n    words = args[0]\n    if want == '' or not isinstance(got, str):\n        return got == want\n    if sorted(got) != sorted(set(''.join(words))):\n        return False\n    rank = {c: i for i, c in enumerate(got)}\n    for a, b in zip(words, words[1:]):\n        for x, y in zip(a, b):\n            if x != y:\n                if rank[x] > rank[y]:\n                    return False\n                break\n    return True\n"
+    },
+    "starter": "class Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        \n",
+    "shim": "if 'alien_order' not in globals():\n    def alien_order(*args, **kwargs):\n        return Solution().alienOrder(*args, **kwargs)\n",
+    "reference": "_reference_alien_order = alien_order\nclass Solution:\n    def alienOrder(self, *args, **kwargs):\n        return _reference_alien_order(*args, **kwargs)\n",
+    "solution": "from collections import deque\n\n\ndef alien_order(words: list[str]) -> str:\n    after = {c: set() for w in words for c in w}  # letter -> letters that must come later\n    waiting = {c: 0 for c in after}  # number of letters that must come before\n    for a, b in zip(words, words[1:]):\n        for x, y in zip(a, b):\n            if x != y:\n                if y not in after[x]:\n                    after[x].add(y)\n                    waiting[y] += 1\n                break\n        else:\n            if len(a) > len(b):\n                return \"\"  # a longer word can't come before its own prefix\n    queue = deque(c for c in waiting if waiting[c] == 0)\n    order = []\n    while queue:\n        c = queue.popleft()\n        order.append(c)\n        for nxt in after[c]:\n            waiting[nxt] -= 1\n            if waiting[nxt] == 0:\n                queue.append(nxt)\n    return \"\".join(order) if len(order) == len(after) else \"\"\n\n\nclass Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        return alien_order(words)\n"
+   }
   },
   {
    "slug": "climbing-stairs",
@@ -5671,7 +7446,28 @@ window.PROBLEMS = {
     "decode-ways"
    ],
    "video": "Y0lT9Fck7qI",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "climbStairs",
+     "params": [
+      "n: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "2"
+      ],
+      [
+       "3"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        \n",
+    "shim": "if 'climb_stairs' not in globals():\n    def climb_stairs(*args, **kwargs):\n        return Solution().climbStairs(*args, **kwargs)\n",
+    "reference": "_reference_climb_stairs = climb_stairs\nclass Solution:\n    def climbStairs(self, *args, **kwargs):\n        return _reference_climb_stairs(*args, **kwargs)\n",
+    "solution": "def climb_stairs(n: int) -> int:\n    prev, cur = 1, 1  # ways to reach step 0 and step 1\n    for _ in range(n - 1):\n        prev, cur = cur, prev + cur\n    return cur\n\n\nclass Solution:\n    def climbStairs(self, n: int) -> int:\n        return climb_stairs(n)\n"
+   }
   },
   {
    "slug": "house-robber",
@@ -5758,7 +7554,28 @@ window.PROBLEMS = {
     "maximum-subarray"
    ],
    "video": "73r3KWiEvyk",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "rob",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[1,2,3,1]"
+      ],
+      [
+       "[2,7,9,3,1]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'rob' not in globals():\n    def rob(*args, **kwargs):\n        return Solution().rob(*args, **kwargs)\n",
+    "reference": "_reference_rob = rob\nclass Solution:\n    def rob(self, *args, **kwargs):\n        return _reference_rob(*args, **kwargs)\n",
+    "solution": "def rob(nums: list[int]) -> int:\n    skip, take = 0, 0  # best total up to the house before, and up to this house\n    for money in nums:\n        skip, take = take, max(take, skip + money)\n    return take\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        return rob(nums)\n"
+   }
   },
   {
    "slug": "house-robber-ii",
@@ -5835,7 +7652,31 @@ window.PROBLEMS = {
     "maximum-subarray"
    ],
    "video": "rWAJCfYYOvM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "rob",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[2,3,2]"
+      ],
+      [
+       "[1,2,3,1]"
+      ],
+      [
+       "[1,2,3]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'rob_circle' not in globals():\n    def rob_circle(*args, **kwargs):\n        return Solution().rob(*args, **kwargs)\n",
+    "reference": "_reference_rob_circle = rob_circle\nclass Solution:\n    def rob(self, *args, **kwargs):\n        return _reference_rob_circle(*args, **kwargs)\n",
+    "solution": "def rob_circle(nums: list[int]) -> int:\n    if len(nums) == 1:\n        return nums[0]\n\n    def line(houses):\n        skip, take = 0, 0\n        for money in houses:\n            skip, take = take, max(take, skip + money)\n        return take\n\n    return max(line(nums[:-1]), line(nums[1:]))\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        return rob_circle(nums)\n"
+   }
   },
   {
    "slug": "longest-palindromic-substring",
@@ -5922,7 +7763,32 @@ window.PROBLEMS = {
     "longest-common-subsequence"
    ],
    "video": "XYQecbcd6_c",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "longestPalindrome",
+     "params": [
+      "s: str"
+     ],
+     "returns": "str",
+     "examples": [
+      [
+       "\"babad\""
+      ],
+      [
+       "\"cbbd\""
+      ]
+     ],
+     "argnames": [
+      "s"
+     ],
+     "accept": "def accept(args, got, want):\n    # Any longest palindrome is right: for babad, both bab and aba.\n    s = args[0]\n    return isinstance(got, str) and len(got) == len(want) and got == got[::-1] and got in s\n"
+    },
+    "starter": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        \n",
+    "shim": "if 'longest_palindrome' not in globals():\n    def longest_palindrome(*args, **kwargs):\n        return Solution().longestPalindrome(*args, **kwargs)\n",
+    "reference": "_reference_longest_palindrome = longest_palindrome\nclass Solution:\n    def longestPalindrome(self, *args, **kwargs):\n        return _reference_longest_palindrome(*args, **kwargs)\n",
+    "solution": "def longest_palindrome(s: str) -> str:\n    best_lo, best_hi = 0, 0  # inclusive bounds of the best so far\n\n    def grow(lo, hi):\n        while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n            lo -= 1\n            hi += 1\n        return lo + 1, hi - 1\n\n    for centre in range(len(s)):\n        for lo, hi in (grow(centre, centre), grow(centre, centre + 1)):\n            if hi - lo > best_hi - best_lo:\n                best_lo, best_hi = lo, hi\n    return s[best_lo:best_hi + 1]\n\n\nclass Solution:\n    def longestPalindrome(self, s: str) -> str:\n        return longest_palindrome(s)\n"
+   }
   },
   {
    "slug": "palindromic-substrings",
@@ -6005,7 +7871,28 @@ window.PROBLEMS = {
     "decode-ways"
    ],
    "video": "4RACzI5-du8",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "countSubstrings",
+     "params": [
+      "s: str"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "\"abc\""
+      ],
+      [
+       "\"aaa\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        \n",
+    "shim": "if 'count_substrings' not in globals():\n    def count_substrings(*args, **kwargs):\n        return Solution().countSubstrings(*args, **kwargs)\n",
+    "reference": "_reference_count_substrings = count_substrings\nclass Solution:\n    def countSubstrings(self, *args, **kwargs):\n        return _reference_count_substrings(*args, **kwargs)\n",
+    "solution": "def count_substrings(s: str) -> int:\n    count = 0\n    for centre in range(len(s)):\n        for lo, hi in ((centre, centre), (centre, centre + 1)):  # odd, then even\n            while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n                count += 1\n                lo -= 1\n                hi += 1\n    return count\n\n\nclass Solution:\n    def countSubstrings(self, s: str) -> int:\n        return count_substrings(s)\n"
+   }
   },
   {
    "slug": "decode-ways",
@@ -6092,7 +7979,31 @@ window.PROBLEMS = {
     "house-robber"
    ],
    "video": "6aEyTjOwlJU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "numDecodings",
+     "params": [
+      "s: str"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "\"12\""
+      ],
+      [
+       "\"226\""
+      ],
+      [
+       "\"06\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        \n",
+    "shim": "if 'num_decodings' not in globals():\n    def num_decodings(*args, **kwargs):\n        return Solution().numDecodings(*args, **kwargs)\n",
+    "reference": "_reference_num_decodings = num_decodings\nclass Solution:\n    def numDecodings(self, *args, **kwargs):\n        return _reference_num_decodings(*args, **kwargs)\n",
+    "solution": "def num_decodings(s: str) -> int:\n    prev, cur = 0, 1  # ways for the prefix two back, and one back (starts at the empty prefix)\n    for i, ch in enumerate(s):\n        nxt = cur if ch != \"0\" else 0\n        if i > 0 and 10 <= int(s[i - 1:i + 1]) <= 26:\n            nxt += prev\n        prev, cur = cur, nxt\n    return cur\n\n\nclass Solution:\n    def numDecodings(self, s: str) -> int:\n        return num_decodings(s)\n"
+   }
   },
   {
    "slug": "coin-change",
@@ -6173,7 +8084,35 @@ window.PROBLEMS = {
     "partition-equal-subset-sum"
    ],
    "video": "H9bfqozjoqs",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "coinChange",
+     "params": [
+      "coins: List[int]",
+      "amount: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[1,2,5]",
+       "11"
+      ],
+      [
+       "[2]",
+       "3"
+      ],
+      [
+       "[1]",
+       "0"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        \n",
+    "shim": "if 'coin_change' not in globals():\n    def coin_change(*args, **kwargs):\n        return Solution().coinChange(*args, **kwargs)\n",
+    "reference": "_reference_coin_change = coin_change\nclass Solution:\n    def coinChange(self, *args, **kwargs):\n        return _reference_coin_change(*args, **kwargs)\n",
+    "solution": "def coin_change(coins: list[int], amount: int) -> int:\n    INF = amount + 1  # more coins than could ever be needed\n    fewest = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and fewest[a - c] + 1 < fewest[a]:\n                fewest[a] = fewest[a - c] + 1\n    return fewest[amount] if fewest[amount] != INF else -1\n\n\nclass Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        return coin_change(coins, amount)\n"
+   }
   },
   {
    "slug": "maximum-product-subarray",
@@ -6250,7 +8189,28 @@ window.PROBLEMS = {
     "longest-increasing-subsequence"
    ],
    "video": "lXVy6YWFcRM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxProduct",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[2,3,-2,4]"
+      ],
+      [
+       "[-2,0,-1]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'max_product' not in globals():\n    def max_product(*args, **kwargs):\n        return Solution().maxProduct(*args, **kwargs)\n",
+    "reference": "_reference_max_product = max_product\nclass Solution:\n    def maxProduct(self, *args, **kwargs):\n        return _reference_max_product(*args, **kwargs)\n",
+    "solution": "def max_product(nums: list[int]) -> int:\n    hi = lo = best = nums[0]\n    for x in nums[1:]:\n        # A negative x swaps which running product is biggest, so test all three.\n        candidates = (x, hi * x, lo * x)\n        hi, lo = max(candidates), min(candidates)\n        best = max(best, hi)\n    return best\n\n\nclass Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        return max_product(nums)\n"
+   }
   },
   {
    "slug": "word-break",
@@ -6331,7 +8291,35 @@ window.PROBLEMS = {
     "longest-increasing-subsequence"
    ],
    "video": "Sx9NNgInc3A",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "wordBreak",
+     "params": [
+      "s: str",
+      "wordDict: List[str]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "\"leetcode\"",
+       "[\"leet\",\"code\"]"
+      ],
+      [
+       "\"applepenapple\"",
+       "[\"apple\",\"pen\"]"
+      ],
+      [
+       "\"catsandog\"",
+       "[\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        \n",
+    "shim": "if 'word_break' not in globals():\n    def word_break(*args, **kwargs):\n        return Solution().wordBreak(*args, **kwargs)\n",
+    "reference": "_reference_word_break = word_break\nclass Solution:\n    def wordBreak(self, *args, **kwargs):\n        return _reference_word_break(*args, **kwargs)\n",
+    "solution": "def word_break(s: str, words: list[str]) -> bool:\n    vocab = set(words)\n    longest = max(map(len, vocab), default=0)\n    ok = [True] + [False] * len(s)  # ok[i]: first i characters can be split\n    for i in range(1, len(s) + 1):\n        for j in range(max(0, i - longest), i):\n            if ok[j] and s[j:i] in vocab:\n                ok[i] = True\n                break\n    return ok[len(s)]\n\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        return word_break(s, wordDict)\n"
+   }
   },
   {
    "slug": "longest-increasing-subsequence",
@@ -6418,7 +8406,31 @@ window.PROBLEMS = {
     "house-robber"
    ],
    "video": "cjWnW0hdF1Y",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "lengthOfLIS",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[10,9,2,5,3,7,101,18]"
+      ],
+      [
+       "[0,1,0,3,2,3]"
+      ],
+      [
+       "[7,7,7,7,7,7,7]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'length_of_lis' not in globals():\n    def length_of_lis(*args, **kwargs):\n        return Solution().lengthOfLIS(*args, **kwargs)\n",
+    "reference": "_reference_length_of_lis = length_of_lis\nclass Solution:\n    def lengthOfLIS(self, *args, **kwargs):\n        return _reference_length_of_lis(*args, **kwargs)\n",
+    "solution": "from bisect import bisect_left\n\n\ndef length_of_lis(nums: list[int]) -> int:\n    tails = []  # tails[k]: smallest last value of an increasing subsequence of length k + 1\n    for x in nums:\n        k = bisect_left(tails, x)  # first tail >= x, so equal values don't extend\n        if k == len(tails):\n            tails.append(x)\n        else:\n            tails[k] = x\n    return len(tails)\n\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        return length_of_lis(nums)\n"
+   }
   },
   {
    "slug": "partition-equal-subset-sum",
@@ -6504,7 +8516,28 @@ window.PROBLEMS = {
     "house-robber"
    ],
    "video": "IsvocB5BJhw",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "canPartition",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[1,5,11,5]"
+      ],
+      [
+       "[1,2,3,5]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        \n",
+    "shim": "if 'can_partition' not in globals():\n    def can_partition(*args, **kwargs):\n        return Solution().canPartition(*args, **kwargs)\n",
+    "reference": "_reference_can_partition = can_partition\nclass Solution:\n    def canPartition(self, *args, **kwargs):\n        return _reference_can_partition(*args, **kwargs)\n",
+    "solution": "def can_partition(nums: list[int]) -> bool:\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    reach = 1  # bit s is set when some subset sums to s; sum 0 is always possible\n    for x in nums:\n        reach |= reach << x\n    return bool((reach >> target) & 1)\n\n\nclass Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        return can_partition(nums)\n"
+   }
   },
   {
    "slug": "combination-sum-iv",
@@ -6584,7 +8617,31 @@ window.PROBLEMS = {
     "partition-equal-subset-sum"
    ],
    "video": "dw2nMCxG0ik",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "combinationSum4",
+     "params": [
+      "nums: List[int]",
+      "target: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[1,2,3]",
+       "4"
+      ],
+      [
+       "[9]",
+       "3"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        \n",
+    "shim": "if 'combination_sum4' not in globals():\n    def combination_sum4(*args, **kwargs):\n        return Solution().combinationSum4(*args, **kwargs)\n",
+    "reference": "_reference_combination_sum4 = combination_sum4\nclass Solution:\n    def combinationSum4(self, *args, **kwargs):\n        return _reference_combination_sum4(*args, **kwargs)\n",
+    "solution": "def combination_sum4(nums: list[int], target: int) -> int:\n    ways = [1] + [0] * target  # ways[t]: ordered sequences summing to t\n    for t in range(1, target + 1):\n        for x in nums:\n            if x <= t:\n                ways[t] += ways[t - x]\n    return ways[target]\n\n\nclass Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        return combination_sum4(nums, target)\n"
+   }
   },
   {
    "slug": "unique-paths",
@@ -6671,7 +8728,31 @@ window.PROBLEMS = {
     "edit-distance"
    ],
    "video": "IlEsdxuD4lY",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "uniquePaths",
+     "params": [
+      "m: int",
+      "n: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "3",
+       "7"
+      ],
+      [
+       "3",
+       "2"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        \n",
+    "shim": "if 'unique_paths' not in globals():\n    def unique_paths(*args, **kwargs):\n        return Solution().uniquePaths(*args, **kwargs)\n",
+    "reference": "_reference_unique_paths = unique_paths\nclass Solution:\n    def uniquePaths(self, *args, **kwargs):\n        return _reference_unique_paths(*args, **kwargs)\n",
+    "solution": "def unique_paths(m: int, n: int) -> int:\n    row = [1] * n  # the first row: one way to reach each cell\n    for _ in range(m - 1):\n        for c in range(1, n):\n            row[c] += row[c - 1]  # old row[c] is \"from above\", row[c-1] is \"from the left\"\n    return row[-1]\n\n\nclass Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        return unique_paths(m, n)\n"
+   }
   },
   {
    "slug": "longest-common-subsequence",
@@ -6758,7 +8839,35 @@ window.PROBLEMS = {
     "unique-paths"
    ],
    "video": "Ua0GhsJSlWM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "longestCommonSubsequence",
+     "params": [
+      "text1: str",
+      "text2: str"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "\"abcde\"",
+       "\"ace\""
+      ],
+      [
+       "\"abc\"",
+       "\"abc\""
+      ],
+      [
+       "\"abc\"",
+       "\"def\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        \n",
+    "shim": "if 'longest_common_subsequence' not in globals():\n    def longest_common_subsequence(*args, **kwargs):\n        return Solution().longestCommonSubsequence(*args, **kwargs)\n",
+    "reference": "_reference_longest_common_subsequence = longest_common_subsequence\nclass Solution:\n    def longestCommonSubsequence(self, *args, **kwargs):\n        return _reference_longest_common_subsequence(*args, **kwargs)\n",
+    "solution": "def longest_common_subsequence(a: str, b: str) -> int:\n    prev = [0] * (len(b) + 1)  # row for the first i-1 characters of a\n    for x in a:\n        cur = [0]\n        for j, y in enumerate(b, start=1):\n            if x == y:\n                cur.append(prev[j - 1] + 1)\n            else:\n                cur.append(max(prev[j], cur[j - 1]))\n        prev = cur\n    return prev[-1]\n\n\nclass Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        return longest_common_subsequence(text1, text2)\n"
+   }
   },
   {
    "slug": "edit-distance",
@@ -6844,7 +8953,31 @@ window.PROBLEMS = {
     "word-break"
    ],
    "video": "XYi2-LPrwm4",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "minDistance",
+     "params": [
+      "word1: str",
+      "word2: str"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "\"horse\"",
+       "\"ros\""
+      ],
+      [
+       "\"intention\"",
+       "\"execution\""
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        \n",
+    "shim": "if 'min_distance' not in globals():\n    def min_distance(*args, **kwargs):\n        return Solution().minDistance(*args, **kwargs)\n",
+    "reference": "_reference_min_distance = min_distance\nclass Solution:\n    def minDistance(self, *args, **kwargs):\n        return _reference_min_distance(*args, **kwargs)\n",
+    "solution": "def min_distance(a: str, b: str) -> int:\n    prev = list(range(len(b) + 1))  # turning \"\" into b[:j] takes j inserts\n    for i, x in enumerate(a, start=1):\n        cur = [i]  # turning a[:i] into \"\" takes i deletes\n        for j, y in enumerate(b, start=1):\n            if x == y:\n                cur.append(prev[j - 1])\n            else:\n                cur.append(1 + min(prev[j], cur[j - 1], prev[j - 1]))\n        prev = cur\n    return prev[-1]\n\n\nclass Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        return min_distance(word1, word2)\n"
+   }
   },
   {
    "slug": "maximum-subarray",
@@ -6925,7 +9058,31 @@ window.PROBLEMS = {
     "jump-game"
    ],
    "video": "5WZl3MMT0Eg",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "maxSubArray",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[-2,1,-3,4,-1,2,1,-5,4]"
+      ],
+      [
+       "[1]"
+      ],
+      [
+       "[5,4,-1,7,8]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'max_sub_array' not in globals():\n    def max_sub_array(*args, **kwargs):\n        return Solution().maxSubArray(*args, **kwargs)\n",
+    "reference": "_reference_max_sub_array = max_sub_array\nclass Solution:\n    def maxSubArray(self, *args, **kwargs):\n        return _reference_max_sub_array(*args, **kwargs)\n",
+    "solution": "def max_sub_array(nums: list[int]) -> int:\n    best_here = best = nums[0]\n    for x in nums[1:]:\n        best_here = max(x, best_here + x)  # extend the run, or start over at x\n        best = max(best, best_here)\n    return best\n\n\nclass Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        return max_sub_array(nums)\n"
+   }
   },
   {
    "slug": "jump-game",
@@ -7012,7 +9169,28 @@ window.PROBLEMS = {
     "house-robber"
    ],
    "video": "Yan0cv2cLy8",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "canJump",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[2,3,1,1,4]"
+      ],
+      [
+       "[3,2,1,0,4]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        \n",
+    "shim": "if 'can_jump' not in globals():\n    def can_jump(*args, **kwargs):\n        return Solution().canJump(*args, **kwargs)\n",
+    "reference": "_reference_can_jump = can_jump\nclass Solution:\n    def canJump(self, *args, **kwargs):\n        return _reference_can_jump(*args, **kwargs)\n",
+    "solution": "def can_jump(nums: list[int]) -> bool:\n    reach = 0  # farthest index we can get to so far\n    for i, step in enumerate(nums):\n        if i > reach:\n            return False  # an earlier gap we couldn't cross\n        reach = max(reach, i + step)\n    return True\n\n\nclass Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        return can_jump(nums)\n"
+   }
   },
   {
    "slug": "meeting-rooms",
@@ -7089,7 +9267,28 @@ window.PROBLEMS = {
     "non-overlapping-intervals"
    ],
    "video": "PaJxqZVPhbg",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "canAttendMeetings",
+     "params": [
+      "intervals: List[List[int]]"
+     ],
+     "returns": "bool",
+     "examples": [
+      [
+       "[[0,30],[5,10],[15,20]]"
+      ],
+      [
+       "[[7,10],[2,4]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        \n",
+    "shim": "if 'can_attend_meetings' not in globals():\n    def can_attend_meetings(*args, **kwargs):\n        return Solution().canAttendMeetings(*args, **kwargs)\n",
+    "reference": "_reference_can_attend_meetings = can_attend_meetings\nclass Solution:\n    def canAttendMeetings(self, *args, **kwargs):\n        return _reference_can_attend_meetings(*args, **kwargs)\n",
+    "solution": "def can_attend_meetings(intervals: list[list[int]]) -> bool:\n    ordered = sorted(intervals)\n    for prev, cur in zip(ordered, ordered[1:]):\n        if cur[0] < prev[1]:  # starts before the last one ended\n            return False\n    return True\n\n\nclass Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        return can_attend_meetings(intervals)\n"
+   }
   },
   {
    "slug": "insert-interval",
@@ -7170,7 +9369,31 @@ window.PROBLEMS = {
     "meeting-rooms"
    ],
    "video": "A8NUOmlwOlM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "insert",
+     "params": [
+      "intervals: List[List[int]]",
+      "newInterval: List[int]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[[1,3],[6,9]]",
+       "[2,5]"
+      ],
+      [
+       "[[1,2],[3,5],[6,7],[8,10],[12,16]]",
+       "[4,8]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        \n",
+    "shim": "if 'insert' not in globals():\n    def insert(*args, **kwargs):\n        return Solution().insert(*args, **kwargs)\n",
+    "reference": "_reference_insert = insert\nclass Solution:\n    def insert(self, *args, **kwargs):\n        return _reference_insert(*args, **kwargs)\n",
+    "solution": "def insert(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]:\n    result = []\n    start, end = new_interval\n    i, n = 0, len(intervals)\n    while i < n and intervals[i][1] < start:  # entirely before the new one\n        result.append(intervals[i])\n        i += 1\n    while i < n and intervals[i][0] <= end:  # overlaps the new one\n        start = min(start, intervals[i][0])\n        end = max(end, intervals[i][1])\n        i += 1\n    result.append([start, end])\n    result.extend(intervals[i:])  # entirely after\n    return result\n\n\nclass Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        return insert(intervals, newInterval)\n"
+   }
   },
   {
    "slug": "merge-intervals",
@@ -7251,7 +9474,31 @@ window.PROBLEMS = {
     "non-overlapping-intervals"
    ],
    "video": "44H3cEC2fFM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "merge",
+     "params": [
+      "intervals: List[List[int]]"
+     ],
+     "returns": "List[List[int]]",
+     "examples": [
+      [
+       "[[1,3],[2,6],[8,10],[15,18]]"
+      ],
+      [
+       "[[1,4],[4,5]]"
+      ],
+      [
+       "[[4,7],[1,4]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        \n",
+    "shim": "if 'merge' not in globals():\n    def merge(*args, **kwargs):\n        return Solution().merge(*args, **kwargs)\n",
+    "reference": "_reference_merge = merge\nclass Solution:\n    def merge(self, *args, **kwargs):\n        return _reference_merge(*args, **kwargs)\n",
+    "solution": "def merge(intervals: list[list[int]]) -> list[list[int]]:\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:  # overlaps the last one\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\n\nclass Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        return merge(intervals)\n"
+   }
   },
   {
    "slug": "non-overlapping-intervals",
@@ -7332,7 +9579,31 @@ window.PROBLEMS = {
     "meeting-rooms-ii"
    ],
    "video": "nONCGxWoUfM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "eraseOverlapIntervals",
+     "params": [
+      "intervals: List[List[int]]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[[1,2],[2,3],[3,4],[1,3]]"
+      ],
+      [
+       "[[1,2],[1,2],[1,2]]"
+      ],
+      [
+       "[[1,2],[2,3]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        \n",
+    "shim": "if 'erase_overlap_intervals' not in globals():\n    def erase_overlap_intervals(*args, **kwargs):\n        return Solution().eraseOverlapIntervals(*args, **kwargs)\n",
+    "reference": "_reference_erase_overlap_intervals = erase_overlap_intervals\nclass Solution:\n    def eraseOverlapIntervals(self, *args, **kwargs):\n        return _reference_erase_overlap_intervals(*args, **kwargs)\n",
+    "solution": "def erase_overlap_intervals(intervals: list[list[int]]) -> int:\n    removed = 0\n    last_end = float(\"-inf\")\n    for start, end in sorted(intervals, key=lambda iv: iv[1]):\n        if start >= last_end:\n            last_end = end  # keep it\n        else:\n            removed += 1  # overlaps the one we kept, which ends no later\n    return removed\n\n\nclass Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        return erase_overlap_intervals(intervals)\n"
+   }
   },
   {
    "slug": "meeting-rooms-ii",
@@ -7419,7 +9690,28 @@ window.PROBLEMS = {
     "non-overlapping-intervals"
    ],
    "video": "FdzJmTCVyJU",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "minMeetingRooms",
+     "params": [
+      "intervals: List[List[int]]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[[0,30],[5,10],[15,20]]"
+      ],
+      [
+       "[[7,10],[2,4]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        \n",
+    "shim": "if 'min_meeting_rooms' not in globals():\n    def min_meeting_rooms(*args, **kwargs):\n        return Solution().minMeetingRooms(*args, **kwargs)\n",
+    "reference": "_reference_min_meeting_rooms = min_meeting_rooms\nclass Solution:\n    def minMeetingRooms(self, *args, **kwargs):\n        return _reference_min_meeting_rooms(*args, **kwargs)\n",
+    "solution": "import heapq\n\n\ndef min_meeting_rooms(intervals: list[list[int]]) -> int:\n    ends = []  # min-heap: when each busy room becomes free\n    rooms = 0\n    for start, end in sorted(intervals):\n        if ends and ends[0] <= start:\n            heapq.heapreplace(ends, end)  # reuse the room that frees up first\n        else:\n            heapq.heappush(ends, end)  # need another room\n        rooms = max(rooms, len(ends))\n    return rooms\n\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        return min_meeting_rooms(intervals)\n"
+   }
   },
   {
    "slug": "rotate-image",
@@ -7500,7 +9792,29 @@ window.PROBLEMS = {
     "search-a-2d-matrix"
    ],
    "video": "fMSJSS7eO1w",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "rotate",
+     "params": [
+      "matrix: List[List[int]]"
+     ],
+     "returns": "None",
+     "examples": [
+      [
+       "[[1,2,3],[4,5,6],[7,8,9]]"
+      ],
+      [
+       "[[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]"
+      ]
+     ],
+     "inplace": 0
+    },
+    "starter": "# Do not return anything, modify matrix in-place instead.\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        \n",
+    "shim": "if 'rotate' not in globals():\n    def rotate(*args, **kwargs):\n        return Solution().rotate(*args, **kwargs)\n",
+    "reference": "_reference_rotate = rotate\nclass Solution:\n    def rotate(self, *args, **kwargs):\n        return _reference_rotate(*args, **kwargs)\n",
+    "solution": "def rotate(matrix: list[list[int]]) -> None:\n    n = len(matrix)\n    for r in range(n):\n        for c in range(r + 1, n):\n            matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]  # transpose\n    for row in matrix:\n        row.reverse()\n\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        return rotate(matrix)\n"
+   }
   },
   {
    "slug": "spiral-matrix",
@@ -7577,7 +9891,28 @@ window.PROBLEMS = {
     "search-a-2d-matrix"
    ],
    "video": "BJnMZNwUk1M",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "spiralOrder",
+     "params": [
+      "matrix: List[List[int]]"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "[[1,2,3],[4,5,6],[7,8,9]]"
+      ],
+      [
+       "[[1,2,3,4],[5,6,7,8],[9,10,11,12]]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        \n",
+    "shim": "if 'spiral_order' not in globals():\n    def spiral_order(*args, **kwargs):\n        return Solution().spiralOrder(*args, **kwargs)\n",
+    "reference": "_reference_spiral_order = spiral_order\nclass Solution:\n    def spiralOrder(self, *args, **kwargs):\n        return _reference_spiral_order(*args, **kwargs)\n",
+    "solution": "def spiral_order(matrix: list[list[int]]) -> list[int]:\n    if not matrix or not matrix[0]:\n        return []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    out = []\n    while top <= bottom and left <= right:\n        for c in range(left, right + 1):\n            out.append(matrix[top][c])\n        top += 1\n        for r in range(top, bottom + 1):\n            out.append(matrix[r][right])\n        right -= 1\n        if top <= bottom:  # a row is left to walk back along\n            for c in range(right, left - 1, -1):\n                out.append(matrix[bottom][c])\n            bottom -= 1\n        if left <= right:  # a column is left to walk up\n            for r in range(bottom, top - 1, -1):\n                out.append(matrix[r][left])\n            left += 1\n    return out\n\n\nclass Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        return spiral_order(matrix)\n"
+   }
   },
   {
    "slug": "set-matrix-zeroes",
@@ -7658,7 +9993,29 @@ window.PROBLEMS = {
     "number-of-islands"
    ],
    "video": "T41rL0L3Pnw",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "setZeroes",
+     "params": [
+      "matrix: List[List[int]]"
+     ],
+     "returns": "None",
+     "examples": [
+      [
+       "[[1,1,1],[1,0,1],[1,1,1]]"
+      ],
+      [
+       "[[0,1,2,0],[3,4,5,2],[1,3,1,5]]"
+      ]
+     ],
+     "inplace": 0
+    },
+    "starter": "# Do not return anything, modify matrix in-place instead.\n\nclass Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        \n",
+    "shim": "if 'set_zeroes' not in globals():\n    def set_zeroes(*args, **kwargs):\n        return Solution().setZeroes(*args, **kwargs)\n",
+    "reference": "_reference_set_zeroes = set_zeroes\nclass Solution:\n    def setZeroes(self, *args, **kwargs):\n        return _reference_set_zeroes(*args, **kwargs)\n",
+    "solution": "def set_zeroes(matrix: list[list[int]]) -> None:\n    rows, cols = len(matrix), len(matrix[0]) if matrix else 0\n    first_row = any(matrix[0][c] == 0 for c in range(cols))\n    first_col = any(matrix[r][0] == 0 for r in range(rows))\n    # Use the first row and column as notes for the rest of the grid.\n    for r in range(1, rows):\n        for c in range(1, cols):\n            if matrix[r][c] == 0:\n                matrix[r][0] = 0\n                matrix[0][c] = 0\n    for r in range(1, rows):\n        for c in range(1, cols):\n            if matrix[r][0] == 0 or matrix[0][c] == 0:\n                matrix[r][c] = 0\n    if first_row:\n        for c in range(cols):\n            matrix[0][c] = 0\n    if first_col:\n        for r in range(rows):\n            matrix[r][0] = 0\n\n\nclass Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        return set_zeroes(matrix)\n"
+   }
   },
   {
    "slug": "number-of-1-bits",
@@ -7735,7 +10092,31 @@ window.PROBLEMS = {
     "missing-number"
    ],
    "video": "5Km3utixwZs",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "hammingWeight",
+     "params": [
+      "n: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "11"
+      ],
+      [
+       "128"
+      ],
+      [
+       "2147483645"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        \n",
+    "shim": "if 'hamming_weight' not in globals():\n    def hamming_weight(*args, **kwargs):\n        return Solution().hammingWeight(*args, **kwargs)\n",
+    "reference": "_reference_hamming_weight = hamming_weight\nclass Solution:\n    def hammingWeight(self, *args, **kwargs):\n        return _reference_hamming_weight(*args, **kwargs)\n",
+    "solution": "def hamming_weight(n: int) -> int:\n    n &= 0xFFFFFFFF  # treat as unsigned 32-bit\n    count = 0\n    while n:\n        n &= n - 1  # drops the lowest set bit\n        count += 1\n    return count\n\n\nclass Solution:\n    def hammingWeight(self, n: int) -> int:\n        return hamming_weight(n)\n"
+   }
   },
   {
    "slug": "counting-bits",
@@ -7816,7 +10197,28 @@ window.PROBLEMS = {
     "reverse-bits"
    ],
    "video": "RyBM56RIWrM",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "countBits",
+     "params": [
+      "n: int"
+     ],
+     "returns": "List[int]",
+     "examples": [
+      [
+       "2"
+      ],
+      [
+       "5"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        \n",
+    "shim": "if 'count_bits' not in globals():\n    def count_bits(*args, **kwargs):\n        return Solution().countBits(*args, **kwargs)\n",
+    "reference": "_reference_count_bits = count_bits\nclass Solution:\n    def countBits(self, *args, **kwargs):\n        return _reference_count_bits(*args, **kwargs)\n",
+    "solution": "def count_bits(n: int) -> list[int]:\n    bits = [0] * (n + 1)\n    for i in range(1, n + 1):\n        bits[i] = bits[i >> 1] + (i & 1)  # same as i without its last bit, plus that bit\n    return bits\n\n\nclass Solution:\n    def countBits(self, n: int) -> List[int]:\n        return count_bits(n)\n"
+   }
   },
   {
    "slug": "reverse-bits",
@@ -7899,7 +10301,28 @@ window.PROBLEMS = {
     "sum-of-two-integers"
    ],
    "video": "UcoN6UjAI64",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "reverseBits",
+     "params": [
+      "n: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "43261596"
+      ],
+      [
+       "2147483644"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        \n",
+    "shim": "if 'reverse_bits' not in globals():\n    def reverse_bits(*args, **kwargs):\n        return Solution().reverseBits(*args, **kwargs)\n",
+    "reference": "_reference_reverse_bits = reverse_bits\nclass Solution:\n    def reverseBits(self, *args, **kwargs):\n        return _reference_reverse_bits(*args, **kwargs)\n",
+    "solution": "def reverse_bits(n: int) -> int:\n    n &= 0xFFFFFFFF  # treat as unsigned 32-bit\n    result = 0\n    for _ in range(32):\n        result = (result << 1) | (n & 1)  # take the lowest bit of n\n        n >>= 1\n    return result\n\n\nclass Solution:\n    def reverseBits(self, n: int) -> int:\n        return reverse_bits(n)\n"
+   }
   },
   {
    "slug": "missing-number",
@@ -7986,7 +10409,31 @@ window.PROBLEMS = {
     "sum-of-two-integers"
    ],
    "video": "WnPLSRLSANE",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "missingNumber",
+     "params": [
+      "nums: List[int]"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "[3,0,1]"
+      ],
+      [
+       "[0,1]"
+      ],
+      [
+       "[9,6,4,2,3,5,7,0,1]"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        \n",
+    "shim": "if 'missing_number' not in globals():\n    def missing_number(*args, **kwargs):\n        return Solution().missingNumber(*args, **kwargs)\n",
+    "reference": "_reference_missing_number = missing_number\nclass Solution:\n    def missingNumber(self, *args, **kwargs):\n        return _reference_missing_number(*args, **kwargs)\n",
+    "solution": "def missing_number(nums: list[int]) -> int:\n    result = len(nums)  # start with n, the one index the loop doesn't cover\n    for i, x in enumerate(nums):\n        result ^= i ^ x  # present values cancel against their index\n    return result\n\n\nclass Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        return missing_number(nums)\n"
+   }
   },
   {
    "slug": "sum-of-two-integers",
@@ -8067,7 +10514,31 @@ window.PROBLEMS = {
     "missing-number"
    ],
    "video": "gVUrDV4tZfY",
-   "walk": true
+   "walk": true,
+   "leetcode": {
+    "spec": {
+     "method": "getSum",
+     "params": [
+      "a: int",
+      "b: int"
+     ],
+     "returns": "int",
+     "examples": [
+      [
+       "1",
+       "2"
+      ],
+      [
+       "2",
+       "3"
+      ]
+     ]
+    },
+    "starter": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        \n",
+    "shim": "if 'get_sum' not in globals():\n    def get_sum(*args, **kwargs):\n        return Solution().getSum(*args, **kwargs)\n",
+    "reference": "_reference_get_sum = get_sum\nclass Solution:\n    def getSum(self, *args, **kwargs):\n        return _reference_get_sum(*args, **kwargs)\n",
+    "solution": "def get_sum(a: int, b: int) -> int:\n    mask = 0xFFFFFFFF  # keep values to 32 bits, since Python ints never overflow\n    a &= mask\n    b &= mask\n    while b:\n        a, b = (a ^ b) & mask, ((a & b) << 1) & mask  # sum without carry, and the carry\n    # If the 32-bit sign bit is set, convert back to a negative Python int.\n    return a if a <= 0x7FFFFFFF else ~(a ^ mask)\n\n\nclass Solution:\n    def getSum(self, a: int, b: int) -> int:\n        return get_sum(a, b)\n"
+   }
   }
  ]
 };

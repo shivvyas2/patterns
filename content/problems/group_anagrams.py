@@ -73,3 +73,24 @@ WALK = {'call': 'group_anagrams(["eat", "tea", "tan", "nat"])',
            'return list(groups.values())': 'Each bucket is one group of anagrams.'}}
 
 VIDEO = 'vzdNOK2oB2E'
+
+LEETCODE = {
+    "method": "groupAnagrams",
+    "params": [
+        "strs: List[str]"
+    ],
+    "returns": "List[List[str]]",
+    "ours": "group_anagrams",
+    "order": "any-nested",
+    "examples": [
+        [
+            "[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]"
+        ],
+        [
+            "[\"\"]"
+        ],
+        [
+            "[\"a\"]"
+        ]
+    ]
+}

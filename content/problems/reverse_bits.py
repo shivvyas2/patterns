@@ -76,3 +76,11 @@ WALK = {
 }
 
 VIDEO = "UcoN6UjAI64"
+
+LEETCODE = {
+    "method": "reverseBits",
+    "params": ["n: int"],
+    "returns": "int",
+    "ours": "reverse_bits",
+    "examples": [['43261596'], ['2147483644']],
+}

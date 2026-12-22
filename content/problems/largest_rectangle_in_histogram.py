@@ -106,3 +106,8 @@ WALK = {
         "stack.append(i)": "Push this bar; it may stretch further right."
     }
 }
+
+LEETCODE = {
+    "method": "largestRectangleArea", "params": ["heights: List[int]"], "returns": "int", "ours": "largest_rectangle_area",
+    "examples": [["[2,1,5,6,2,3]"], ["[2,4]"]],
+}

@@ -69,3 +69,20 @@ WALK = {'call': 'max_profit([7, 1, 5, 3, 6, 4])',
                                                'best?'}}
 
 VIDEO = '1pkOgXD63yU'
+
+LEETCODE = {
+    "method": "maxProfit",
+    "params": [
+        "prices: List[int]"
+    ],
+    "returns": "int",
+    "ours": "max_profit",
+    "examples": [
+        [
+            "[7,1,5,3,6,4]"
+        ],
+        [
+            "[7,6,4,3,1]"
+        ]
+    ]
+}

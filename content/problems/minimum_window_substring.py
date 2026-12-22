@@ -89,3 +89,27 @@ WALK = {'call': 'min_window("XABYC", "ABC")',
            'left += 1': 'Move the left edge in.'}}
 
 VIDEO = 'jSto0O4AJbM'
+
+LEETCODE = {
+    "method": "minWindow",
+    "params": [
+        "s: str",
+        "t: str"
+    ],
+    "returns": "str",
+    "ours": "min_window",
+    "examples": [
+        [
+            "\"ADOBECODEBANC\"",
+            "\"ABC\""
+        ],
+        [
+            "\"a\"",
+            "\"a\""
+        ],
+        [
+            "\"a\"",
+            "\"aa\""
+        ]
+    ]
+}

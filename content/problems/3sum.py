@@ -91,3 +91,24 @@ WALK = {'call': 'three_sum([-1, 0, 1, 2, -1, -4])',
            'while left < right and nums[left] == nums[left - 1]': 'Skip repeated second values.'}}
 
 VIDEO = 'jzZsG8n2R9A'
+
+LEETCODE = {
+    "method": "threeSum",
+    "params": [
+        "nums: List[int]"
+    ],
+    "returns": "List[List[int]]",
+    "ours": "three_sum",
+    "order": "any-nested",
+    "examples": [
+        [
+            "[-1,0,1,2,-1,-4]"
+        ],
+        [
+            "[0,1,1]"
+        ],
+        [
+            "[0,0,0]"
+        ]
+    ]
+}

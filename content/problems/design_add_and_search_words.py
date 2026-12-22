@@ -136,3 +136,13 @@ WALK = {'call': "d = WordDictionary()\nd.add_word('bad')\nd.add_word('mad')\nd.s
          '    return sorted(out)\n'}
 
 VIDEO = 'BTf05gs_8iU'
+
+
+LEETCODE = {
+    "design": "WordDictionary",
+    "methods": {"__init__": [], "addWord": ["word: str"], "search": ["word: str"]},
+    "returns": {"addWord": "None", "search": "bool"},
+    "rename": {"addWord": "add_word"},
+    "examples": [['["WordDictionary","addWord","addWord","addWord","search","search","search","search"]',
+                  '[[],["bad"],["dad"],["mad"],["pad"],["bad"],[".ad"],["b.."]]']],
+}

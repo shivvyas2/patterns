@@ -51,3 +51,15 @@
 **Alternatives:** Hand-written step lists per problem (full control of the story, but 100 chances to be wrong); a custom picture per pattern (prettier, much more code); tracing in the browser with Pyodide (no build step, but slow to start and needs Python before anything shows).
 
 **Tradeoffs:** One generic renderer guesses the picture from the value's shape, so some problems look plainer than a custom one would. Objects need a readable form, so the tracer prints plain objects by their simple fields (never memory addresses, which would change every build and break the CI check that the output is current).
+
+## 2026-12-21: LeetCode's own setup, Run and Submit
+
+**What changed.** The editor now opens with exactly what LeetCode shows (`class Solution:` with `def twoSum(self, nums: List[int], target: int) -> List[int]:`, or the design class such as `LRUCache` with `get` and `put`). Run tries your code on test cases written in LeetCode's input format (one argument per line, which you can edit or add to) and shows Input, Output, Expected and anything you printed. Submit runs every hidden check and says Accepted or Wrong answer. "Open on LeetCode" sits next to the editor.
+
+**How.** Each problem file has a small `LEETCODE` spec: the method name, parameters, return type, the examples, and flags such as "answer in any order" or "changes the input in place". `tools/leetcode.py` turns it into the starter code and two adapters. One wraps our reference solution in a `class Solution`, so it can produce Expected for any input. The other runs after your code, so the existing checks, which call `two_sum`, reach `Solution().twoSum`. A few problems need more than that: a driver for inputs LeetCode builds specially (a cycle position, an adjacency list, a Codec round trip), an `accept` check for problems with more than one right answer (longest palindrome, alien dictionary), and `wrap` when LeetCode passes nodes but ours takes values (lowest common ancestor).
+
+**Why an adapter.** Rewriting all 100 solutions, checks and walkthroughs in LeetCode style would have meant 100 files of churn, and it could break walkthroughs that already pass. With the adapter, the checks and walkthroughs stay as they are. The build tests every spec by running the wrapped reference through Run (every example) and Submit (every check), so a wrong spec fails the build.
+
+**Alternatives.** Rewrite everything in LeetCode style (more honest code, far more work and risk). Or keep plain functions and only link to LeetCode (simpler, but the code you practise isn't the code you type in the interview).
+
+**Tradeoffs.** Expected comes from our reference solution, not from LeetCode, so it is only as right as that solution; the build checks it against the hand-written cases. Premium problems use the commonly given signatures, since their pages can't be checked. Code saved before this change is still loaded, and it still passes Submit, because the adapter only fills in names your code hasn't defined.

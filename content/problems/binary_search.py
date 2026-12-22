@@ -91,3 +91,8 @@ WALK = {
         "return -1": "The range emptied without finding the target."
     }
 }
+
+LEETCODE = {
+    "method": "search", "params": ["nums: List[int]", "target: int"], "returns": "int", "ours": "search",
+    "examples": [["[-1,0,3,5,9,12]", "9"], ["[-1,0,3,5,9,12]", "2"]],
+}

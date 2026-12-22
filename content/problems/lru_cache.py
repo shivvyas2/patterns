@@ -138,3 +138,11 @@ WALK = {
         "del self.nodes[oldest.key]": "Remove it from the dictionary too; that's why nodes store their key.",
     },
 }
+
+LEETCODE = {
+    "design": "LRUCache",
+    "methods": {"__init__": ["capacity: int"], "get": ["key: int"], "put": ["key: int", "value: int"]},
+    "returns": {"get": "int", "put": "None"},
+    "examples": [['["LRUCache","put","put","get","put","get","put","get","get","get"]',
+                  "[[2],[1,1],[2,2],[1],[3,3],[2],[4,4],[1],[3],[4]]"]],
+}

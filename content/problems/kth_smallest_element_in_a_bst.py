@@ -94,3 +94,12 @@ WALK = {'call': 'kth_smallest(build_tree([3, 1, 4, None, 2]), 2)',
            'node = node.right': 'After a node, its right subtree holds the next larger values.'}}
 
 VIDEO = '5LUXSvjmGCw'
+
+
+LEETCODE = {
+    "method": "kthSmallest",
+    "params": ["root: Optional[TreeNode]", "k: int"],
+    "returns": "int",
+    "ours": "kth_smallest",
+    "examples": [["[3,1,4,null,2]", "1"], ["[5,3,6,2,4,null,null,1]", "3"]],
+}

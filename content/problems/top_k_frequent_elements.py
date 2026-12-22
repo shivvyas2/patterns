@@ -89,3 +89,28 @@ WALK = {'call': 'top_k_frequent([1, 1, 1, 2, 2, 3], 2)',
            'if len(out) == k': 'We have k numbers, so we can stop.'}}
 
 VIDEO = 'YPTqKIgVk-k'
+
+LEETCODE = {
+    "method": "topKFrequent",
+    "params": [
+        "nums: List[int]",
+        "k: int"
+    ],
+    "returns": "List[int]",
+    "ours": "top_k_frequent",
+    "order": "any",
+    "examples": [
+        [
+            "[1,1,1,2,2,3]",
+            "2"
+        ],
+        [
+            "[1]",
+            "1"
+        ],
+        [
+            "[1,2,1,2,1,2,3,1,3,2]",
+            "2"
+        ]
+    ]
+}

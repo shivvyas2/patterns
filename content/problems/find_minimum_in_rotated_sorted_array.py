@@ -88,3 +88,8 @@ WALK = {
         "return nums[lo]": "lo and hi met on the smallest value."
     }
 }
+
+LEETCODE = {
+    "method": "findMin", "params": ["nums: List[int]"], "returns": "int", "ours": "find_min",
+    "examples": [["[3,4,5,1,2]"], ["[4,5,6,7,0,1,2]"], ["[11,13,15,17]"]],
+}

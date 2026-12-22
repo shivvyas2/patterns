@@ -73,3 +73,9 @@ WALK = {
         "return True": "No neighbours overlapped, so none do."
     },
 }
+
+
+LEETCODE = {
+    "method": "canAttendMeetings", "params": ["intervals: List[List[int]]"], "returns": "bool", "ours": "can_attend_meetings",
+    "examples": [["[[0,30],[5,10],[15,20]]"], ["[[7,10],[2,4]]"]],
+}

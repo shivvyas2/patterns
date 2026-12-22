@@ -87,3 +87,8 @@ WALK = {
         "waiting.append(i)": "Today now waits for its own warmer day."
     }
 }
+
+LEETCODE = {
+    "method": "dailyTemperatures", "params": ["temperatures: List[int]"], "returns": "List[int]", "ours": "daily_temperatures",
+    "examples": [["[73,74,75,71,69,72,76,73]"], ["[30,40,50,60]"], ["[30,60,90]"]],
+}

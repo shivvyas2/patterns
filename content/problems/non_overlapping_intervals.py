@@ -77,3 +77,9 @@ WALK = {
         "return removed": "Greedy keeps the most intervals, so this removes the fewest."
     },
 }
+
+
+LEETCODE = {
+    "method": "eraseOverlapIntervals", "params": ["intervals: List[List[int]]"], "returns": "int", "ours": "erase_overlap_intervals",
+    "examples": [["[[1,2],[2,3],[3,4],[1,3]]"], ["[[1,2],[1,2],[1,2]]"], ["[[1,2],[2,3]]"]],
+}

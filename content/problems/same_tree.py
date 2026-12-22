@@ -74,3 +74,12 @@ WALK = {'call': 'is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 4]))',
                                                                                      'the rest is skipped.'}}
 
 VIDEO = 'vRbbcKXCxOw'
+
+
+LEETCODE = {
+    "method": "isSameTree",
+    "params": ["p: Optional[TreeNode]", "q: Optional[TreeNode]"],
+    "returns": "bool",
+    "ours": "is_same_tree",
+    "examples": [["[1,2,3]", "[1,2,3]"], ["[1,2]", "[1,null,2]"], ["[1,2,1]", "[1,1,2]"]],
+}

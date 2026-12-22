@@ -91,3 +91,11 @@ WALK = {
         "return root": "The root is the same node; only the links moved.",
     },
 }
+
+LEETCODE = {
+    "method": "invertTree",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "Optional[TreeNode]",
+    "ours": "invert_tree",
+    "examples": [["[4,2,7,1,3,6,9]"], ["[2,1,3]"], ["[]"]],
+}

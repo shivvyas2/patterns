@@ -93,3 +93,9 @@ WALK = {
         "used[i] = False": "Free n up again for other paths."
     },
 }
+
+
+LEETCODE = {
+    "method": "permute", "params": ["nums: List[int]"], "returns": "List[List[int]]", "ours": "permute",
+    "order": "any-nested", "examples": [["[1,2,3]"], ["[0,1]"], ["[1]"]],
+}

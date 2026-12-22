@@ -101,3 +101,8 @@ WALK = {
         "return dummy.next": "Skip the placeholder."
     }
 }
+
+LEETCODE = {
+    "method": "addTwoNumbers", "params": ["l1: Optional[ListNode]", "l2: Optional[ListNode]"], "returns": "Optional[ListNode]", "ours": "add_two_numbers",
+    "examples": [["[2,4,3]", "[5,6,4]"], ["[0]", "[0]"], ["[9,9,9,9,9,9,9]", "[9,9,9,9]"]],
+}

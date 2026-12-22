@@ -74,3 +74,23 @@ WALK = {'call': 'length_of_longest_substring("abcbd")',
            'best = max(best, right - left + 1)': 'Window size is right - left + 1.'}}
 
 VIDEO = 'wiGpQwVHdE0'
+
+LEETCODE = {
+    "method": "lengthOfLongestSubstring",
+    "params": [
+        "s: str"
+    ],
+    "returns": "int",
+    "ours": "length_of_longest_substring",
+    "examples": [
+        [
+            "\"abcabcbb\""
+        ],
+        [
+            "\"bbbbb\""
+        ],
+        [
+            "\"pwwkew\""
+        ]
+    ]
+}

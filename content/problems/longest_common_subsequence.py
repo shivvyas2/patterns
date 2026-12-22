@@ -91,3 +91,11 @@ WALK = {
 }
 
 VIDEO = "Ua0GhsJSlWM"
+
+LEETCODE = {
+    "method": "longestCommonSubsequence",
+    "params": ["text1: str", "text2: str"],
+    "returns": "int",
+    "ours": "longest_common_subsequence",
+    "examples": [['"abcde"', '"ace"'], ['"abc"', '"abc"'], ['"abc"', '"def"']],
+}

@@ -100,3 +100,12 @@ WALK = {'call': 'is_subtree(build_tree([3, 4, 5, 1, 2]), build_tree([4, 1, 2]))'
                                                                         "big tree's string, it is a subtree."}}
 
 VIDEO = 'E36O5SWp-LE'
+
+
+LEETCODE = {
+    "method": "isSubtree",
+    "params": ["root: Optional[TreeNode]", "subRoot: Optional[TreeNode]"],
+    "returns": "bool",
+    "ours": "is_subtree",
+    "examples": [["[3,4,5,1,2]", "[4,1,2]"], ["[3,4,5,1,2,null,null,null,null,0]", "[4,1,2]"]],
+}

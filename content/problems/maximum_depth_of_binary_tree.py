@@ -75,3 +75,12 @@ WALK = {'call': 'max_depth(build_tree([3, 9, 20, None, None, 15, 7]))',
                                                                           'return.'}}
 
 VIDEO = 'hTM3phVI6YQ'
+
+
+LEETCODE = {
+    "method": "maxDepth",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "int",
+    "ours": "max_depth",
+    "examples": [["[3,9,20,null,null,15,7]"], ["[1,null,2]"]],
+}

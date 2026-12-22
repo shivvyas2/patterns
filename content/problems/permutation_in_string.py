@@ -84,3 +84,23 @@ WALK = {'call': 'check_inclusion("ab", "eidba")',
            'if window == need': 'Same letters and counts means a permutation.'}}
 
 VIDEO = 'UbyhOgBN834'
+
+LEETCODE = {
+    "method": "checkInclusion",
+    "params": [
+        "s1: str",
+        "s2: str"
+    ],
+    "returns": "bool",
+    "ours": "check_inclusion",
+    "examples": [
+        [
+            "\"ab\"",
+            "\"eidbaooo\""
+        ],
+        [
+            "\"ab\"",
+            "\"eidboaoo\""
+        ]
+    ]
+}

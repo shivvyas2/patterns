@@ -85,3 +85,13 @@ WALK = {'call': 'k_closest([[3, 3], [5, -1], [-2, 4], [1, 1]], 2)',
            'return [[x, y] for _, x, y in heap]': 'Whatever is left is the k closest.'}}
 
 VIDEO = 'rI2EBUEMfTk'
+
+
+LEETCODE = {
+    "method": "kClosest",
+    "params": ["points: List[List[int]]", "k: int"],
+    "returns": "List[List[int]]",
+    "ours": "k_closest",
+    "order": "any",
+    "examples": [["[[1,3],[-2,2]]", "1"], ["[[3,3],[5,-1],[-2,4]]", "2"]],
+}

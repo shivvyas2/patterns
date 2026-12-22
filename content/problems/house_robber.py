@@ -76,3 +76,11 @@ WALK = {
 }
 
 VIDEO = "73r3KWiEvyk"
+
+LEETCODE = {
+    "method": "rob",
+    "params": ["nums: List[int]"],
+    "returns": "int",
+    "ours": "rob",
+    "examples": [['[1,2,3,1]'], ['[2,7,9,3,1]']],
+}

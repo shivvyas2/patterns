@@ -124,3 +124,11 @@ WALK = {
         "return self.stack[-1][1]": "The minimum is already stored on top, so no search is needed."
     }
 }
+
+LEETCODE = {
+    "design": "MinStack",
+    "methods": {"__init__": [], "push": ["val: int"], "pop": [], "top": [], "getMin": []},
+    "returns": {"push": "None", "pop": "None", "top": "int", "getMin": "int"},
+    "rename": {"getMin": "get_min"},
+    "examples": [["[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"]", "[[],[-2],[0],[-3],[],[],[],[]]"]],
+}

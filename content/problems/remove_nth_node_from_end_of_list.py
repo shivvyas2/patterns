@@ -95,3 +95,8 @@ WALK = {
         "return dummy.next": "The real head, even if it was removed."
     }
 }
+
+LEETCODE = {
+    "method": "removeNthFromEnd", "params": ["head: Optional[ListNode]", "n: int"], "returns": "Optional[ListNode]", "ours": "remove_nth_from_end",
+    "examples": [["[1,2,3,4,5]", "2"], ["[1]", "1"], ["[1,2]", "1"]],
+}

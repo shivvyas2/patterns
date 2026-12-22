@@ -85,3 +85,11 @@ WALK = {
 }
 
 VIDEO = "Yan0cv2cLy8"
+
+LEETCODE = {
+    "method": "canJump",
+    "params": ["nums: List[int]"],
+    "returns": "bool",
+    "ours": "can_jump",
+    "examples": [['[2,3,1,1,4]'], ['[3,2,1,0,4]']],
+}

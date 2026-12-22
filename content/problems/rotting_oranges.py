@@ -96,3 +96,9 @@ WALK = {
         "return -1 if fresh else minutes": "Fresh oranges left means some were out of reach."
     },
 }
+
+
+LEETCODE = {
+    "method": "orangesRotting", "params": ["grid: List[List[int]]"], "returns": "int", "ours": "oranges_rotting",
+    "examples": [["[[2,1,1],[1,1,0],[0,1,1]]"], ["[[2,1,1],[0,1,1],[1,0,1]]"], ["[[0,2]]"]],
+}

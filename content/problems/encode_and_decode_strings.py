@@ -89,3 +89,18 @@ WALK = {'call': 'c = Codec()\ne = c.encode(["hi", "yo"])\nc.decode(e)',
            'i = j + 1 + size': 'Jump past that string to the next length.'}}
 
 VIDEO = 'B1k_sxOSgv8'
+
+LEETCODE = {
+    "design": "Codec",
+    "methods": {"encode": ["strs: List[str]"], "decode": ["s: str"]},
+    "returns": {"encode": "str", "decode": "List[str]"},
+    "examples": [['["encode","decode"]', '[[["neet","code","love","you"]],[["we","say",":","yes"]]]']],
+    "driver": (
+        "def drive(ns, args):\n"
+        "    out = []\n"
+        "    for (strs,) in args[1]:\n"
+        "        codec = ns['Codec']()\n"
+        "        out.append(codec.decode(codec.encode(strs)))\n"
+        "    return out\n"
+    ),
+}

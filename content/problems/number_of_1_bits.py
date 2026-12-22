@@ -75,3 +75,11 @@ WALK = {
 }
 
 VIDEO = "5Km3utixwZs"
+
+LEETCODE = {
+    "method": "hammingWeight",
+    "params": ["n: int"],
+    "returns": "int",
+    "ours": "hamming_weight",
+    "examples": [['11'], ['128'], ['2147483645']],
+}

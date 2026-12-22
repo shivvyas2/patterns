@@ -88,3 +88,45 @@ WALK = {'call': 'lowest_common_ancestor(build_tree([6, 2, 8, 0, 4, 7, 9, None, N
                               'the lowest common ancestor.'}}
 
 VIDEO = 'gs2LMfuOR9k'
+
+
+LEETCODE = {
+    "method": "lowestCommonAncestor",
+    "params": ["root: 'TreeNode'", "p: 'TreeNode'", "q: 'TreeNode'"],
+    "returns": "'TreeNode'",
+    "ours": "lowest_common_ancestor",
+    "argnames": ["root", "p", "q"],
+    "examples": [["[6,2,8,0,4,7,9,null,null,3,5]", "2", "8"], ["[6,2,8,0,4,7,9,null,null,3,5]", "2", "4"], ["[2,1]", "2", "1"]],
+    "driver": (
+        "def drive(ns, args):\n"
+        "    values, p, q = args\n"
+        "    root = ns['build_tree'](values)\n"
+        "    found, stack = {}, [root]\n"
+        "    while stack:\n"
+        "        node = stack.pop()\n"
+        "        if node:\n"
+        "            found[node.val] = node\n"
+        "            stack += [node.left, node.right]\n"
+        "    answer = ns['Solution']().lowestCommonAncestor(root, found[p], found[q])\n"
+        "    return getattr(answer, 'val', answer)\n"
+    ),
+    # LeetCode passes the nodes p and q and wants the node back; ours takes and returns values.
+    "wrap": (
+        "class Solution:\n"
+        "    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n"
+        "        value = lowest_common_ancestor(root, p.val, q.val)\n"
+        "        node = root\n"
+        "        while node.val != value:\n"
+        "            node = node.left if value < node.val else node.right\n"
+        "        return node\n"
+    ),
+    "unwrap": (
+        "if 'lowest_common_ancestor' not in globals():\n"
+        "    def lowest_common_ancestor(root, p, q):\n"
+        "        def find(node, v):\n"
+        "            while node.val != v:\n"
+        "                node = node.left if v < node.val else node.right\n"
+        "            return node\n"
+        "        return Solution().lowestCommonAncestor(root, find(root, p), find(root, q)).val\n"
+    ),
+}

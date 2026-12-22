@@ -89,3 +89,12 @@ WALK = {'call': 'max_path_sum(build_tree([-10, 9, 20, None, None, 15, 7]))',
            'return best': 'The best bend seen at any node.'}}
 
 VIDEO = 'Hr5cWUld4vU'
+
+
+LEETCODE = {
+    "method": "maxPathSum",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "int",
+    "ours": "max_path_sum",
+    "examples": [["[1,2,3]"], ["[-10,9,20,null,null,15,7]"]],
+}

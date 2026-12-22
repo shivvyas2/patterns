@@ -109,3 +109,8 @@ WALK = {
         "heapq.heappush(heap, (node.next.val, i, node.next))": "Its next node becomes that list's new front."
     }
 }
+
+LEETCODE = {
+    "method": "mergeKLists", "params": ["lists: List[Optional[ListNode]]"], "returns": "Optional[ListNode]", "ours": "merge_k_lists",
+    "examples": [["[[1,4,5],[1,3,4],[2,6]]"], ["[]"], ["[[]]"]],
+}

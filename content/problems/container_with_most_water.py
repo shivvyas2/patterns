@@ -74,3 +74,20 @@ WALK = {'call': 'max_area([1, 8, 6, 2, 5, 4, 8])',
            'right -= 1': 'Otherwise drop the right wall.'}}
 
 VIDEO = 'UuiTKBwPgAo'
+
+LEETCODE = {
+    "method": "maxArea",
+    "params": [
+        "height: List[int]"
+    ],
+    "returns": "int",
+    "ours": "max_area",
+    "examples": [
+        [
+            "[1,8,6,2,5,4,8,3,7]"
+        ],
+        [
+            "[1,1]"
+        ]
+    ]
+}

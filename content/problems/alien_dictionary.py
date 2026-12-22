@@ -122,3 +122,26 @@ WALK = {
         "return \"\".join(order)": "A shortfall means a cycle, so no valid order."
     },
 }
+
+
+LEETCODE = {
+    "method": "alienOrder", "params": ["words: List[str]"], "returns": "str", "ours": "alien_order",
+    "accept": (
+        "def accept(args, got, want):\n"
+        "    # Any order that fits the words is right; an impossible list must give \"\".\n"
+        "    words = args[0]\n"
+        "    if want == '' or not isinstance(got, str):\n"
+        "        return got == want\n"
+        "    if sorted(got) != sorted(set(''.join(words))):\n"
+        "        return False\n"
+        "    rank = {c: i for i, c in enumerate(got)}\n"
+        "    for a, b in zip(words, words[1:]):\n"
+        "        for x, y in zip(a, b):\n"
+        "            if x != y:\n"
+        "                if rank[x] > rank[y]:\n"
+        "                    return False\n"
+        "                break\n"
+        "    return True\n"
+    ),
+    "examples": [["[\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]"], ["[\"z\",\"x\"]"], ["[\"z\",\"x\",\"z\"]"]],
+}

@@ -19,7 +19,7 @@ def _describe(exc):
     return f"{where}{type(exc).__name__}" + (f": {text}" if text else "")
 
 
-def run_drill(user_code, tests_code, prelude=""):
+def run_drill(user_code, tests_code, prelude="", postlude=""):
     # prelude (ListNode, TreeNode, builders) runs first, so line numbers in errors match the user's code.
     report = {"compile_error": None, "cases": [], "stdout": ""}
     captured = io.StringIO()
@@ -36,6 +36,9 @@ def run_drill(user_code, tests_code, prelude=""):
         except Exception as exc:
             report["compile_error"] = _describe(exc)
         else:
+            if postlude:  # connects LeetCode-style code to the checks
+                exec(compile(postlude, "<adapter>", "exec"), space)
+
             def expect(got, want, what):
                 assert got == want and type(got) is type(want), f"{what} returned {got!r}, expected {want!r}"
 
@@ -435,4 +438,151 @@ def run_cases(user_code, cases_json, setup=""):
     finally:
         sys.stdout = real_stdout
     report["stdout"] = captured.getvalue()[-4000:]
+    return json.dumps(report)
+
+
+# ---------------------------------------------------------------- LeetCode-style Run
+LEETCODE_SETUP = """
+from typing import *
+import bisect, collections, functools, heapq, itertools, math, random, re, string
+from collections import Counter, OrderedDict, defaultdict, deque
+from functools import cache, lru_cache
+from heapq import heapify, heappop, heappush, heappushpop, heapreplace
+"""
+
+
+def _lc_parse(text, kind, space):
+    value = json.loads(text)
+    if "ListNode" in kind:
+        if kind.replace("Optional[", "").startswith("List["):
+            return [space["build_list"](v or []) for v in value]
+        return space["build_list"](value or [])
+    if "TreeNode" in kind:
+        return space["build_tree"](value or [])
+    return value
+
+
+def _lc_plain(value, space):
+    """An answer as LeetCode prints it: linked lists and trees as lists, tuples as lists."""
+    name = type(value).__name__
+    if name == "ListNode":
+        return space["to_list"](value, 10_000)
+    if name == "TreeNode":
+        return space["to_level_list"](value)
+    if isinstance(value, (list, tuple)):
+        return [_lc_plain(v, space) for v in value]
+    if isinstance(value, float):
+        return round(value, 5)
+    return value
+
+
+def _lc_text(value):
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+
+
+def _lc_same(got, want, order):
+    if order == "any" and isinstance(got, list) and isinstance(want, list):
+        return sorted(map(_lc_text, got)) == sorted(map(_lc_text, want))
+    if order == "any-nested" and isinstance(got, list) and isinstance(want, list):
+        norm = lambda xs: sorted(_lc_text(sorted(x, key=_lc_text) if isinstance(x, list) else x) for x in xs)
+        return norm(got) == norm(want)
+    if isinstance(got, float) or isinstance(want, float):
+        try:
+            return abs(float(got) - float(want)) < 1e-5
+        except (TypeError, ValueError):
+            return False
+    return _lc_text(got) == _lc_text(want)
+
+
+def _lc_answer(space, spec, args_text):
+    """Runs one case in a namespace that holds LeetCode-style code. Returns the plain answer."""
+    import copy
+    if spec.get("driver"):
+        room = dict(space)
+        exec(compile(spec["driver"], "<driver>", "exec"), room)
+        args = [json.loads(a) for a in args_text]
+        return _lc_plain(room["drive"](space, args), space)
+    if "design" in spec:
+        ops, params = json.loads(args_text[0]), json.loads(args_text[1])
+        if len(ops) != len(params):
+            raise ValueError("the two lines must have the same number of entries")
+        obj, out = None, []
+        for op, arg in zip(ops, params):
+            if obj is None:
+                obj = space[op](*arg)
+                out.append(None)
+            else:
+                out.append(_lc_plain(getattr(obj, op)(*arg), space))
+        return out
+    params = spec["params"]
+    if len(args_text) != len(params):
+        raise ValueError(f"expected {len(params)} input lines, got {len(args_text)}")
+    args = [_lc_parse(t, p.split(":", 1)[1].strip(), space) for t, p in zip(args_text, params)]
+    result = getattr(space["Solution"](), spec["method"])(*args)
+    if spec.get("inplace") is not None:
+        return _lc_plain(args[spec["inplace"]], space)
+    return _lc_plain(result, space)
+
+
+def _lc_space(prelude, spec):
+    space = {"__name__": "__main__"}
+    exec(LEETCODE_SETUP, space)
+    if prelude:
+        exec(compile(prelude, "<helpers>", "exec"), space)
+    if spec.get("prelude"):
+        exec(compile(spec["prelude"], "<leetcode>", "exec"), space)
+    return space
+
+
+def run_leetcode(user_code, spec_json, cases_json, reference_code, prelude=""):
+    # Run, as on LeetCode: each case is a list of input lines. Expected comes from the reference solution.
+    spec, cases = json.loads(spec_json), json.loads(cases_json)
+    report = {"compile_error": None, "cases": []}
+    real_stdout = sys.stdout
+    try:
+        ref = _lc_space(prelude, spec)
+        exec(compile(reference_code, "<reference>", "exec"), ref)
+        mine = _lc_space(prelude, spec)
+        try:
+            sys.stdout = io.StringIO()
+            exec(compile(user_code, "<your code>", "exec"), mine)
+        except SyntaxError as exc:
+            report["compile_error"] = f"line {exc.lineno}: {type(exc).__name__}: {exc.msg}"
+            return json.dumps(report)
+        except Exception as exc:
+            report["compile_error"] = _describe(exc)
+            return json.dumps(report)
+        finally:
+            sys.stdout = real_stdout
+        for case in cases:
+            row = {"ok": False, "output": None, "expected": None, "error": None, "stdout": ""}
+            try:
+                sys.stdout = io.StringIO()
+                want = _lc_answer(ref, spec, case)
+            except Exception as exc:
+                row["error"] = "This input doesn't fit the problem: " + (str(exc) or type(exc).__name__)
+                report["cases"].append(row)
+                continue
+            finally:
+                sys.stdout = real_stdout
+            row["expected"] = _lc_text(want)
+            captured = io.StringIO()
+            try:
+                sys.stdout = captured
+                got = _lc_answer(mine, spec, case)
+                row["output"] = _lc_text(got)
+                if spec.get("accept"):  # several right answers: the spec says which are fine
+                    judge = {}
+                    exec(compile(spec["accept"], "<accept>", "exec"), judge)
+                    row["ok"] = bool(judge["accept"]([json.loads(a) for a in case], got, want))
+                else:
+                    row["ok"] = _lc_same(got, want, spec.get("order"))
+            except Exception as exc:
+                row["error"] = _describe(exc)
+            finally:
+                sys.stdout = real_stdout
+                row["stdout"] = captured.getvalue()[-2000:]
+            report["cases"].append(row)
+    finally:
+        sys.stdout = real_stdout
     return json.dumps(report)

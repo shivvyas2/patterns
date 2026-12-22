@@ -87,3 +87,9 @@ WALK = {
         "return groups": "What remains is the number of components."
     },
 }
+
+
+LEETCODE = {
+    "method": "countComponents", "params": ["n: int", "edges: List[List[int]]"], "returns": "int", "ours": "count_components",
+    "examples": [["5", "[[0,1],[1,2],[3,4]]"], ["5", "[[0,1],[1,2],[2,3],[3,4]]"]],
+}

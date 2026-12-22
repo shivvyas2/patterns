@@ -83,3 +83,11 @@ WALK = {
 }
 
 VIDEO = "H9bfqozjoqs"
+
+LEETCODE = {
+    "method": "coinChange",
+    "params": ["coins: List[int]", "amount: int"],
+    "returns": "int",
+    "ours": "coin_change",
+    "examples": [['[1,2,5]', '11'], ['[2]', '3'], ['[1]', '0']],
+}

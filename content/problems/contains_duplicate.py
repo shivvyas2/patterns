@@ -69,3 +69,23 @@ WALK = {'call': 'contains_duplicate([4, 1, 7, 1])',
            'return False': 'We got through every number without a repeat.'}}
 
 VIDEO = '3OamzN90kPg'
+
+LEETCODE = {
+    "method": "containsDuplicate",
+    "params": [
+        "nums: List[int]"
+    ],
+    "returns": "bool",
+    "ours": "contains_duplicate",
+    "examples": [
+        [
+            "[1,2,3,1]"
+        ],
+        [
+            "[1,2,3,4]"
+        ],
+        [
+            "[1,1,1,3,3,4,3,2,4,2]"
+        ]
+    ]
+}

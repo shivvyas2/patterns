@@ -104,3 +104,12 @@ WALK = {'call': 'is_valid_bst(build_tree([5, 1, 4, None, None, 3, 6]))',
            'return check(root, float("-inf"), float("inf"))': 'The root has no limits yet.'}}
 
 VIDEO = 's6ATEkipzow'
+
+
+LEETCODE = {
+    "method": "isValidBST",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "bool",
+    "ours": "is_valid_bst",
+    "examples": [["[2,1,3]"], ["[5,1,4,null,null,3,6]"]],
+}

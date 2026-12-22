@@ -111,3 +111,9 @@ WALK = {
         "build(opens, closes + 1)": "Go deeper with one more closed bracket."
     }
 }
+
+LEETCODE = {
+    "method": "generateParenthesis", "params": ["n: int"], "returns": "List[str]", "ours": "generate_parenthesis",
+    "order": "any",
+    "examples": [["3"], ["1"]],
+}

@@ -77,3 +77,11 @@ WALK = {
 }
 
 VIDEO = "gVUrDV4tZfY"
+
+LEETCODE = {
+    "method": "getSum",
+    "params": ["a: int", "b: int"],
+    "returns": "int",
+    "ours": "get_sum",
+    "examples": [['1', '2'], ['2', '3']],
+}

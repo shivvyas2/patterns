@@ -107,3 +107,12 @@ WALK = {'call': 'to_level_list(construct_tree([3, 9, 20], [9, 3, 20]))',
            'node.right = build(mid + 1, hi)': 'What is right of mid is the right subtree.'}}
 
 VIDEO = 'ihj4IQGZ2zc'
+
+
+LEETCODE = {
+    "method": "buildTree",
+    "params": ["preorder: List[int]", "inorder: List[int]"],
+    "returns": "Optional[TreeNode]",
+    "ours": "construct_tree",
+    "examples": [["[3,9,20,15,7]", "[9,3,15,20,7]"], ["[-1]", "[-1]"]],
+}

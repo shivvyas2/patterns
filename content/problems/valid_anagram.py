@@ -75,3 +75,23 @@ WALK = {'call': 'is_anagram("cat", "act")',
            'counts[ch] -= 1': 'Use up one copy of this letter.'}}
 
 VIDEO = '9UtInBqnCgA'
+
+LEETCODE = {
+    "method": "isAnagram",
+    "params": [
+        "s: str",
+        "t: str"
+    ],
+    "returns": "bool",
+    "ours": "is_anagram",
+    "examples": [
+        [
+            "\"anagram\"",
+            "\"nagaram\""
+        ],
+        [
+            "\"rat\"",
+            "\"car\""
+        ]
+    ]
+}

@@ -78,3 +78,23 @@ WALK = {'call': 'character_replacement("AABAB", 1)',
            'best = max(best, right - left + 1)': 'Record the biggest valid window.'}}
 
 VIDEO = 'gqXU1UyA8pk'
+
+LEETCODE = {
+    "method": "characterReplacement",
+    "params": [
+        "s: str",
+        "k: int"
+    ],
+    "returns": "int",
+    "ours": "character_replacement",
+    "examples": [
+        [
+            "\"ABAB\"",
+            "2"
+        ],
+        [
+            "\"AABABBA\"",
+            "1"
+        ]
+    ]
+}

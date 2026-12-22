@@ -124,3 +124,8 @@ WALK = {
         "hi = i - 1": "Move the cut left in a."
     }
 }
+
+LEETCODE = {
+    "method": "findMedianSortedArrays", "params": ["nums1: List[int]", "nums2: List[int]"], "returns": "float", "ours": "find_median_sorted_arrays",
+    "examples": [["[1,3]", "[2]"], ["[1,2]", "[3,4]"]],
+}

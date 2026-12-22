@@ -78,3 +78,23 @@ WALK = {'call': 'is_palindrome("Ab,bA")',
            'return True': 'Every pair matched, so it reads the same both ways.'}}
 
 VIDEO = 'jJXJ16kPFWg'
+
+LEETCODE = {
+    "method": "isPalindrome",
+    "params": [
+        "s: str"
+    ],
+    "returns": "bool",
+    "ours": "is_palindrome",
+    "examples": [
+        [
+            "\"A man, a plan, a canal: Panama\""
+        ],
+        [
+            "\"race a car\""
+        ],
+        [
+            "\" \""
+        ]
+    ]
+}

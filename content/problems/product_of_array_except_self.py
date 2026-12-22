@@ -74,3 +74,20 @@ WALK = {'call': 'product_except_self([1, 2, 3, 4])',
            'for i in range(n - 1, -1, -1)': 'Second pass runs right to left.'}}
 
 VIDEO = 'bNvIQI2wAjk'
+
+LEETCODE = {
+    "method": "productExceptSelf",
+    "params": [
+        "nums: List[int]"
+    ],
+    "returns": "List[int]",
+    "ours": "product_except_self",
+    "examples": [
+        [
+            "[1,2,3,4]"
+        ],
+        [
+            "[-1,1,0,-3,3]"
+        ]
+    ]
+}

@@ -111,3 +111,11 @@ WALK = {
         "return any(dfs(r, c, 0)": "The word can start at any cell."
     },
 }
+
+
+LEETCODE = {
+    "method": "exist", "params": ["board: List[List[str]]", "word: str"], "returns": "bool", "ours": "exist",
+    "examples": [["[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]", "\"ABCCED\""],
+                 ["[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]", "\"SEE\""],
+                 ["[[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]]", "\"ABCB\""]],
+}

@@ -78,3 +78,11 @@ WALK = {
 }
 
 VIDEO = "RyBM56RIWrM"
+
+LEETCODE = {
+    "method": "countBits",
+    "params": ["n: int"],
+    "returns": "List[int]",
+    "ours": "count_bits",
+    "examples": [['2'], ['5']],
+}

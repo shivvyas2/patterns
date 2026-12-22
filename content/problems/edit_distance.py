@@ -90,3 +90,11 @@ WALK = {
 }
 
 VIDEO = "XYi2-LPrwm4"
+
+LEETCODE = {
+    "method": "minDistance",
+    "params": ["word1: str", "word2: str"],
+    "returns": "int",
+    "ours": "min_distance",
+    "examples": [['"horse"', '"ros"'], ['"intention"', '"execution"']],
+}

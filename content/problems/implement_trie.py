@@ -150,3 +150,13 @@ WALK = {'call': "t = Trie()\nt.insert('app')\nt.insert('apple')\nt.search('app')
          '    return sorted(out)\n'}
 
 VIDEO = 'oobqoCJlHA0'
+
+
+LEETCODE = {
+    "design": "Trie",
+    "methods": {"__init__": [], "insert": ["word: str"], "search": ["word: str"], "startsWith": ["prefix: str"]},
+    "returns": {"insert": "None", "search": "bool", "startsWith": "bool"},
+    "rename": {"startsWith": "starts_with"},
+    "examples": [['["Trie","insert","search","search","startsWith","insert","search"]',
+                  '[[],["apple"],["apple"],["app"],["app"],["app"],["app"]]']],
+}

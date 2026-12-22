@@ -112,3 +112,13 @@ WALK = {'call': 'find_words([["o", "a"], ["e", "t"]], ["oat", "eat"])',
            'del parent[ch]': 'Nothing is left below this letter, so remove it and never search it again.'}}
 
 VIDEO = 'asbcE9mZz_U'
+
+
+LEETCODE = {
+    "method": "findWords",
+    "params": ["board: List[List[str]]", "words: List[str]"],
+    "returns": "List[str]",
+    "ours": "find_words",
+    "order": "any",
+    "examples": [["[[\"o\",\"a\",\"a\",\"n\"],[\"e\",\"t\",\"a\",\"e\"],[\"i\",\"h\",\"k\",\"r\"],[\"i\",\"f\",\"l\",\"v\"]]", "[\"oath\",\"pea\",\"eat\",\"rain\"]"], ["[[\"a\",\"b\"],[\"c\",\"d\"]]", "[\"abcb\"]"]],
+}

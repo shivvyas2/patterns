@@ -73,3 +73,27 @@ WALK = {'call': 'two_sum_ii([1, 2, 4, 7, 11], 9)',
            'right -= 1': 'Too big: drop the largest number.'}}
 
 VIDEO = 'cQ1Oz4ckceM'
+
+LEETCODE = {
+    "method": "twoSum",
+    "params": [
+        "numbers: List[int]",
+        "target: int"
+    ],
+    "returns": "List[int]",
+    "ours": "two_sum_ii",
+    "examples": [
+        [
+            "[2,7,11,15]",
+            "9"
+        ],
+        [
+            "[2,3,4]",
+            "6"
+        ],
+        [
+            "[-1,0]",
+            "-1"
+        ]
+    ]
+}

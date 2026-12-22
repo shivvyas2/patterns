@@ -97,3 +97,26 @@ WALK = {
         "return False": "Fast fell off the end, so no cycle."
     }
 }
+
+LEETCODE = {
+    "method": "hasCycle",
+    "params": ["head: Optional[ListNode]"],
+    "returns": "bool",
+    "ours": "has_cycle",
+    "argnames": ["head", "pos"],
+    "examples": [["[3,2,0,-4]", "1"], ["[1,2]", "0"], ["[1]", "-1"]],
+    "driver": (
+        "def drive(ns, args):\n"
+        "    values, pos = args\n"
+        "    head = ns['build_list'](values)\n"
+        "    if pos >= 0 and head:\n"
+        "        tail, target, i = head, None, 0\n"
+        "        node = head\n"
+        "        while node:\n"
+        "            if i == pos:\n"
+        "                target = node\n"
+        "            tail, node, i = node, node.next, i + 1\n"
+        "        tail.next = target\n"
+        "    return ns['Solution']().hasCycle(head)\n"
+    ),
+}

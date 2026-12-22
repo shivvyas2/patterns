@@ -90,3 +90,9 @@ WALK = {
         "return done == num_courses": "If a cycle blocks some courses, they never reach zero and done falls short."
     },
 }
+
+
+LEETCODE = {
+    "method": "canFinish", "params": ["numCourses: int", "prerequisites: List[List[int]]"], "returns": "bool", "ours": "can_finish",
+    "examples": [["2", "[[1,0]]"], ["2", "[[1,0],[0,1]]"]],
+}

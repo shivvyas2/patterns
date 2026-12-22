@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import harness  # noqa: E402  the same runner the browser uses
 import walk  # noqa: E402  records the walkthrough steps
+import leetcode  # noqa: E402  LeetCode-style starter, adapter and Run
 from manifest import PATTERNS, PROBLEMS  # noqa: E402
 
 HELPERS = (CONTENT / "helpers.py").read_text()
@@ -98,6 +99,34 @@ def make_walk(module):
             "code": module.SOLUTION.rstrip("\n").split("\n"), "notes": notes, "steps": steps, "answer": answer}, None
 
 
+def make_leetcode(module):
+    """LeetCode setup for one problem, or an error sentence. Tested by running the wrapped reference
+    through Run (every example) and Submit (every check)."""
+    spec = getattr(module, "LEETCODE", None)
+    if spec is None:
+        return None, None
+    wrong = leetcode.check(spec)
+    if wrong:
+        return None, "LEETCODE: " + "; ".join(wrong)
+    lc_reference = module.SOLUTION + "\n" + leetcode.reference_wrapper(spec)
+    prelude = harness.LEETCODE_SETUP + HELPERS + "\n" + spec.get("prelude", "")
+    run = json.loads(harness.run_leetcode(lc_reference, json.dumps(leetcode.runtime(spec)),
+                                          json.dumps(spec["examples"]), lc_reference, HELPERS))
+    if run["compile_error"]:
+        return None, f"LEETCODE Run: {run['compile_error']}"
+    for case, row in zip(spec["examples"], run["cases"]):
+        if not row["ok"]:
+            return None, f"LEETCODE Run on {case}: {row['error'] or row['output']}"
+    sub = json.loads(harness.run_drill(lc_reference, module.TESTS, prelude, leetcode.submit_shim(spec)))
+    if sub["compile_error"]:
+        return None, f"LEETCODE Submit: {sub['compile_error']}"
+    bad = [c for c in sub["cases"] if not c["ok"]]
+    if bad:
+        return None, f"LEETCODE Submit: {bad[0]['name']}: {bad[0]['why']}"
+    return {"spec": leetcode.runtime(spec), "starter": leetcode.starter(spec), "shim": leetcode.submit_shim(spec),
+            "reference": leetcode.reference_wrapper(spec), "solution": leetcode.solution_view(spec, module.SOLUTION)}, None
+
+
 def main(only):
     rows = [p for p in PROBLEMS if not only or p[0] in only]
     out, walks, failed = [], {}, 0
@@ -111,6 +140,11 @@ def main(only):
             walk_data, walk_error = make_walk(module)
             if walk_error:
                 errors = [walk_error]
+        lc_data = None
+        if not errors:
+            lc_data, lc_error = make_leetcode(module)
+            if lc_error:
+                errors = [lc_error]
         video = getattr(module, "VIDEO", "") if not errors else ""
         if video and not (isinstance(video, str) and len(video) == 11):
             errors = ["VIDEO must be an 11-character YouTube id"]
@@ -129,7 +163,7 @@ def main(only):
             "approaches": module.APPROACHES, "starter": module.STARTER,
             "solution": module.SOLUTION, "tests": module.TESTS, "traps": module.TRAPS,
             "followups": module.FOLLOWUPS, "flashcards": module.FLASHCARDS,
-            "related": module.RELATED, "video": video, "walk": walk_data is not None,
+            "related": module.RELATED, "video": video, "walk": walk_data is not None, "leetcode": lc_data,
         })
         if walk_data:
             walks[slug] = walk_data
@@ -138,7 +172,7 @@ def main(only):
         sys.exit(1)
     if only:
         return
-    data = {"patterns": [{"id": i, "name": n} for i, n in PATTERNS], "helpers": HELPERS, "harness": (ROOT / "tools" / "harness.py").read_text(), "problems": out}
+    data = {"patterns": [{"id": i, "name": n} for i, n in PATTERNS], "helpers": HELPERS, "harness": (ROOT / "tools" / "harness.py").read_text(), "lc_setup": harness.LEETCODE_SETUP, "problems": out}
     (ROOT / "problems-data.js").write_text(
         "// Built by tools/build_problems.py from content/. Do not edit by hand.\n"
         f"window.PROBLEMS = {json.dumps(data, ensure_ascii=False, indent=1)};\n"

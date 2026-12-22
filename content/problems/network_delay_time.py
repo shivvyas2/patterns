@@ -88,3 +88,9 @@ WALK = {
         "return max(best.values())": "The signal finishes when the last node hears it, or -1 if one never does."
     },
 }
+
+
+LEETCODE = {
+    "method": "networkDelayTime", "params": ["times: List[List[int]]", "n: int", "k: int"], "returns": "int", "ours": "network_delay_time",
+    "examples": [["[[2,1,1],[2,3,1],[3,4,1]]", "4", "2"], ["[[1,2,1]]", "2", "1"], ["[[1,2,1]]", "2", "2"]],
+}

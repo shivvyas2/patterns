@@ -133,3 +133,18 @@ WALK = {'call': 'c = Codec()\ns = c.serialize(build_tree([1, 2, 3, None, None, 4
            'i += 2': 'Each node consumes exactly two tokens.'}}
 
 VIDEO = 'u4JAi2JJhI8'
+
+
+LEETCODE = {
+    "design": "Codec",
+    "methods": {"serialize": ["root: TreeNode"], "deserialize": ["data: str"]},
+    "returns": {"serialize": "str", "deserialize": "TreeNode"},
+    "argnames": ["root"],
+    "examples": [["[1,2,3,null,null,4,5]"], ["[]"]],
+    "driver": (
+        "def drive(ns, args):\n"
+        "    # LeetCode's judge: deserialize(serialize(root)) must give the same tree back.\n"
+        "    root = ns['build_tree'](args[0])\n"
+        "    return ns['Codec']().deserialize(ns['Codec']().serialize(root)) or []\n"
+    ),
+}

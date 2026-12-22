@@ -93,3 +93,12 @@ WALK = {'call': 'right_side_view(build_tree([1, 2, 3, None, 5, None, 4]))',
                                     'you would see from the right.'}}
 
 VIDEO = 'd4zLyf32e3I'
+
+
+LEETCODE = {
+    "method": "rightSideView",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "List[int]",
+    "ours": "right_side_view",
+    "examples": [["[1,2,3,null,5,null,4]"], ["[1,2,3,4,null,null,null,5]"], ["[1,null,3]"], ["[]"]],
+}

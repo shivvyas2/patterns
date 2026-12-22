@@ -98,3 +98,8 @@ WALK = {
         "hi = mid - 1": "Too big: search the earlier positions."
     }
 }
+
+LEETCODE = {
+    "method": "searchMatrix", "params": ["matrix: List[List[int]]", "target: int"], "returns": "bool", "ours": "search_matrix",
+    "examples": [["[[1,3,5,7],[10,11,16,20],[23,30,34,60]]", "3"], ["[[1,3,5,7],[10,11,16,20],[23,30,34,60]]", "13"]],
+}

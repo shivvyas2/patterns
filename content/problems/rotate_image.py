@@ -100,3 +100,13 @@ WALK = {
         "row.reverse()": "Reverse each row to finish the rotation, in place."
     },
 }
+
+LEETCODE = {
+    "method": "rotate",
+    "params": ["matrix: List[List[int]]"],
+    "returns": "None",
+    "ours": "rotate",
+    "inplace": 0,
+    "note": "Do not return anything, modify matrix in-place instead.",
+    "examples": [["[[1,2,3],[4,5,6],[7,8,9]]"], ["[[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]"]],
+}

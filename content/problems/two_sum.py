@@ -73,3 +73,11 @@ WALK = {
         "seen[n] = i": "Store n only after checking, so a number can't pair with itself.",
     },
 }
+
+LEETCODE = {
+    "method": "twoSum",
+    "params": ["nums: List[int]", "target: int"],
+    "returns": "List[int]",
+    "ours": "two_sum",
+    "examples": [["[2,7,11,15]", "9"], ["[3,2,4]", "6"], ["[3,3]", "6"]],
+}

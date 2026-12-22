@@ -84,3 +84,11 @@ WALK = {
         "return prev": "When curr runs off the end, prev is the new head.",
     },
 }
+
+LEETCODE = {
+    "method": "reverseList",
+    "params": ["head: Optional[ListNode]"],
+    "returns": "Optional[ListNode]",
+    "ours": "reverse_list",
+    "examples": [["[1,2,3,4,5]"], ["[1,2]"], ["[]"]],
+}

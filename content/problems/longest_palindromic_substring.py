@@ -101,3 +101,18 @@ WALK = {
 }
 
 VIDEO = "XYQecbcd6_c"
+
+LEETCODE = {
+    "method": "longestPalindrome",
+    "params": ["s: str"],
+    "returns": "str",
+    "ours": "longest_palindrome",
+    "accept": (
+        "def accept(args, got, want):\n"
+        "    # Any longest palindrome is right: for babad, both bab and aba.\n"
+        "    s = args[0]\n"
+        "    return isinstance(got, str) and len(got) == len(want) and got == got[::-1] and got in s\n"
+    ),
+    "argnames": ["s"],
+    "examples": [['"babad"'], ['"cbbd"']],
+}

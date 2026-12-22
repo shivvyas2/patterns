@@ -86,3 +86,11 @@ WALK = {
 }
 
 VIDEO = "4RACzI5-du8"
+
+LEETCODE = {
+    "method": "countSubstrings",
+    "params": ["s: str"],
+    "returns": "int",
+    "ours": "count_substrings",
+    "examples": [['"abc"'], ['"aaa"']],
+}

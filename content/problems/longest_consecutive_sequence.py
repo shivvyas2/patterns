@@ -74,3 +74,23 @@ WALK = {'call': 'longest_consecutive([100, 4, 200, 1, 3, 2])',
            'best = max(best, length)': 'Remember the longest run so far.'}}
 
 VIDEO = 'P6RZZMu_maU'
+
+LEETCODE = {
+    "method": "longestConsecutive",
+    "params": [
+        "nums: List[int]"
+    ],
+    "returns": "int",
+    "ours": "longest_consecutive",
+    "examples": [
+        [
+            "[100,4,200,1,3,2]"
+        ],
+        [
+            "[0,3,7,2,5,8,4,6,0,1]"
+        ],
+        [
+            "[1,0,1,2]"
+        ]
+    ]
+}

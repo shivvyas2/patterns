@@ -83,3 +83,8 @@ WALK = {
         "return not stack": "An empty stack means every opener was closed."
     }
 }
+
+LEETCODE = {
+    "method": "isValid", "params": ["s: str"], "returns": "bool", "ours": "is_valid",
+    "examples": [["\"()\""], ["\"()[]{}\""], ["\"(]\""], ["\"([])\""]],
+}

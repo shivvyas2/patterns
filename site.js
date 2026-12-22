@@ -55,8 +55,10 @@
       "self.onmessage = async (e) => {",
       "  const m = e.data; await boot;",
       '  if (m.type === "init") { py.runPython(m.harness); self.postMessage({ id: m.id, ok: true }); return; }',
-      "  py.globals.set('_user_code', m.code); py.globals.set('_tests_code', m.tests); py.globals.set('_prelude', m.prelude);",
-      "  try { self.postMessage({ id: m.id, report: py.runPython('run_drill(_user_code, _tests_code, _prelude)') }); }",
+      "  py.globals.set('_user_code', m.code); py.globals.set('_tests_code', m.tests || ''); py.globals.set('_prelude', m.prelude || '');",
+      "  py.globals.set('_postlude', m.postlude || ''); py.globals.set('_spec', m.spec || ''); py.globals.set('_cases', m.cases || ''); py.globals.set('_reference', m.reference || '');",
+      "  const call = m.type === 'leetcode' ? 'run_leetcode(_user_code, _spec, _cases, _reference, _prelude)' : 'run_drill(_user_code, _tests_code, _prelude, _postlude)';",
+      "  try { self.postMessage({ id: m.id, report: py.runPython(call) }); }",
       "  catch (err) { self.postMessage({ id: m.id, error: String(err) }); }",
       "};",
     ].join("\n");
@@ -67,12 +69,11 @@
     return ready;
   }
 
-  // Runs code against checks. A run that takes over 10 seconds is stopped (likely an endless loop).
-  async function run(code, tests) {
+  // Runs code in the worker. A run that takes over 10 seconds is stopped (likely an endless loop).
+  async function ask(msg) {
     const send = await python();
-    const helpers = window.PROBLEMS?.helpers || "";
     const timeout = new Promise((resolve) => setTimeout(() => resolve({ timeout: true }), 10000));
-    const result = await Promise.race([send({ type: "run", code, tests, prelude: helpers }), timeout]);
+    const result = await Promise.race([send(msg), timeout]);
     if (result.timeout) {
       worker.terminate();
       worker = null; ready = null; waiting.clear();
@@ -80,6 +81,18 @@
     }
     if (result.error) return { compile_error: result.error, cases: [] };
     return JSON.parse(result.report);
+  }
+  // The problem's checks. With a LeetCode setup, the adapter connects class Solution to them.
+  function run(code, tests, lc) {
+    const helpers = window.PROBLEMS?.helpers || "";
+    if (!lc) return ask({ type: "run", code, tests, prelude: helpers });
+    const prelude = window.PROBLEMS.lc_setup + helpers + "\n" + (lc.spec.prelude || "");
+    return ask({ type: "run", code, tests, prelude, postlude: lc.shim });
+  }
+  // LeetCode's Run: each case is a list of input lines; Expected comes from the reference solution.
+  function runCases(code, cases, lc, solution) {
+    return ask({ type: "leetcode", code, spec: JSON.stringify(lc.spec), cases: JSON.stringify(cases),
+      reference: solution + "\n" + lc.reference, prelude: window.PROBLEMS?.helpers || "" });
   }
 
   // Activity log: one entry per solve or card review, keyed by the local calendar day.
@@ -153,6 +166,6 @@
   }
   document.addEventListener("DOMContentLoaded", badge);
 
-  window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, python,
+  window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, python,
     dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress };
 })();

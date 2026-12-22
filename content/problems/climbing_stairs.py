@@ -74,3 +74,11 @@ WALK = {
 }
 
 VIDEO = "Y0lT9Fck7qI"
+
+LEETCODE = {
+    "method": "climbStairs",
+    "params": ["n: int"],
+    "returns": "int",
+    "ours": "climb_stairs",
+    "examples": [['2'], ['3']],
+}

@@ -89,3 +89,12 @@ WALK = {'call': 'diameter_of_binary_tree(build_tree([1, 2, 3, 4, 5]))',
            'return best': 'The best bend found anywhere.'}}
 
 VIDEO = 'bkxqA8Rfv04'
+
+
+LEETCODE = {
+    "method": "diameterOfBinaryTree",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "int",
+    "ours": "diameter_of_binary_tree",
+    "examples": [["[1,2,3,4,5]"], ["[1,2]"]],
+}

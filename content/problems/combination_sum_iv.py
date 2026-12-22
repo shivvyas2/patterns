@@ -81,3 +81,11 @@ WALK = {
 }
 
 VIDEO = "dw2nMCxG0ik"
+
+LEETCODE = {
+    "method": "combinationSum4",
+    "params": ["nums: List[int]", "target: int"],
+    "returns": "int",
+    "ours": "combination_sum4",
+    "examples": [['[1,2,3]', '4'], ['[9]', '3']],
+}

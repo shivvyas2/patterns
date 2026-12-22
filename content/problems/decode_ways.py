@@ -86,3 +86,11 @@ WALK = {
 }
 
 VIDEO = "6aEyTjOwlJU"
+
+LEETCODE = {
+    "method": "numDecodings",
+    "params": ["s: str"],
+    "returns": "int",
+    "ours": "num_decodings",
+    "examples": [['"12"'], ['"226"'], ['"06"']],
+}

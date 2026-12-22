@@ -52,14 +52,27 @@
     <div class="section-head">
       <h2 id="h-solve">Solve it</h2>
       <span class="row">
+        <span class="pill">Python3</span>
+        <a class="btn" id="lc-open" target="_blank" rel="noopener">Open on LeetCode</a>
         <button type="button" class="btn" id="reset">Start over</button>
         <button type="button" class="btn" id="show">Show the solution</button>
-        <button type="button" class="btn primary" id="run">Run the checks</button>
+        <button type="button" class="btn" id="run" title="Ctrl or Cmd + '">Run</button>
+        <button type="button" class="btn primary" id="submit" title="Ctrl or Cmd + Enter">Submit</button>
       </span>
     </div>
-    <p class="small">Python. Runs in your browser; nothing is sent anywhere. ListNode and TreeNode are ready to use, as on LeetCode. The first run takes a few seconds to start Python.</p>
+    <p class="small" id="solve-help">Set up as on LeetCode. Run tries your code on the test cases below, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python.</p>
     <textarea id="editor" spellcheck="false" aria-label="Your code" rows="16"></textarea>
-    <div id="result" aria-live="polite"></div>
+    <div class="console">
+      <div class="console-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-cases" aria-selected="true">Testcase</button>
+        <button type="button" role="tab" id="tab-result" aria-selected="false">Test result</button>
+      </div>
+      <div id="cases-pane" role="tabpanel">
+        <div class="case-tabs" id="case-tabs"></div>
+        <div id="case-fields"></div>
+      </div>
+      <div id="result" role="tabpanel" aria-live="polite" hidden></div>
+    </div>
   </section>
 
   <div class="cols">
@@ -160,11 +173,16 @@
   }
   if (p.walk) mountWalk($("walk"), p.slug);
 
-  // Your code is kept in this browser per problem.
-  const KEY = "patterns-code.v1";
+  // Your code is kept in this browser per problem. LeetCode-style code has its own store.
+  const lcSetup = p.leetcode;
+  const KEY = lcSetup ? "patterns-code.v2" : "patterns-code.v1";
+  const starter = lcSetup ? lcSetup.starter : p.starter, solutionText = lcSetup ? lcSetup.solution : p.solution;
   const saved = read(KEY, {});
   const editor = $("editor");
-  editor.value = saved[p.slug] || p.starter;
+  // Code written before the LeetCode setup (plain functions) still passes Submit, so it is not hidden.
+  editor.value = saved[p.slug] || (lcSetup && read("patterns-code.v1", {})[p.slug]) || starter;
+  $("lc-open").href = p.url;
+  if (p.premium) $("lc-open").textContent = "Open on LeetCode (Premium)";
   editor.addEventListener("input", () => { saved[p.slug] = editor.value; write(KEY, saved); });
   editor.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
@@ -173,38 +191,135 @@
       editor.setRangeText("    ", s, editor.selectionEnd, "end");
       editor.dispatchEvent(new Event("input"));
     }
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); check(); }
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); submit(); }
+    if (e.key === "'" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); runCasesNow(); }
   });
   $("reset").addEventListener("click", () => {
-    editor.value = p.starter;
+    editor.value = starter;
     delete saved[p.slug]; write(KEY, saved);
   });
   $("show").addEventListener("click", () => {
     const shown = $("show").dataset.shown === "1";
-    if (!shown) { $("show").dataset.mine = editor.value; editor.value = p.solution; $("show").textContent = "Back to my code"; }
-    else { editor.value = $("show").dataset.mine || p.starter; $("show").textContent = "Show the solution"; }
+    if (!shown) { $("show").dataset.mine = editor.value; editor.value = solutionText; $("show").textContent = "Back to my code"; }
+    else { editor.value = $("show").dataset.mine || starter; $("show").textContent = "Show the solution"; }
     $("show").dataset.shown = shown ? "0" : "1";
   });
 
-  async function check() {
-    const out = $("result");
+  // Console tabs, as on LeetCode.
+  function tab(which) {
+    $("tab-cases").setAttribute("aria-selected", String(which === "cases"));
+    $("tab-result").setAttribute("aria-selected", String(which === "result"));
+    $("cases-pane").hidden = which !== "cases";
+    $("result").hidden = which !== "result";
+  }
+  $("tab-cases").addEventListener("click", () => tab("cases"));
+  $("tab-result").addEventListener("click", () => tab("result"));
+
+  // Test cases: LeetCode's examples to start; edit them or add your own. Kept per problem.
+  const CASE_KEY = "patterns-cases.v1";
+  const allCases = read(CASE_KEY, {});
+  let cases = lcSetup ? (allCases[p.slug] || lcSetup.spec.examples).map((c) => [...c]) : [];
+  let pick = 0;
+  const labels = !lcSetup ? [] : lcSetup.spec.argnames
+    || (lcSetup.spec.design ? ["operations", "arguments"] : lcSetup.spec.params.map((x) => x.split(":")[0].trim()));
+  const saveCases = () => { allCases[p.slug] = cases; write(CASE_KEY, allCases); };
+  function drawCases() {
+    const tabs = $("case-tabs"); tabs.textContent = "";
+    cases.forEach((_, i) => {
+      const b = el("button", "case-tab", `Case ${i + 1}`); b.type = "button";
+      b.setAttribute("aria-pressed", String(i === pick));
+      b.addEventListener("click", () => { pick = i; drawCases(); });
+      tabs.appendChild(b);
+    });
+    const add = el("button", "case-tab ghost", "+ Add"); add.type = "button";
+    add.addEventListener("click", () => { if (cases.length < 10) { cases.push([...cases[pick]]); pick = cases.length - 1; saveCases(); drawCases(); } });
+    tabs.appendChild(add);
+    if (cases.length > 1) {
+      const del = el("button", "case-tab ghost", "Remove this case"); del.type = "button";
+      del.addEventListener("click", () => { cases.splice(pick, 1); pick = Math.max(0, pick - 1); saveCases(); drawCases(); });
+      tabs.appendChild(del);
+    }
+    const back = el("button", "case-tab ghost", "Reset cases"); back.type = "button";
+    back.addEventListener("click", () => { cases = lcSetup.spec.examples.map((c) => [...c]); pick = 0; delete allCases[p.slug]; write(CASE_KEY, allCases); drawCases(); });
+    tabs.appendChild(back);
+    const box = $("case-fields"); box.textContent = "";
+    labels.forEach((name, j) => {
+      const lab = el("label", "case-field");
+      lab.appendChild(el("span", "mono small", `${name} =`));
+      const input = el("textarea", "mono");
+      input.rows = 1; input.spellcheck = false; input.value = cases[pick][j] ?? "";
+      input.addEventListener("input", () => { cases[pick][j] = input.value; saveCases(); });
+      lab.appendChild(input);
+      box.appendChild(lab);
+    });
+  }
+  if (lcSetup) drawCases();
+  else { $("run").hidden = true; $("tab-cases").hidden = true; tab("result"); }
+
+  const busy = (on) => { $("run").disabled = on; $("submit").disabled = on; };
+  function verdict(out, ok, title, detail) {
+    const v = el("div", "verdict " + (ok ? "good" : "bad"));
+    v.appendChild(el("strong", "", title));
+    if (detail) v.appendChild(el("span", "small", detail));
+    out.appendChild(v);
+  }
+  const io = (box, name, text, cls = "") => {
+    box.appendChild(el("span", "io-label small", name));
+    box.appendChild(el("pre", "io " + cls, text));
+  };
+
+  async function runCasesNow() {
+    if (!lcSetup) return submit();
+    const out = $("result"); tab("result");
+    out.textContent = ""; out.appendChild(el("p", "small", "Running…"));
+    busy(true);
+    const report = await window.Site.runCases(editor.value, cases, lcSetup, p.solution);
+    busy(false);
     out.textContent = "";
-    out.appendChild(el("p", "small", "Running…"));
-    $("run").disabled = true;
-    const report = await run(editor.value, p.tests);
-    $("run").disabled = false;
+    if (report.compile_error) { verdict(out, false, "Compile error", report.compile_error); return; }
+    const crashed = report.cases.some((c) => c.error && c.expected !== null);
+    const all = report.cases.every((c) => c.ok);
+    verdict(out, all, all ? "Accepted" : crashed ? "Runtime error" : "Wrong answer",
+      `${report.cases.filter((c) => c.ok).length} of ${report.cases.length} test cases pass`);
+    const tabs = el("div", "case-tabs"), detail = el("div", "case-detail");
+    let shown = report.cases.findIndex((c) => !c.ok); if (shown < 0) shown = 0;
+    const show = (i) => {
+      [...tabs.children].forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      const c = report.cases[i]; detail.textContent = "";
+      io(detail, "Input", labels.map((n, j) => `${n} =\n${cases[i][j]}`).join("\n"));
+      if (c.stdout) io(detail, "Stdout", c.stdout);
+      if (c.error) io(detail, c.expected === null ? "Problem with this test case" : "Error", c.error, "bad");
+      if (c.output !== null) io(detail, "Output", c.output, c.ok ? "" : "bad");
+      if (c.expected !== null) io(detail, "Expected", c.expected);
+    };
+    report.cases.forEach((c, i) => {
+      const b = el("button", "case-tab " + (c.ok ? "ok" : "no"), `Case ${i + 1}`); b.type = "button";
+      b.addEventListener("click", () => show(i));
+      tabs.appendChild(b);
+    });
+    out.append(tabs, detail);
+    show(shown);
+  }
+
+  async function submit() {
+    const out = $("result"); tab("result");
+    out.textContent = ""; out.appendChild(el("p", "small", "Submitting…"));
+    busy(true);
+    const report = await run(editor.value, p.tests, lcSetup);
+    busy(false);
     out.textContent = "";
-    if (report.compile_error) { out.appendChild(el("p", "note bad", report.compile_error)); return; }
+    if (report.compile_error) { verdict(out, false, "Compile error", report.compile_error); return; }
     const passed = report.cases.filter((c) => c.ok).length;
     const all = passed === report.cases.length;
-    out.appendChild(el("p", "note " + (all ? "good" : "bad"), all ? `All ${passed} checks pass.` : `${passed} of ${report.cases.length} checks pass.`));
+    verdict(out, all, all ? "Accepted" : "Wrong answer", `${passed} of ${report.cases.length} checks pass`);
     const ul = el("ul", "cases");
-    for (const c of report.cases) ul.appendChild(el("li", c.ok ? "ok" : "bad", (c.ok ? "Pass: " : "Fail: ") + c.name + (c.ok ? "" : ". " + c.why)));
+    for (const c of [...report.cases].sort((a, b) => a.ok - b.ok)) ul.appendChild(el("li", c.ok ? "ok" : "bad", (c.ok ? "Pass: " : "Fail: ") + c.name + (c.ok ? "" : ". " + c.why)));
     out.appendChild(ul);
-    if (report.stdout) { const pre = el("pre", "", report.stdout); out.appendChild(pre); }
+    if (report.stdout) io(out, "Stdout", report.stdout);
     if (all && $("show").dataset.shown !== "1") { markSolved(p.slug); window.Site.logActivity("solve", p.slug); }
   }
-  $("run").addEventListener("click", check);
+  $("run").addEventListener("click", runCasesNow);
+  $("submit").addEventListener("click", submit);
 })();
 </script>
 </body>

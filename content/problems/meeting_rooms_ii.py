@@ -82,3 +82,9 @@ WALK = {
         "rooms = max(rooms, len(ends))": "The heap size is how many rooms are in use. Keep the peak."
     },
 }
+
+
+LEETCODE = {
+    "method": "minMeetingRooms", "params": ["intervals: List[List[int]]"], "returns": "int", "ours": "min_meeting_rooms",
+    "examples": [["[[0,30],[5,10],[15,20]]"], ["[[7,10],[2,4]]"]],
+}

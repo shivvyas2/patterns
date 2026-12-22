@@ -122,3 +122,9 @@ WALK = {
         "second.next = a": "Then the next front node."
     }
 }
+
+LEETCODE = {
+    "method": "reorderList", "params": ["head: Optional[ListNode]"], "returns": "None", "ours": "reorder_list",
+    "inplace": 0, "note": "Do not return anything, modify head in-place instead.",
+    "examples": [["[1,2,3,4]"], ["[1,2,3,4,5]"]],
+}

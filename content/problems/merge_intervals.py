@@ -75,3 +75,9 @@ WALK = {
         "merged.append([start, end])": "No overlap: start a new interval."
     },
 }
+
+
+LEETCODE = {
+    "method": "merge", "params": ["intervals: List[List[int]]"], "returns": "List[List[int]]", "ours": "merge",
+    "examples": [["[[1,3],[2,6],[8,10],[15,18]]"], ["[[1,4],[4,5]]"], ["[[4,7],[1,4]]"]],
+}

@@ -96,3 +96,12 @@ WALK = {'call': 'level_order(build_tree([3, 9, 20, None, None, 15, 7]))',
            'levels.append(level)': 'The level is finished; store its row.'}}
 
 VIDEO = '6ZnyEApgFYg'
+
+
+LEETCODE = {
+    "method": "levelOrder",
+    "params": ["root: Optional[TreeNode]"],
+    "returns": "List[List[int]]",
+    "ours": "level_order",
+    "examples": [["[3,9,20,null,null,15,7]"], ["[1]"], ["[]"]],
+}

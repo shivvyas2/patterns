@@ -98,3 +98,9 @@ WALK = {
         "return [[r, c] for r, c in pacific & atlantic]": "Cells that reach both oceans are the answer."
     },
 }
+
+
+LEETCODE = {
+    "method": "pacificAtlantic", "params": ["heights: List[List[int]]"], "returns": "List[List[int]]", "ours": "pacific_atlantic",
+    "order": "any", "examples": [["[[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]"], ["[[1]]"]],
+}

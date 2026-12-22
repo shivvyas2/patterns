@@ -87,3 +87,8 @@ WALK = {
         "return lo": "The smallest speed that still works."
     }
 }
+
+LEETCODE = {
+    "method": "minEatingSpeed", "params": ["piles: List[int]", "h: int"], "returns": "int", "ours": "min_eating_speed",
+    "examples": [["[3,6,7,11]", "8"], ["[30,11,23,4,20]", "5"], ["[30,11,23,4,20]", "6"]],
+}

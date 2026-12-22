@@ -88,3 +88,9 @@ WALK = {
         "return True": "n - 1 edges and no cycle means connected: a tree."
     },
 }
+
+
+LEETCODE = {
+    "method": "validTree", "params": ["n: int", "edges: List[List[int]]"], "returns": "bool", "ours": "valid_tree",
+    "examples": [["5", "[[0,1],[0,2],[0,3],[1,4]]"], ["5", "[[0,1],[1,2],[2,3],[1,3],[1,4]]"]],
+}

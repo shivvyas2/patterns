@@ -79,3 +79,12 @@ WALK = {'call': 'find_kth_largest([3, 2, 1, 5, 6, 4], 2)',
            'return heap[0]': 'The smallest of the k largest is the kth largest.'}}
 
 VIDEO = 'XEmy13g1Qxc'
+
+
+LEETCODE = {
+    "method": "findKthLargest",
+    "params": ["nums: List[int]", "k: int"],
+    "returns": "int",
+    "ours": "find_kth_largest",
+    "examples": [["[3,2,1,5,6,4]", "2"], ["[3,2,3,1,2,4,5,5,6]", "4"]],
+}

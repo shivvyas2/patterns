@@ -94,3 +94,8 @@ WALK = {
         "return dummy.next": "Skip the placeholder."
     }
 }
+
+LEETCODE = {
+    "method": "mergeTwoLists", "params": ["list1: Optional[ListNode]", "list2: Optional[ListNode]"], "returns": "Optional[ListNode]", "ours": "merge_two_lists",
+    "examples": [["[1,2,4]", "[1,3,4]"], ["[]", "[]"], ["[]", "[0]"]],
+}
