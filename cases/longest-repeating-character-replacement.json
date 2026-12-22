@@ -1,0 +1,1 @@
+{"method":"characterReplacement","params":["s: str","k: int"],"returns":"int","order":null,"inplace":null,"cases":[{"args":["ABAB",2],"expected":4},{"args":["AABABBA",1],"expected":4},{"args":["ABCDDDE",2],"expected":5},{"args":["AAAA",0],"expected":4},{"args":["ABCD",0],"expected":1},{"args":["ABCD",3],"expected":4},{"args":["",5],"expected":0}]}

@@ -1,0 +1,1 @@
+{"method":"kthSmallest","params":["root: Optional[TreeNode]","k: int"],"returns":"int","order":null,"inplace":null,"cases":[{"args":[[3,1,4,null,2],1],"expected":1},{"args":[[5,3,6,2,4,null,null,1],3],"expected":3},{"args":[[5,3,6,2,4,null,null,1],6],"expected":6},{"args":[[9],1],"expected":9},{"args":[[0,-3,3],1],"expected":-3},{"args":[[2,1,3],2],"expected":2}]}

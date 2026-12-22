@@ -1,0 +1,1 @@
+{"method":"diameterOfBinaryTree","params":["root: Optional[TreeNode]"],"returns":"int","order":null,"inplace":null,"cases":[{"args":[[1,2,3,4,5]],"expected":3},{"args":[[1,2]],"expected":1},{"args":[[1]],"expected":0},{"args":[null],"expected":0},{"args":[[1,2,null,3,4,5,null,null,6]],"expected":4}]}

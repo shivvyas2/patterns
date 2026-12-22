@@ -1,0 +1,1 @@
+{"method":"invertTree","params":["root: Optional[TreeNode]"],"returns":"Optional[TreeNode]","order":null,"inplace":null,"cases":[{"args":[[4,2,7,1,3,6,9]],"expected":[4,7,2,9,6,3,1]},{"args":[[2,1,3]],"expected":[2,3,1]},{"args":[null],"expected":null},{"args":[[1,2]],"expected":[1,null,2]}]}

@@ -182,7 +182,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        \n",
     "shim": "if 'contains_duplicate' not in globals():\n    def contains_duplicate(*args, **kwargs):\n        return Solution().containsDuplicate(*args, **kwargs)\n",
     "reference": "_reference_contains_duplicate = contains_duplicate\nclass Solution:\n    def containsDuplicate(self, *args, **kwargs):\n        return _reference_contains_duplicate(*args, **kwargs)\n",
-    "solution": "def contains_duplicate(nums: list[int]) -> bool:\n    seen = set()\n    for n in nums:\n        if n in seen:\n            return True\n        seen.add(n)\n    return False\n\n\nclass Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        return contains_duplicate(nums)\n"
+    "solution": "def contains_duplicate(nums: list[int]) -> bool:\n    seen = set()\n    for n in nums:\n        if n in seen:\n            return True\n        seen.add(n)\n    return False\n\n\nclass Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        return contains_duplicate(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {boolean}\n */\nvar containsDuplicate = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -283,7 +284,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        \n",
     "shim": "if 'is_anagram' not in globals():\n    def is_anagram(*args, **kwargs):\n        return Solution().isAnagram(*args, **kwargs)\n",
     "reference": "_reference_is_anagram = is_anagram\nclass Solution:\n    def isAnagram(self, *args, **kwargs):\n        return _reference_is_anagram(*args, **kwargs)\n",
-    "solution": "def is_anagram(s: str, t: str) -> bool:\n    if len(s) != len(t):\n        return False\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in t:\n        if counts.get(ch, 0) == 0:\n            return False\n        counts[ch] -= 1\n    return True\n\n\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        return is_anagram(s, t)\n"
+    "solution": "def is_anagram(s: str, t: str) -> bool:\n    if len(s) != len(t):\n        return False\n    counts = {}\n    for ch in s:\n        counts[ch] = counts.get(ch, 0) + 1\n    for ch in t:\n        if counts.get(ch, 0) == 0:\n            return False\n        counts[ch] -= 1\n    return True\n\n\nclass Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        return is_anagram(s, t)\n",
+    "js": "/**\n * @param {string} s\n * @param {string} t\n * @return {boolean}\n */\nvar isAnagram = function(s, t) {\n    \n};\n"
    }
   },
   {
@@ -387,7 +389,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        \n",
     "shim": "if 'two_sum' not in globals():\n    def two_sum(*args, **kwargs):\n        return Solution().twoSum(*args, **kwargs)\n",
     "reference": "_reference_two_sum = two_sum\nclass Solution:\n    def twoSum(self, *args, **kwargs):\n        return _reference_two_sum(*args, **kwargs)\n",
-    "solution": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # number -> its index\n    for i, n in enumerate(nums):\n        partner = target - n\n        if partner in seen:\n            return [seen[partner], i]\n        seen[n] = i\n    return []\n\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        return two_sum(nums, target)\n"
+    "solution": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen = {}  # number -> its index\n    for i, n in enumerate(nums):\n        partner = target - n\n        if partner in seen:\n            return [seen[partner], i]\n        seen[n] = i\n    return []\n\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        return two_sum(nums, target)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} target\n * @return {number[]}\n */\nvar twoSum = function(nums, target) {\n    \n};\n"
    }
   },
   {
@@ -495,7 +498,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        \n",
     "shim": "if 'group_anagrams' not in globals():\n    def group_anagrams(*args, **kwargs):\n        return Solution().groupAnagrams(*args, **kwargs)\n",
     "reference": "_reference_group_anagrams = group_anagrams\nclass Solution:\n    def groupAnagrams(self, *args, **kwargs):\n        return _reference_group_anagrams(*args, **kwargs)\n",
-    "solution": "def group_anagrams(strs: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in strs:\n        key = \"\".join(sorted(word))  # same for every anagram of word\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())\n\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        return group_anagrams(strs)\n"
+    "solution": "def group_anagrams(strs: list[str]) -> list[list[str]]:\n    groups = {}\n    for word in strs:\n        key = \"\".join(sorted(word))  # same for every anagram of word\n        groups.setdefault(key, []).append(word)\n    return list(groups.values())\n\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        return group_anagrams(strs)\n",
+    "js": "/**\n * @param {string[]} strs\n * @return {character[][]}\n */\nvar groupAnagrams = function(strs) {\n    \n};\n"
    }
   },
   {
@@ -607,7 +611,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        \n",
     "shim": "if 'top_k_frequent' not in globals():\n    def top_k_frequent(*args, **kwargs):\n        return Solution().topKFrequent(*args, **kwargs)\n",
     "reference": "_reference_top_k_frequent = top_k_frequent\nclass Solution:\n    def topKFrequent(self, *args, **kwargs):\n        return _reference_top_k_frequent(*args, **kwargs)\n",
-    "solution": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    counts = {}\n    for n in nums:\n        counts[n] = counts.get(n, 0) + 1\n    buckets = [[] for _ in range(len(nums) + 1)]  # buckets[c] = values seen c times\n    for value, c in counts.items():\n        buckets[c].append(value)\n    out = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for value in buckets[c]:\n            out.append(value)\n            if len(out) == k:\n                return out\n    return out\n\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        return top_k_frequent(nums, k)\n"
+    "solution": "def top_k_frequent(nums: list[int], k: int) -> list[int]:\n    counts = {}\n    for n in nums:\n        counts[n] = counts.get(n, 0) + 1\n    buckets = [[] for _ in range(len(nums) + 1)]  # buckets[c] = values seen c times\n    for value, c in counts.items():\n        buckets[c].append(value)\n    out = []\n    for c in range(len(buckets) - 1, 0, -1):\n        for value in buckets[c]:\n            out.append(value)\n            if len(out) == k:\n                return out\n    return out\n\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        return top_k_frequent(nums, k)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number[]}\n */\nvar topKFrequent = function(nums, k) {\n    \n};\n"
    }
   },
   {
@@ -811,7 +816,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        \n",
     "shim": "if 'product_except_self' not in globals():\n    def product_except_self(*args, **kwargs):\n        return Solution().productExceptSelf(*args, **kwargs)\n",
     "reference": "_reference_product_except_self = product_except_self\nclass Solution:\n    def productExceptSelf(self, *args, **kwargs):\n        return _reference_product_except_self(*args, **kwargs)\n",
-    "solution": "def product_except_self(nums: list[int]) -> list[int]:\n    n = len(nums)\n    out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left          # product of everything left of i\n        left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right        # times product of everything right of i\n        right *= nums[i]\n    return out\n\n\nclass Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        return product_except_self(nums)\n"
+    "solution": "def product_except_self(nums: list[int]) -> list[int]:\n    n = len(nums)\n    out = [1] * n\n    left = 1\n    for i in range(n):\n        out[i] = left          # product of everything left of i\n        left *= nums[i]\n    right = 1\n    for i in range(n - 1, -1, -1):\n        out[i] *= right        # times product of everything right of i\n        right *= nums[i]\n    return out\n\n\nclass Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        return product_except_self(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number[]}\n */\nvar productExceptSelf = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -912,7 +918,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'longest_consecutive' not in globals():\n    def longest_consecutive(*args, **kwargs):\n        return Solution().longestConsecutive(*args, **kwargs)\n",
     "reference": "_reference_longest_consecutive = longest_consecutive\nclass Solution:\n    def longestConsecutive(self, *args, **kwargs):\n        return _reference_longest_consecutive(*args, **kwargs)\n",
-    "solution": "def longest_consecutive(nums: list[int]) -> int:\n    values = set(nums)\n    best = 0\n    for n in values:\n        if n - 1 in values:\n            continue           # not the start of a run\n        length = 1\n        while n + length in values:\n            length += 1\n        best = max(best, length)\n    return best\n\n\nclass Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        return longest_consecutive(nums)\n"
+    "solution": "def longest_consecutive(nums: list[int]) -> int:\n    values = set(nums)\n    best = 0\n    for n in values:\n        if n - 1 in values:\n            continue           # not the start of a run\n        length = 1\n        while n + length in values:\n            length += 1\n        best = max(best, length)\n    return best\n\n\nclass Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        return longest_consecutive(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar longestConsecutive = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -1013,7 +1020,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        \n",
     "shim": "if 'is_palindrome' not in globals():\n    def is_palindrome(*args, **kwargs):\n        return Solution().isPalindrome(*args, **kwargs)\n",
     "reference": "_reference_is_palindrome = is_palindrome\nclass Solution:\n    def isPalindrome(self, *args, **kwargs):\n        return _reference_is_palindrome(*args, **kwargs)\n",
-    "solution": "def is_palindrome(s: str) -> bool:\n    left, right = 0, len(s) - 1\n    while left < right:\n        if not s[left].isalnum():\n            left += 1\n        elif not s[right].isalnum():\n            right -= 1\n        else:\n            if s[left].lower() != s[right].lower():\n                return False\n            left += 1\n            right -= 1\n    return True\n\n\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        return is_palindrome(s)\n"
+    "solution": "def is_palindrome(s: str) -> bool:\n    left, right = 0, len(s) - 1\n    while left < right:\n        if not s[left].isalnum():\n            left += 1\n        elif not s[right].isalnum():\n            right -= 1\n        else:\n            if s[left].lower() != s[right].lower():\n                return False\n            left += 1\n            right -= 1\n    return True\n\n\nclass Solution:\n    def isPalindrome(self, s: str) -> bool:\n        return is_palindrome(s)\n",
+    "js": "/**\n * @param {string} s\n * @return {boolean}\n */\nvar isPalindrome = function(s) {\n    \n};\n"
    }
   },
   {
@@ -1117,7 +1125,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        \n",
     "shim": "if 'two_sum_ii' not in globals():\n    def two_sum_ii(*args, **kwargs):\n        return Solution().twoSum(*args, **kwargs)\n",
     "reference": "_reference_two_sum_ii = two_sum_ii\nclass Solution:\n    def twoSum(self, *args, **kwargs):\n        return _reference_two_sum_ii(*args, **kwargs)\n",
-    "solution": "def two_sum_ii(numbers: list[int], target: int) -> list[int]:\n    left, right = 0, len(numbers) - 1\n    while left < right:\n        total = numbers[left] + numbers[right]\n        if total == target:\n            return [left + 1, right + 1]   # answers are 1-based\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return []\n\n\nclass Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        return two_sum_ii(numbers, target)\n"
+    "solution": "def two_sum_ii(numbers: list[int], target: int) -> list[int]:\n    left, right = 0, len(numbers) - 1\n    while left < right:\n        total = numbers[left] + numbers[right]\n        if total == target:\n            return [left + 1, right + 1]   # answers are 1-based\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return []\n\n\nclass Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        return two_sum_ii(numbers, target)\n",
+    "js": "/**\n * @param {number[]} numbers\n * @param {number} target\n * @return {number[]}\n */\nvar twoSum = function(numbers, target) {\n    \n};\n"
    }
   },
   {
@@ -1219,7 +1228,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        \n",
     "shim": "if 'three_sum' not in globals():\n    def three_sum(*args, **kwargs):\n        return Solution().threeSum(*args, **kwargs)\n",
     "reference": "_reference_three_sum = three_sum\nclass Solution:\n    def threeSum(self, *args, **kwargs):\n        return _reference_three_sum(*args, **kwargs)\n",
-    "solution": "def three_sum(nums: list[int]) -> list[list[int]]:\n    nums = sorted(nums)\n    out = []\n    for i, first in enumerate(nums):\n        if first > 0:\n            break                       # the rest are positive, no zero sum possible\n        if i > 0 and first == nums[i - 1]:\n            continue                    # same first value as before\n        left, right = i + 1, len(nums) - 1\n        while left < right:\n            total = first + nums[left] + nums[right]\n            if total < 0:\n                left += 1\n            elif total > 0:\n                right -= 1\n            else:\n                out.append([first, nums[left], nums[right]])\n                left += 1\n                while left < right and nums[left] == nums[left - 1]:\n                    left += 1           # skip repeated second values\n    return out\n\n\nclass Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        return three_sum(nums)\n"
+    "solution": "def three_sum(nums: list[int]) -> list[list[int]]:\n    nums = sorted(nums)\n    out = []\n    for i, first in enumerate(nums):\n        if first > 0:\n            break                       # the rest are positive, no zero sum possible\n        if i > 0 and first == nums[i - 1]:\n            continue                    # same first value as before\n        left, right = i + 1, len(nums) - 1\n        while left < right:\n            total = first + nums[left] + nums[right]\n            if total < 0:\n                left += 1\n            elif total > 0:\n                right -= 1\n            else:\n                out.append([first, nums[left], nums[right]])\n                left += 1\n                while left < right and nums[left] == nums[left - 1]:\n                    left += 1           # skip repeated second values\n    return out\n\n\nclass Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        return three_sum(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number[][]}\n */\nvar threeSum = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -1317,7 +1327,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def maxArea(self, height: List[int]) -> int:\n        \n",
     "shim": "if 'max_area' not in globals():\n    def max_area(*args, **kwargs):\n        return Solution().maxArea(*args, **kwargs)\n",
     "reference": "_reference_max_area = max_area\nclass Solution:\n    def maxArea(self, *args, **kwargs):\n        return _reference_max_area(*args, **kwargs)\n",
-    "solution": "def max_area(height: list[int]) -> int:\n    left, right = 0, len(height) - 1\n    best = 0\n    while left < right:\n        h = min(height[left], height[right])\n        best = max(best, h * (right - left))\n        if height[left] < height[right]:\n            left += 1       # the shorter bar can't do better with a smaller width\n        else:\n            right -= 1\n    return best\n\n\nclass Solution:\n    def maxArea(self, height: List[int]) -> int:\n        return max_area(height)\n"
+    "solution": "def max_area(height: list[int]) -> int:\n    left, right = 0, len(height) - 1\n    best = 0\n    while left < right:\n        h = min(height[left], height[right])\n        best = max(best, h * (right - left))\n        if height[left] < height[right]:\n            left += 1       # the shorter bar can't do better with a smaller width\n        else:\n            right -= 1\n    return best\n\n\nclass Solution:\n    def maxArea(self, height: List[int]) -> int:\n        return max_area(height)\n",
+    "js": "/**\n * @param {number[]} height\n * @return {number}\n */\nvar maxArea = function(height) {\n    \n};\n"
    }
   },
   {
@@ -1414,7 +1425,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def trap(self, height: List[int]) -> int:\n        \n",
     "shim": "if 'trap' not in globals():\n    def trap(*args, **kwargs):\n        return Solution().trap(*args, **kwargs)\n",
     "reference": "_reference_trap = trap\nclass Solution:\n    def trap(self, *args, **kwargs):\n        return _reference_trap(*args, **kwargs)\n",
-    "solution": "def trap(height: list[int]) -> int:\n    left, right = 0, len(height) - 1\n    left_max = right_max = 0\n    water = 0\n    while left < right:\n        if height[left] < height[right]:\n            left_max = max(left_max, height[left])\n            water += left_max - height[left]   # right side is at least as tall\n            left += 1\n        else:\n            right_max = max(right_max, height[right])\n            water += right_max - height[right]\n            right -= 1\n    return water\n\n\nclass Solution:\n    def trap(self, height: List[int]) -> int:\n        return trap(height)\n"
+    "solution": "def trap(height: list[int]) -> int:\n    left, right = 0, len(height) - 1\n    left_max = right_max = 0\n    water = 0\n    while left < right:\n        if height[left] < height[right]:\n            left_max = max(left_max, height[left])\n            water += left_max - height[left]   # right side is at least as tall\n            left += 1\n        else:\n            right_max = max(right_max, height[right])\n            water += right_max - height[right]\n            right -= 1\n    return water\n\n\nclass Solution:\n    def trap(self, height: List[int]) -> int:\n        return trap(height)\n",
+    "js": "/**\n * @param {number[]} height\n * @return {number}\n */\nvar trap = function(height) {\n    \n};\n"
    }
   },
   {
@@ -1512,7 +1524,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        \n",
     "shim": "if 'max_profit' not in globals():\n    def max_profit(*args, **kwargs):\n        return Solution().maxProfit(*args, **kwargs)\n",
     "reference": "_reference_max_profit = max_profit\nclass Solution:\n    def maxProfit(self, *args, **kwargs):\n        return _reference_max_profit(*args, **kwargs)\n",
-    "solution": "def max_profit(prices: list[int]) -> int:\n    lowest = float(\"inf\")\n    best = 0\n    for price in prices:\n        lowest = min(lowest, price)\n        best = max(best, price - lowest)\n    return best\n\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        return max_profit(prices)\n"
+    "solution": "def max_profit(prices: list[int]) -> int:\n    lowest = float(\"inf\")\n    best = 0\n    for price in prices:\n        lowest = min(lowest, price)\n        best = max(best, price - lowest)\n    return best\n\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        return max_profit(prices)\n",
+    "js": "/**\n * @param {number[]} prices\n * @return {number}\n */\nvar maxProfit = function(prices) {\n    \n};\n"
    }
   },
   {
@@ -1613,7 +1626,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        \n",
     "shim": "if 'length_of_longest_substring' not in globals():\n    def length_of_longest_substring(*args, **kwargs):\n        return Solution().lengthOfLongestSubstring(*args, **kwargs)\n",
     "reference": "_reference_length_of_longest_substring = length_of_longest_substring\nclass Solution:\n    def lengthOfLongestSubstring(self, *args, **kwargs):\n        return _reference_length_of_longest_substring(*args, **kwargs)\n",
-    "solution": "def length_of_longest_substring(s: str) -> int:\n    last = {}   # character -> index where we last saw it\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1       # drop everything up to the earlier copy\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best\n\n\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        return length_of_longest_substring(s)\n"
+    "solution": "def length_of_longest_substring(s: str) -> int:\n    last = {}   # character -> index where we last saw it\n    left = 0\n    best = 0\n    for right, ch in enumerate(s):\n        if ch in last and last[ch] >= left:\n            left = last[ch] + 1       # drop everything up to the earlier copy\n        last[ch] = right\n        best = max(best, right - left + 1)\n    return best\n\n\nclass Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        return length_of_longest_substring(s)\n",
+    "js": "/**\n * @param {string} s\n * @return {number}\n */\nvar lengthOfLongestSubstring = function(s) {\n    \n};\n"
    }
   },
   {
@@ -1714,7 +1728,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        \n",
     "shim": "if 'character_replacement' not in globals():\n    def character_replacement(*args, **kwargs):\n        return Solution().characterReplacement(*args, **kwargs)\n",
     "reference": "_reference_character_replacement = character_replacement\nclass Solution:\n    def characterReplacement(self, *args, **kwargs):\n        return _reference_character_replacement(*args, **kwargs)\n",
-    "solution": "def character_replacement(s: str, k: int) -> int:\n    counts = {}\n    left = 0\n    most = 0   # highest count of one letter seen in any window so far\n    best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n        most = max(most, counts[ch])\n        while (right - left + 1) - most > k:\n            counts[s[left]] -= 1\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n\n\nclass Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        return character_replacement(s, k)\n"
+    "solution": "def character_replacement(s: str, k: int) -> int:\n    counts = {}\n    left = 0\n    most = 0   # highest count of one letter seen in any window so far\n    best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n        most = max(most, counts[ch])\n        while (right - left + 1) - most > k:\n            counts[s[left]] -= 1\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n\n\nclass Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        return character_replacement(s, k)\n",
+    "js": "/**\n * @param {string} s\n * @param {number} k\n * @return {number}\n */\nvar characterReplacement = function(s, k) {\n    \n};\n"
    }
   },
   {
@@ -1814,7 +1829,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        \n",
     "shim": "if 'check_inclusion' not in globals():\n    def check_inclusion(*args, **kwargs):\n        return Solution().checkInclusion(*args, **kwargs)\n",
     "reference": "_reference_check_inclusion = check_inclusion\nclass Solution:\n    def checkInclusion(self, *args, **kwargs):\n        return _reference_check_inclusion(*args, **kwargs)\n",
-    "solution": "def check_inclusion(s1: str, s2: str) -> bool:\n    m = len(s1)\n    if m > len(s2):\n        return False\n    need = {}\n    for ch in s1:\n        need[ch] = need.get(ch, 0) + 1\n    window = {}\n    for i, ch in enumerate(s2):\n        window[ch] = window.get(ch, 0) + 1\n        if i >= m:                       # drop the character that left the window\n            old = s2[i - m]\n            window[old] -= 1\n            if window[old] == 0:\n                del window[old]\n        if window == need:\n            return True\n    return False\n\n\nclass Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        return check_inclusion(s1, s2)\n"
+    "solution": "def check_inclusion(s1: str, s2: str) -> bool:\n    m = len(s1)\n    if m > len(s2):\n        return False\n    need = {}\n    for ch in s1:\n        need[ch] = need.get(ch, 0) + 1\n    window = {}\n    for i, ch in enumerate(s2):\n        window[ch] = window.get(ch, 0) + 1\n        if i >= m:                       # drop the character that left the window\n            old = s2[i - m]\n            window[old] -= 1\n            if window[old] == 0:\n                del window[old]\n        if window == need:\n            return True\n    return False\n\n\nclass Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        return check_inclusion(s1, s2)\n",
+    "js": "/**\n * @param {string} s1\n * @param {string} s2\n * @return {boolean}\n */\nvar checkInclusion = function(s1, s2) {\n    \n};\n"
    }
   },
   {
@@ -1920,7 +1936,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        \n",
     "shim": "if 'min_window' not in globals():\n    def min_window(*args, **kwargs):\n        return Solution().minWindow(*args, **kwargs)\n",
     "reference": "_reference_min_window = min_window\nclass Solution:\n    def minWindow(self, *args, **kwargs):\n        return _reference_min_window(*args, **kwargs)\n",
-    "solution": "def min_window(s: str, t: str) -> str:\n    if not t or len(t) > len(s):\n        return \"\"\n    need = {}\n    for ch in t:\n        need[ch] = need.get(ch, 0) + 1\n    missing = len(t)          # characters of t not yet covered, with repeats\n    best_start, best_len = 0, float(\"inf\")\n    left = 0\n    for right, ch in enumerate(s):\n        if need.get(ch, 0) > 0:\n            missing -= 1\n        need[ch] = need.get(ch, 0) - 1\n        while missing == 0:   # window is valid, try to shrink it\n            if right - left + 1 < best_len:\n                best_start, best_len = left, right - left + 1\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n    return \"\" if best_len == float(\"inf\") else s[best_start:best_start + best_len]\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        return min_window(s, t)\n"
+    "solution": "def min_window(s: str, t: str) -> str:\n    if not t or len(t) > len(s):\n        return \"\"\n    need = {}\n    for ch in t:\n        need[ch] = need.get(ch, 0) + 1\n    missing = len(t)          # characters of t not yet covered, with repeats\n    best_start, best_len = 0, float(\"inf\")\n    left = 0\n    for right, ch in enumerate(s):\n        if need.get(ch, 0) > 0:\n            missing -= 1\n        need[ch] = need.get(ch, 0) - 1\n        while missing == 0:   # window is valid, try to shrink it\n            if right - left + 1 < best_len:\n                best_start, best_len = left, right - left + 1\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n    return \"\" if best_len == float(\"inf\") else s[best_start:best_start + best_len]\n\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        return min_window(s, t)\n",
+    "js": "/**\n * @param {string} s\n * @param {string} t\n * @return {string}\n */\nvar minWindow = function(s, t) {\n    \n};\n"
    }
   },
   {
@@ -2020,7 +2037,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        \n",
     "shim": "if 'max_sliding_window' not in globals():\n    def max_sliding_window(*args, **kwargs):\n        return Solution().maxSlidingWindow(*args, **kwargs)\n",
     "reference": "_reference_max_sliding_window = max_sliding_window\nclass Solution:\n    def maxSlidingWindow(self, *args, **kwargs):\n        return _reference_max_sliding_window(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    out = []\n    window = deque()   # indices, values decreasing from front to back\n    for i, n in enumerate(nums):\n        while window and nums[window[-1]] <= n:\n            window.pop()                 # smaller values can never be the max again\n        window.append(i)\n        if window[0] <= i - k:\n            window.popleft()             # front index slid out of the window\n        if i >= k - 1:\n            out.append(nums[window[0]])\n    return out\n\n\nclass Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        return max_sliding_window(nums, k)\n"
+    "solution": "from collections import deque\n\n\ndef max_sliding_window(nums: list[int], k: int) -> list[int]:\n    out = []\n    window = deque()   # indices, values decreasing from front to back\n    for i, n in enumerate(nums):\n        while window and nums[window[-1]] <= n:\n            window.pop()                 # smaller values can never be the max again\n        window.append(i)\n        if window[0] <= i - k:\n            window.popleft()             # front index slid out of the window\n        if i >= k - 1:\n            out.append(nums[window[0]])\n    return out\n\n\nclass Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        return max_sliding_window(nums, k)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number[]}\n */\nvar maxSlidingWindow = function(nums, k) {\n    \n};\n"
    }
   },
   {
@@ -2128,7 +2146,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def isValid(self, s: str) -> bool:\n        \n",
     "shim": "if 'is_valid' not in globals():\n    def is_valid(*args, **kwargs):\n        return Solution().isValid(*args, **kwargs)\n",
     "reference": "_reference_is_valid = is_valid\nclass Solution:\n    def isValid(self, *args, **kwargs):\n        return _reference_is_valid(*args, **kwargs)\n",
-    "solution": "def is_valid(s: str) -> bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return not stack  # leftover openers mean unclosed brackets\n\n\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        return is_valid(s)\n"
+    "solution": "def is_valid(s: str) -> bool:\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return not stack  # leftover openers mean unclosed brackets\n\n\nclass Solution:\n    def isValid(self, s: str) -> bool:\n        return is_valid(s)\n",
+    "js": "/**\n * @param {string} s\n * @return {boolean}\n */\nvar isValid = function(s) {\n    \n};\n"
    }
   },
   {
@@ -2338,7 +2357,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        \n",
     "shim": "if 'eval_rpn' not in globals():\n    def eval_rpn(*args, **kwargs):\n        return Solution().evalRPN(*args, **kwargs)\n",
     "reference": "_reference_eval_rpn = eval_rpn\nclass Solution:\n    def evalRPN(self, *args, **kwargs):\n        return _reference_eval_rpn(*args, **kwargs)\n",
-    "solution": "def eval_rpn(tokens: list[str]) -> int:\n    stack = []\n    for t in tokens:\n        if t in (\"+\", \"-\", \"*\", \"/\"):\n            b = stack.pop()  # the right operand is on top\n            a = stack.pop()\n            if t == \"+\":\n                stack.append(a + b)\n            elif t == \"-\":\n                stack.append(a - b)\n            elif t == \"*\":\n                stack.append(a * b)\n            else:\n                stack.append(int(a / b))  # int() truncates toward zero\n        else:\n            stack.append(int(t))\n    return stack[0]\n\n\nclass Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        return eval_rpn(tokens)\n"
+    "solution": "def eval_rpn(tokens: list[str]) -> int:\n    stack = []\n    for t in tokens:\n        if t in (\"+\", \"-\", \"*\", \"/\"):\n            b = stack.pop()  # the right operand is on top\n            a = stack.pop()\n            if t == \"+\":\n                stack.append(a + b)\n            elif t == \"-\":\n                stack.append(a - b)\n            elif t == \"*\":\n                stack.append(a * b)\n            else:\n                stack.append(int(a / b))  # int() truncates toward zero\n        else:\n            stack.append(int(t))\n    return stack[0]\n\n\nclass Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        return eval_rpn(tokens)\n",
+    "js": "/**\n * @param {string[]} tokens\n * @return {number}\n */\nvar evalRPN = function(tokens) {\n    \n};\n"
    }
   },
   {
@@ -2440,7 +2460,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        \n",
     "shim": "if 'generate_parenthesis' not in globals():\n    def generate_parenthesis(*args, **kwargs):\n        return Solution().generateParenthesis(*args, **kwargs)\n",
     "reference": "_reference_generate_parenthesis = generate_parenthesis\nclass Solution:\n    def generateParenthesis(self, *args, **kwargs):\n        return _reference_generate_parenthesis(*args, **kwargs)\n",
-    "solution": "def generate_parenthesis(n: int) -> list[str]:\n    result = []\n    path = []\n\n    def build(opens: int, closes: int) -> None:\n        if len(path) == 2 * n:\n            result.append(\"\".join(path))\n            return\n        if opens < n:\n            path.append(\"(\")\n            build(opens + 1, closes)\n            path.pop()\n        if closes < opens:  # a close is only legal if something is open\n            path.append(\")\")\n            build(opens, closes + 1)\n            path.pop()\n\n    build(0, 0)\n    return result\n\n\nclass Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        return generate_parenthesis(n)\n"
+    "solution": "def generate_parenthesis(n: int) -> list[str]:\n    result = []\n    path = []\n\n    def build(opens: int, closes: int) -> None:\n        if len(path) == 2 * n:\n            result.append(\"\".join(path))\n            return\n        if opens < n:\n            path.append(\"(\")\n            build(opens + 1, closes)\n            path.pop()\n        if closes < opens:  # a close is only legal if something is open\n            path.append(\")\")\n            build(opens, closes + 1)\n            path.pop()\n\n    build(0, 0)\n    return result\n\n\nclass Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        return generate_parenthesis(n)\n",
+    "js": "/**\n * @param {number} n\n * @return {string[]}\n */\nvar generateParenthesis = function(n) {\n    \n};\n"
    }
   },
   {
@@ -2544,7 +2565,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        \n",
     "shim": "if 'daily_temperatures' not in globals():\n    def daily_temperatures(*args, **kwargs):\n        return Solution().dailyTemperatures(*args, **kwargs)\n",
     "reference": "_reference_daily_temperatures = daily_temperatures\nclass Solution:\n    def dailyTemperatures(self, *args, **kwargs):\n        return _reference_daily_temperatures(*args, **kwargs)\n",
-    "solution": "def daily_temperatures(temperatures: list[int]) -> list[int]:\n    answer = [0] * len(temperatures)\n    waiting = []  # indices of days with no warmer day found yet\n    for i, t in enumerate(temperatures):\n        while waiting and temperatures[waiting[-1]] < t:\n            j = waiting.pop()\n            answer[j] = i - j\n        waiting.append(i)\n    return answer\n\n\nclass Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        return daily_temperatures(temperatures)\n"
+    "solution": "def daily_temperatures(temperatures: list[int]) -> list[int]:\n    answer = [0] * len(temperatures)\n    waiting = []  # indices of days with no warmer day found yet\n    for i, t in enumerate(temperatures):\n        while waiting and temperatures[waiting[-1]] < t:\n            j = waiting.pop()\n            answer[j] = i - j\n        waiting.append(i)\n    return answer\n\n\nclass Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        return daily_temperatures(temperatures)\n",
+    "js": "/**\n * @param {number[]} temperatures\n * @return {number[]}\n */\nvar dailyTemperatures = function(temperatures) {\n    \n};\n"
    }
   },
   {
@@ -2645,7 +2667,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        \n",
     "shim": "if 'largest_rectangle_area' not in globals():\n    def largest_rectangle_area(*args, **kwargs):\n        return Solution().largestRectangleArea(*args, **kwargs)\n",
     "reference": "_reference_largest_rectangle_area = largest_rectangle_area\nclass Solution:\n    def largestRectangleArea(self, *args, **kwargs):\n        return _reference_largest_rectangle_area(*args, **kwargs)\n",
-    "solution": "def largest_rectangle_area(heights: list[int]) -> int:\n    best = 0\n    stack = []  # indices of bars with increasing heights\n    for i, h in enumerate(heights + [0]):  # trailing 0 pops everything\n        while stack and heights[stack[-1]] >= h:\n            height = heights[stack.pop()]\n            left = stack[-1] if stack else -1  # first shorter bar on the left\n            best = max(best, height * (i - left - 1))\n        stack.append(i)\n    return best\n\n\nclass Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        return largest_rectangle_area(heights)\n"
+    "solution": "def largest_rectangle_area(heights: list[int]) -> int:\n    best = 0\n    stack = []  # indices of bars with increasing heights\n    for i, h in enumerate(heights + [0]):  # trailing 0 pops everything\n        while stack and heights[stack[-1]] >= h:\n            height = heights[stack.pop()]\n            left = stack[-1] if stack else -1  # first shorter bar on the left\n            best = max(best, height * (i - left - 1))\n        stack.append(i)\n    return best\n\n\nclass Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        return largest_rectangle_area(heights)\n",
+    "js": "/**\n * @param {number[]} heights\n * @return {number}\n */\nvar largestRectangleArea = function(heights) {\n    \n};\n"
    }
   },
   {
@@ -2749,7 +2772,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        \n",
     "shim": "if 'search' not in globals():\n    def search(*args, **kwargs):\n        return Solution().search(*args, **kwargs)\n",
     "reference": "_reference_search = search\nclass Solution:\n    def search(self, *args, **kwargs):\n        return _reference_search(*args, **kwargs)\n",
-    "solution": "def search(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        return search(nums, target)\n"
+    "solution": "def search(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        return search(nums, target)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} target\n * @return {number}\n */\nvar search = function(nums, target) {\n    \n};\n"
    }
   },
   {
@@ -2849,7 +2873,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        \n",
     "shim": "if 'search_matrix' not in globals():\n    def search_matrix(*args, **kwargs):\n        return Solution().searchMatrix(*args, **kwargs)\n",
     "reference": "_reference_search_matrix = search_matrix\nclass Solution:\n    def searchMatrix(self, *args, **kwargs):\n        return _reference_search_matrix(*args, **kwargs)\n",
-    "solution": "def search_matrix(matrix: list[list[int]], target: int) -> bool:\n    if not matrix or not matrix[0]:\n        return False\n    rows, cols = len(matrix), len(matrix[0])\n    lo, hi = 0, rows * cols - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        value = matrix[mid // cols][mid % cols]\n        if value == target:\n            return True\n        if value < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return False\n\n\nclass Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        return search_matrix(matrix, target)\n"
+    "solution": "def search_matrix(matrix: list[list[int]], target: int) -> bool:\n    if not matrix or not matrix[0]:\n        return False\n    rows, cols = len(matrix), len(matrix[0])\n    lo, hi = 0, rows * cols - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        value = matrix[mid // cols][mid % cols]\n        if value == target:\n            return True\n        if value < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return False\n\n\nclass Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        return search_matrix(matrix, target)\n",
+    "js": "/**\n * @param {number[][]} matrix\n * @param {number} target\n * @return {boolean}\n */\nvar searchMatrix = function(matrix, target) {\n    \n};\n"
    }
   },
   {
@@ -2957,7 +2982,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        \n",
     "shim": "if 'min_eating_speed' not in globals():\n    def min_eating_speed(*args, **kwargs):\n        return Solution().minEatingSpeed(*args, **kwargs)\n",
     "reference": "_reference_min_eating_speed = min_eating_speed\nclass Solution:\n    def minEatingSpeed(self, *args, **kwargs):\n        return _reference_min_eating_speed(*args, **kwargs)\n",
-    "solution": "def min_eating_speed(piles: list[int], h: int) -> int:\n    def hours_needed(k: int) -> int:\n        return sum((p + k - 1) // k for p in piles)  # ceiling division\n\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if hours_needed(mid) <= h:\n            hi = mid  # mid works, so the answer is mid or smaller\n        else:\n            lo = mid + 1\n    return lo\n\n\nclass Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        return min_eating_speed(piles, h)\n"
+    "solution": "def min_eating_speed(piles: list[int], h: int) -> int:\n    def hours_needed(k: int) -> int:\n        return sum((p + k - 1) // k for p in piles)  # ceiling division\n\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if hours_needed(mid) <= h:\n            hi = mid  # mid works, so the answer is mid or smaller\n        else:\n            lo = mid + 1\n    return lo\n\n\nclass Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        return min_eating_speed(piles, h)\n",
+    "js": "/**\n * @param {number[]} piles\n * @param {number} h\n * @return {number}\n */\nvar minEatingSpeed = function(piles, h) {\n    \n};\n"
    }
   },
   {
@@ -3062,7 +3088,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'find_min' not in globals():\n    def find_min(*args, **kwargs):\n        return Solution().findMin(*args, **kwargs)\n",
     "reference": "_reference_find_min = find_min\nclass Solution:\n    def findMin(self, *args, **kwargs):\n        return _reference_find_min(*args, **kwargs)\n",
-    "solution": "def find_min(nums: list[int]) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] > nums[hi]:\n            lo = mid + 1  # the drop is to the right of mid\n        else:\n            hi = mid  # mid could itself be the minimum\n    return nums[lo]\n\n\nclass Solution:\n    def findMin(self, nums: List[int]) -> int:\n        return find_min(nums)\n"
+    "solution": "def find_min(nums: list[int]) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] > nums[hi]:\n            lo = mid + 1  # the drop is to the right of mid\n        else:\n            hi = mid  # mid could itself be the minimum\n    return nums[lo]\n\n\nclass Solution:\n    def findMin(self, nums: List[int]) -> int:\n        return find_min(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar findMin = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -3167,7 +3194,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        \n",
     "shim": "if 'search_rotated' not in globals():\n    def search_rotated(*args, **kwargs):\n        return Solution().search(*args, **kwargs)\n",
     "reference": "_reference_search_rotated = search_rotated\nclass Solution:\n    def search(self, *args, **kwargs):\n        return _reference_search_rotated(*args, **kwargs)\n",
-    "solution": "def search_rotated(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:  # left half is sorted\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:  # right half is sorted\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        return search_rotated(nums, target)\n"
+    "solution": "def search_rotated(nums: list[int], target: int) -> int:\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:  # left half is sorted\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        else:  # right half is sorted\n            if nums[mid] < target <= nums[hi]:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n    return -1\n\n\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        return search_rotated(nums, target)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} target\n * @return {number}\n */\nvar search = function(nums, target) {\n    \n};\n"
    }
   },
   {
@@ -3271,7 +3299,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        \n",
     "shim": "if 'find_median_sorted_arrays' not in globals():\n    def find_median_sorted_arrays(*args, **kwargs):\n        return Solution().findMedianSortedArrays(*args, **kwargs)\n",
     "reference": "_reference_find_median_sorted_arrays = find_median_sorted_arrays\nclass Solution:\n    def findMedianSortedArrays(self, *args, **kwargs):\n        return _reference_find_median_sorted_arrays(*args, **kwargs)\n",
-    "solution": "def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:\n    a, b = nums1, nums2\n    if len(a) > len(b):\n        a, b = b, a  # always cut the shorter list\n    total = len(a) + len(b)\n    half = (total + 1) // 2  # size of the left side\n    inf = float(\"inf\")\n    lo, hi = 0, len(a)\n    while lo <= hi:\n        i = (lo + hi) // 2  # elements of a on the left side\n        j = half - i  # elements of b on the left side\n        a_left = a[i - 1] if i > 0 else -inf\n        a_right = a[i] if i < len(a) else inf\n        b_left = b[j - 1] if j > 0 else -inf\n        b_right = b[j] if j < len(b) else inf\n        if a_left <= b_right and b_left <= a_right:\n            if total % 2:\n                return float(max(a_left, b_left))\n            return (max(a_left, b_left) + min(a_right, b_right)) / 2\n        if a_left > b_right:\n            hi = i - 1  # took too many from a\n        else:\n            lo = i + 1\n    raise ValueError(\"lists must be sorted\")\n\n\nclass Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        return find_median_sorted_arrays(nums1, nums2)\n"
+    "solution": "def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:\n    a, b = nums1, nums2\n    if len(a) > len(b):\n        a, b = b, a  # always cut the shorter list\n    total = len(a) + len(b)\n    half = (total + 1) // 2  # size of the left side\n    inf = float(\"inf\")\n    lo, hi = 0, len(a)\n    while lo <= hi:\n        i = (lo + hi) // 2  # elements of a on the left side\n        j = half - i  # elements of b on the left side\n        a_left = a[i - 1] if i > 0 else -inf\n        a_right = a[i] if i < len(a) else inf\n        b_left = b[j - 1] if j > 0 else -inf\n        b_right = b[j] if j < len(b) else inf\n        if a_left <= b_right and b_left <= a_right:\n            if total % 2:\n                return float(max(a_left, b_left))\n            return (max(a_left, b_left) + min(a_right, b_right)) / 2\n        if a_left > b_right:\n            hi = i - 1  # took too many from a\n        else:\n            lo = i + 1\n    raise ValueError(\"lists must be sorted\")\n\n\nclass Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:\n        return find_median_sorted_arrays(nums1, nums2)\n",
+    "js": "/**\n * @param {number[]} nums1\n * @param {number[]} nums2\n * @return {number}\n */\nvar findMedianSortedArrays = function(nums1, nums2) {\n    \n};\n"
    }
   },
   {
@@ -3372,7 +3401,8 @@ window.PROBLEMS = {
     "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        \n",
     "shim": "if 'reverse_list' not in globals():\n    def reverse_list(*args, **kwargs):\n        return Solution().reverseList(*args, **kwargs)\n",
     "reference": "_reference_reverse_list = reverse_list\nclass Solution:\n    def reverseList(self, *args, **kwargs):\n        return _reference_reverse_list(*args, **kwargs)\n",
-    "solution": "def reverse_list(head: ListNode | None) -> ListNode | None:\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next  # save before we overwrite it\n        curr.next = prev\n        prev, curr = curr, nxt\n    return prev  # prev is the old tail, the new head\n\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        return reverse_list(head)\n"
+    "solution": "def reverse_list(head: ListNode | None) -> ListNode | None:\n    prev = None\n    curr = head\n    while curr:\n        nxt = curr.next  # save before we overwrite it\n        curr.next = prev\n        prev, curr = curr, nxt\n    return prev  # prev is the old tail, the new head\n\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        return reverse_list(head)\n",
+    "js": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} head\n * @return {ListNode}\n */\nvar reverseList = function(head) {\n    \n};\n"
    }
   },
   {
@@ -3477,7 +3507,8 @@ window.PROBLEMS = {
     "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        \n",
     "shim": "if 'merge_two_lists' not in globals():\n    def merge_two_lists(*args, **kwargs):\n        return Solution().mergeTwoLists(*args, **kwargs)\n",
     "reference": "_reference_merge_two_lists = merge_two_lists\nclass Solution:\n    def mergeTwoLists(self, *args, **kwargs):\n        return _reference_merge_two_lists(*args, **kwargs)\n",
-    "solution": "def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode | None:\n    dummy = tail = ListNode()\n    while list1 and list2:\n        if list2.val < list1.val:\n            tail.next, list2 = list2, list2.next\n        else:  # ties take from list1, which keeps the merge stable\n            tail.next, list1 = list1, list1.next\n        tail = tail.next\n    tail.next = list1 or list2  # attach whichever list still has nodes\n    return dummy.next\n\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        return merge_two_lists(list1, list2)\n"
+    "solution": "def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode | None:\n    dummy = tail = ListNode()\n    while list1 and list2:\n        if list2.val < list1.val:\n            tail.next, list2 = list2, list2.next\n        else:  # ties take from list1, which keeps the merge stable\n            tail.next, list1 = list1, list1.next\n        tail = tail.next\n    tail.next = list1 or list2  # attach whichever list still has nodes\n    return dummy.next\n\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:\n        return merge_two_lists(list1, list2)\n",
+    "js": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} list1\n * @param {ListNode} list2\n * @return {ListNode}\n */\nvar mergeTwoLists = function(list1, list2) {\n    \n};\n"
    }
   },
   {
@@ -3689,7 +3720,8 @@ window.PROBLEMS = {
     "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n# Do not return anything, modify head in-place instead.\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        \n",
     "shim": "if 'reorder_list' not in globals():\n    def reorder_list(*args, **kwargs):\n        return Solution().reorderList(*args, **kwargs)\n",
     "reference": "_reference_reorder_list = reorder_list\nclass Solution:\n    def reorderList(self, *args, **kwargs):\n        return _reference_reorder_list(*args, **kwargs)\n",
-    "solution": "def reorder_list(head: ListNode | None) -> None:\n    if not head or not head.next:\n        return\n    # 1. find the middle\n    slow, fast = head, head\n    while fast.next and fast.next.next:\n        slow = slow.next\n        fast = fast.next.next\n    # 2. reverse the second half and cut the list in two\n    prev, curr = None, slow.next\n    slow.next = None\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev, curr = curr, nxt\n    # 3. weave: one node from the front half, one from the reversed half\n    first, second = head, prev\n    while second:\n        a, b = first.next, second.next\n        first.next = second\n        second.next = a\n        first, second = a, b\n\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        return reorder_list(head)\n"
+    "solution": "def reorder_list(head: ListNode | None) -> None:\n    if not head or not head.next:\n        return\n    # 1. find the middle\n    slow, fast = head, head\n    while fast.next and fast.next.next:\n        slow = slow.next\n        fast = fast.next.next\n    # 2. reverse the second half and cut the list in two\n    prev, curr = None, slow.next\n    slow.next = None\n    while curr:\n        nxt = curr.next\n        curr.next = prev\n        prev, curr = curr, nxt\n    # 3. weave: one node from the front half, one from the reversed half\n    first, second = head, prev\n    while second:\n        a, b = first.next, second.next\n        first.next = second\n        second.next = a\n        first, second = a, b\n\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        return reorder_list(head)\n",
+    "js": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} head\n * @return {void} Do not return anything, modify the input in-place instead.\n */\nvar reorderList = function(head) {\n    \n};\n"
    }
   },
   {
@@ -3798,7 +3830,8 @@ window.PROBLEMS = {
     "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        \n",
     "shim": "if 'remove_nth_from_end' not in globals():\n    def remove_nth_from_end(*args, **kwargs):\n        return Solution().removeNthFromEnd(*args, **kwargs)\n",
     "reference": "_reference_remove_nth_from_end = remove_nth_from_end\nclass Solution:\n    def removeNthFromEnd(self, *args, **kwargs):\n        return _reference_remove_nth_from_end(*args, **kwargs)\n",
-    "solution": "def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:\n    dummy = ListNode(0, head)  # lets us delete the real head without a special case\n    slow = fast = dummy\n    for _ in range(n + 1):  # open a gap of n nodes between slow and the target\n        fast = fast.next\n    while fast:\n        slow = slow.next\n        fast = fast.next\n    slow.next = slow.next.next\n    return dummy.next\n\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        return remove_nth_from_end(head, n)\n"
+    "solution": "def remove_nth_from_end(head: ListNode | None, n: int) -> ListNode | None:\n    dummy = ListNode(0, head)  # lets us delete the real head without a special case\n    slow = fast = dummy\n    for _ in range(n + 1):  # open a gap of n nodes between slow and the target\n        fast = fast.next\n    while fast:\n        slow = slow.next\n        fast = fast.next\n    slow.next = slow.next.next\n    return dummy.next\n\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        return remove_nth_from_end(head, n)\n",
+    "js": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} head\n * @param {number} n\n * @return {ListNode}\n */\nvar removeNthFromEnd = function(head, n) {\n    \n};\n"
    }
   },
   {
@@ -3902,7 +3935,8 @@ window.PROBLEMS = {
     "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        \n",
     "shim": "if 'add_two_numbers' not in globals():\n    def add_two_numbers(*args, **kwargs):\n        return Solution().addTwoNumbers(*args, **kwargs)\n",
     "reference": "_reference_add_two_numbers = add_two_numbers\nclass Solution:\n    def addTwoNumbers(self, *args, **kwargs):\n        return _reference_add_two_numbers(*args, **kwargs)\n",
-    "solution": "def add_two_numbers(l1: ListNode | None, l2: ListNode | None) -> ListNode | None:\n    dummy = tail = ListNode()\n    carry = 0\n    while l1 or l2 or carry:  # a leftover carry still needs a node\n        total = carry\n        if l1:\n            total += l1.val\n            l1 = l1.next\n        if l2:\n            total += l2.val\n            l2 = l2.next\n        carry, digit = divmod(total, 10)\n        tail.next = ListNode(digit)\n        tail = tail.next\n    return dummy.next\n\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        return add_two_numbers(l1, l2)\n"
+    "solution": "def add_two_numbers(l1: ListNode | None, l2: ListNode | None) -> ListNode | None:\n    dummy = tail = ListNode()\n    carry = 0\n    while l1 or l2 or carry:  # a leftover carry still needs a node\n        total = carry\n        if l1:\n            total += l1.val\n            l1 = l1.next\n        if l2:\n            total += l2.val\n            l2 = l2.next\n        carry, digit = divmod(total, 10)\n        tail.next = ListNode(digit)\n        tail = tail.next\n    return dummy.next\n\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        return add_two_numbers(l1, l2)\n",
+    "js": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode} l1\n * @param {ListNode} l2\n * @return {ListNode}\n */\nvar addTwoNumbers = function(l1, l2) {\n    \n};\n"
    }
   },
   {
@@ -4120,7 +4154,8 @@ window.PROBLEMS = {
     "starter": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        \n",
     "shim": "if 'merge_k_lists' not in globals():\n    def merge_k_lists(*args, **kwargs):\n        return Solution().mergeKLists(*args, **kwargs)\n",
     "reference": "_reference_merge_k_lists = merge_k_lists\nclass Solution:\n    def mergeKLists(self, *args, **kwargs):\n        return _reference_merge_k_lists(*args, **kwargs)\n",
-    "solution": "import heapq\n\n\ndef merge_k_lists(lists: list[ListNode | None]) -> ListNode | None:\n    heap = []\n    for i, node in enumerate(lists):\n        if node:\n            heap.append((node.val, i, node))  # i breaks ties so nodes are never compared\n    heapq.heapify(heap)\n    dummy = tail = ListNode()\n    while heap:\n        _, i, node = heapq.heappop(heap)\n        tail.next = node\n        tail = node\n        if node.next:\n            heapq.heappush(heap, (node.next.val, i, node.next))\n    return dummy.next\n\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        return merge_k_lists(lists)\n"
+    "solution": "import heapq\n\n\ndef merge_k_lists(lists: list[ListNode | None]) -> ListNode | None:\n    heap = []\n    for i, node in enumerate(lists):\n        if node:\n            heap.append((node.val, i, node))  # i breaks ties so nodes are never compared\n    heapq.heapify(heap)\n    dummy = tail = ListNode()\n    while heap:\n        _, i, node = heapq.heappop(heap)\n        tail.next = node\n        tail = node\n        if node.next:\n            heapq.heappush(heap, (node.next.val, i, node.next))\n    return dummy.next\n\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        return merge_k_lists(lists)\n",
+    "js": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n/**\n * @param {ListNode[]} lists\n * @return {ListNode}\n */\nvar mergeKLists = function(lists) {\n    \n};\n"
    }
   },
   {
@@ -4219,7 +4254,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        \n",
     "shim": "if 'invert_tree' not in globals():\n    def invert_tree(*args, **kwargs):\n        return Solution().invertTree(*args, **kwargs)\n",
     "reference": "_reference_invert_tree = invert_tree\nclass Solution:\n    def invertTree(self, *args, **kwargs):\n        return _reference_invert_tree(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef invert_tree(root: TreeNode | None) -> TreeNode | None:\n    queue = deque([root] if root else [])\n    while queue:\n        node = queue.popleft()\n        node.left, node.right = node.right, node.left\n        if node.left:\n            queue.append(node.left)\n        if node.right:\n            queue.append(node.right)\n    return root\n\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        return invert_tree(root)\n"
+    "solution": "from collections import deque\n\n\ndef invert_tree(root: TreeNode | None) -> TreeNode | None:\n    queue = deque([root] if root else [])\n    while queue:\n        node = queue.popleft()\n        node.left, node.right = node.right, node.left\n        if node.left:\n            queue.append(node.left)\n        if node.right:\n            queue.append(node.right)\n    return root\n\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        return invert_tree(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {TreeNode}\n */\nvar invertTree = function(root) {\n    \n};\n"
    }
   },
   {
@@ -4317,7 +4353,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        \n",
     "shim": "if 'max_depth' not in globals():\n    def max_depth(*args, **kwargs):\n        return Solution().maxDepth(*args, **kwargs)\n",
     "reference": "_reference_max_depth = max_depth\nclass Solution:\n    def maxDepth(self, *args, **kwargs):\n        return _reference_max_depth(*args, **kwargs)\n",
-    "solution": "def max_depth(root: TreeNode | None) -> int:\n    if root is None:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))\n\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        return max_depth(root)\n"
+    "solution": "def max_depth(root: TreeNode | None) -> int:\n    if root is None:\n        return 0\n    return 1 + max(max_depth(root.left), max_depth(root.right))\n\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        return max_depth(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number}\n */\nvar maxDepth = function(root) {\n    \n};\n"
    }
   },
   {
@@ -4414,7 +4451,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        \n",
     "shim": "if 'diameter_of_binary_tree' not in globals():\n    def diameter_of_binary_tree(*args, **kwargs):\n        return Solution().diameterOfBinaryTree(*args, **kwargs)\n",
     "reference": "_reference_diameter_of_binary_tree = diameter_of_binary_tree\nclass Solution:\n    def diameterOfBinaryTree(self, *args, **kwargs):\n        return _reference_diameter_of_binary_tree(*args, **kwargs)\n",
-    "solution": "def diameter_of_binary_tree(root: TreeNode | None) -> int:\n    best = 0\n\n    def height(node):  # nodes on the longest path down from node\n        nonlocal best\n        if node is None:\n            return 0\n        left, right = height(node.left), height(node.right)\n        best = max(best, left + right)  # path bending at this node, in edges\n        return 1 + max(left, right)\n\n    height(root)\n    return best\n\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        return diameter_of_binary_tree(root)\n"
+    "solution": "def diameter_of_binary_tree(root: TreeNode | None) -> int:\n    best = 0\n\n    def height(node):  # nodes on the longest path down from node\n        nonlocal best\n        if node is None:\n            return 0\n        left, right = height(node.left), height(node.right)\n        best = max(best, left + right)  # path bending at this node, in edges\n        return 1 + max(left, right)\n\n    height(root)\n    return best\n\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        return diameter_of_binary_tree(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number}\n */\nvar diameterOfBinaryTree = function(root) {\n    \n};\n"
    }
   },
   {
@@ -4519,7 +4557,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        \n",
     "shim": "if 'is_same_tree' not in globals():\n    def is_same_tree(*args, **kwargs):\n        return Solution().isSameTree(*args, **kwargs)\n",
     "reference": "_reference_is_same_tree = is_same_tree\nclass Solution:\n    def isSameTree(self, *args, **kwargs):\n        return _reference_is_same_tree(*args, **kwargs)\n",
-    "solution": "def is_same_tree(p: TreeNode | None, q: TreeNode | None) -> bool:\n    if p is None and q is None:\n        return True\n    if p is None or q is None or p.val != q.val:\n        return False\n    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)\n\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        return is_same_tree(p, q)\n"
+    "solution": "def is_same_tree(p: TreeNode | None, q: TreeNode | None) -> bool:\n    if p is None and q is None:\n        return True\n    if p is None or q is None or p.val != q.val:\n        return False\n    return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)\n\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        return is_same_tree(p, q)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} p\n * @param {TreeNode} q\n * @return {boolean}\n */\nvar isSameTree = function(p, q) {\n    \n};\n"
    }
   },
   {
@@ -4620,7 +4659,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        \n",
     "shim": "if 'is_subtree' not in globals():\n    def is_subtree(*args, **kwargs):\n        return Solution().isSubtree(*args, **kwargs)\n",
     "reference": "_reference_is_subtree = is_subtree\nclass Solution:\n    def isSubtree(self, *args, **kwargs):\n        return _reference_is_subtree(*args, **kwargs)\n",
-    "solution": "def is_subtree(root: TreeNode | None, sub_root: TreeNode | None) -> bool:\n    def serialize(node):\n        out, stack = [], [node]\n        while stack:\n            cur = stack.pop()\n            if cur is None:\n                out.append(\"#\")\n            else:\n                out.append(\"^\" + str(cur.val))  # ^ keeps 12 from matching 2\n                stack.append(cur.right)\n                stack.append(cur.left)\n        return \",\".join(out) + \",\"\n\n    # The leading comma makes sure we match from the start of a token.\n    return \",\" + serialize(sub_root) in \",\" + serialize(root)\n\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        return is_subtree(root, subRoot)\n"
+    "solution": "def is_subtree(root: TreeNode | None, sub_root: TreeNode | None) -> bool:\n    def serialize(node):\n        out, stack = [], [node]\n        while stack:\n            cur = stack.pop()\n            if cur is None:\n                out.append(\"#\")\n            else:\n                out.append(\"^\" + str(cur.val))  # ^ keeps 12 from matching 2\n                stack.append(cur.right)\n                stack.append(cur.left)\n        return \",\".join(out) + \",\"\n\n    # The leading comma makes sure we match from the start of a token.\n    return \",\" + serialize(sub_root) in \",\" + serialize(root)\n\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        return is_subtree(root, subRoot)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @param {TreeNode} subRoot\n * @return {boolean}\n */\nvar isSubtree = function(root, subRoot) {\n    \n};\n"
    }
   },
   {
@@ -4836,7 +4876,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        \n",
     "shim": "if 'level_order' not in globals():\n    def level_order(*args, **kwargs):\n        return Solution().levelOrder(*args, **kwargs)\n",
     "reference": "_reference_level_order = level_order\nclass Solution:\n    def levelOrder(self, *args, **kwargs):\n        return _reference_level_order(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef level_order(root: TreeNode | None) -> list[list[int]]:\n    levels = []\n    queue = deque([root] if root else [])\n    while queue:\n        level = []\n        for _ in range(len(queue)):  # exactly the nodes of this level\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        levels.append(level)\n    return levels\n\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        return level_order(root)\n"
+    "solution": "from collections import deque\n\n\ndef level_order(root: TreeNode | None) -> list[list[int]]:\n    levels = []\n    queue = deque([root] if root else [])\n    while queue:\n        level = []\n        for _ in range(len(queue)):  # exactly the nodes of this level\n            node = queue.popleft()\n            level.append(node.val)\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        levels.append(level)\n    return levels\n\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        return level_order(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number[][]}\n */\nvar levelOrder = function(root) {\n    \n};\n"
    }
   },
   {
@@ -4939,7 +4980,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        \n",
     "shim": "if 'right_side_view' not in globals():\n    def right_side_view(*args, **kwargs):\n        return Solution().rightSideView(*args, **kwargs)\n",
     "reference": "_reference_right_side_view = right_side_view\nclass Solution:\n    def rightSideView(self, *args, **kwargs):\n        return _reference_right_side_view(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef right_side_view(root: TreeNode | None) -> list[int]:\n    view = []\n    queue = deque([root] if root else [])\n    while queue:\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        view.append(node.val)  # node is the last one taken from this level\n    return view\n\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        return right_side_view(root)\n"
+    "solution": "from collections import deque\n\n\ndef right_side_view(root: TreeNode | None) -> list[int]:\n    view = []\n    queue = deque([root] if root else [])\n    while queue:\n        for _ in range(len(queue)):\n            node = queue.popleft()\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        view.append(node.val)  # node is the last one taken from this level\n    return view\n\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        return right_side_view(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number[]}\n */\nvar rightSideView = function(root) {\n    \n};\n"
    }
   },
   {
@@ -5037,7 +5079,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        \n",
     "shim": "if 'is_valid_bst' not in globals():\n    def is_valid_bst(*args, **kwargs):\n        return Solution().isValidBST(*args, **kwargs)\n",
     "reference": "_reference_is_valid_bst = is_valid_bst\nclass Solution:\n    def isValidBST(self, *args, **kwargs):\n        return _reference_is_valid_bst(*args, **kwargs)\n",
-    "solution": "def is_valid_bst(root: TreeNode | None) -> bool:\n    def check(node, low, high):\n        if node is None:\n            return True\n        if not (low < node.val < high):\n            return False\n        return check(node.left, low, node.val) and check(node.right, node.val, high)\n\n    return check(root, float(\"-inf\"), float(\"inf\"))\n\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        return is_valid_bst(root)\n"
+    "solution": "def is_valid_bst(root: TreeNode | None) -> bool:\n    def check(node, low, high):\n        if node is None:\n            return True\n        if not (low < node.val < high):\n            return False\n        return check(node.left, low, node.val) and check(node.right, node.val, high)\n\n    return check(root, float(\"-inf\"), float(\"inf\"))\n\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        return is_valid_bst(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {boolean}\n */\nvar isValidBST = function(root) {\n    \n};\n"
    }
   },
   {
@@ -5138,7 +5181,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        \n",
     "shim": "if 'kth_smallest' not in globals():\n    def kth_smallest(*args, **kwargs):\n        return Solution().kthSmallest(*args, **kwargs)\n",
     "reference": "_reference_kth_smallest = kth_smallest\nclass Solution:\n    def kthSmallest(self, *args, **kwargs):\n        return _reference_kth_smallest(*args, **kwargs)\n",
-    "solution": "def kth_smallest(root: TreeNode, k: int) -> int:\n    stack = []\n    node = root\n    while stack or node:\n        while node:  # go as far left as possible\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        k -= 1\n        if k == 0:\n            return node.val\n        node = node.right\n    return -1\n\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        return kth_smallest(root, k)\n"
+    "solution": "def kth_smallest(root: TreeNode, k: int) -> int:\n    stack = []\n    node = root\n    while stack or node:\n        while node:  # go as far left as possible\n            stack.append(node)\n            node = node.left\n        node = stack.pop()\n        k -= 1\n        if k == 0:\n            return node.val\n        node = node.right\n    return -1\n\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        return kth_smallest(root, k)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @param {number} k\n * @return {number}\n */\nvar kthSmallest = function(root, k) {\n    \n};\n"
    }
   },
   {
@@ -5243,7 +5287,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        \n",
     "shim": "if 'construct_tree' not in globals():\n    def construct_tree(*args, **kwargs):\n        return Solution().buildTree(*args, **kwargs)\n",
     "reference": "_reference_construct_tree = construct_tree\nclass Solution:\n    def buildTree(self, *args, **kwargs):\n        return _reference_construct_tree(*args, **kwargs)\n",
-    "solution": "def construct_tree(preorder: list[int], inorder: list[int]) -> TreeNode | None:\n    where = {v: i for i, v in enumerate(inorder)}\n    roots = iter(preorder)  # preorder hands out roots in the order we need them\n\n    def build(lo, hi):  # builds from inorder[lo:hi]\n        if lo >= hi:\n            return None\n        val = next(roots)\n        mid = where[val]\n        node = TreeNode(val)\n        node.left = build(lo, mid)  # left must come first: preorder visits it first\n        node.right = build(mid + 1, hi)\n        return node\n\n    return build(0, len(inorder))\n\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        return construct_tree(preorder, inorder)\n"
+    "solution": "def construct_tree(preorder: list[int], inorder: list[int]) -> TreeNode | None:\n    where = {v: i for i, v in enumerate(inorder)}\n    roots = iter(preorder)  # preorder hands out roots in the order we need them\n\n    def build(lo, hi):  # builds from inorder[lo:hi]\n        if lo >= hi:\n            return None\n        val = next(roots)\n        mid = where[val]\n        node = TreeNode(val)\n        node.left = build(lo, mid)  # left must come first: preorder visits it first\n        node.right = build(mid + 1, hi)\n        return node\n\n    return build(0, len(inorder))\n\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        return construct_tree(preorder, inorder)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {number[]} preorder\n * @param {number[]} inorder\n * @return {TreeNode}\n */\nvar buildTree = function(preorder, inorder) {\n    \n};\n"
    }
   },
   {
@@ -5341,7 +5386,8 @@ window.PROBLEMS = {
     "starter": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        \n",
     "shim": "if 'max_path_sum' not in globals():\n    def max_path_sum(*args, **kwargs):\n        return Solution().maxPathSum(*args, **kwargs)\n",
     "reference": "_reference_max_path_sum = max_path_sum\nclass Solution:\n    def maxPathSum(self, *args, **kwargs):\n        return _reference_max_path_sum(*args, **kwargs)\n",
-    "solution": "def max_path_sum(root: TreeNode) -> int:\n    best = root.val\n\n    def gain(node):  # best sum of a path that starts at node and only goes down\n        nonlocal best\n        if node is None:\n            return 0\n        left = max(gain(node.left), 0)  # drop a side that would hurt\n        right = max(gain(node.right), 0)\n        best = max(best, node.val + left + right)  # path that bends here\n        return node.val + max(left, right)  # a parent can use only one side\n\n    gain(root)\n    return best\n\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        return max_path_sum(root)\n"
+    "solution": "def max_path_sum(root: TreeNode) -> int:\n    best = root.val\n\n    def gain(node):  # best sum of a path that starts at node and only goes down\n        nonlocal best\n        if node is None:\n            return 0\n        left = max(gain(node.left), 0)  # drop a side that would hurt\n        right = max(gain(node.right), 0)\n        best = max(best, node.val + left + right)  # path that bends here\n        return node.val + max(left, right)  # a parent can use only one side\n\n    gain(root)\n    return best\n\n\nclass Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:\n        return max_path_sum(root)\n",
+    "js": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n/**\n * @param {TreeNode} root\n * @return {number}\n */\nvar maxPathSum = function(root) {\n    \n};\n"
    }
   },
   {
@@ -5775,7 +5821,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        \n",
     "shim": "if 'find_words' not in globals():\n    def find_words(*args, **kwargs):\n        return Solution().findWords(*args, **kwargs)\n",
     "reference": "_reference_find_words = find_words\nclass Solution:\n    def findWords(self, *args, **kwargs):\n        return _reference_find_words(*args, **kwargs)\n",
-    "solution": "def find_words(board: list[list[str]], words: list[str]) -> list[str]:\n    if not board or not board[0]:\n        return []\n    root = {}\n    for word in words:\n        node = root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[\"$\"] = word  # store the word itself at its end\n\n    rows, cols = len(board), len(board[0])\n    found = []\n\n    def dfs(r, c, parent):\n        ch = board[r][c]\n        node = parent[ch]\n        word = node.pop(\"$\", None)  # popping stops us from adding it twice\n        if word:\n            found.append(word)\n        board[r][c] = \"#\"  # mark this cell as used on the current path\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] in node:\n                dfs(nr, nc, node)\n        board[r][c] = ch\n        if not node:  # nothing left below this letter, so prune it\n            del parent[ch]\n\n    for r in range(rows):\n        for c in range(cols):\n            if board[r][c] in root:\n                dfs(r, c, root)\n    return found\n\n\nclass Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        return find_words(board, words)\n"
+    "solution": "def find_words(board: list[list[str]], words: list[str]) -> list[str]:\n    if not board or not board[0]:\n        return []\n    root = {}\n    for word in words:\n        node = root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[\"$\"] = word  # store the word itself at its end\n\n    rows, cols = len(board), len(board[0])\n    found = []\n\n    def dfs(r, c, parent):\n        ch = board[r][c]\n        node = parent[ch]\n        word = node.pop(\"$\", None)  # popping stops us from adding it twice\n        if word:\n            found.append(word)\n        board[r][c] = \"#\"  # mark this cell as used on the current path\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] in node:\n                dfs(nr, nc, node)\n        board[r][c] = ch\n        if not node:  # nothing left below this letter, so prune it\n            del parent[ch]\n\n    for r in range(rows):\n        for c in range(cols):\n            if board[r][c] in root:\n                dfs(r, c, root)\n    return found\n\n\nclass Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        return find_words(board, words)\n",
+    "js": "/**\n * @param {character[][]} board\n * @param {string[]} words\n * @return {string[]}\n */\nvar findWords = function(board, words) {\n    \n};\n"
    }
   },
   {
@@ -5881,7 +5928,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        \n",
     "shim": "if 'find_kth_largest' not in globals():\n    def find_kth_largest(*args, **kwargs):\n        return Solution().findKthLargest(*args, **kwargs)\n",
     "reference": "_reference_find_kth_largest = find_kth_largest\nclass Solution:\n    def findKthLargest(self, *args, **kwargs):\n        return _reference_find_kth_largest(*args, **kwargs)\n",
-    "solution": "import heapq\n\n\ndef find_kth_largest(nums: list[int], k: int) -> int:\n    heap = []  # min-heap holding the k largest numbers so far\n    for n in nums:\n        heapq.heappush(heap, n)\n        if len(heap) > k:\n            heapq.heappop(heap)  # drop the smallest of the k + 1\n    return heap[0]\n\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        return find_kth_largest(nums, k)\n"
+    "solution": "import heapq\n\n\ndef find_kth_largest(nums: list[int], k: int) -> int:\n    heap = []  # min-heap holding the k largest numbers so far\n    for n in nums:\n        heapq.heappush(heap, n)\n        if len(heap) > k:\n            heapq.heappop(heap)  # drop the smallest of the k + 1\n    return heap[0]\n\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        return find_kth_largest(nums, k)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} k\n * @return {number}\n */\nvar findKthLargest = function(nums, k) {\n    \n};\n"
    }
   },
   {
@@ -5982,7 +6030,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        \n",
     "shim": "if 'k_closest' not in globals():\n    def k_closest(*args, **kwargs):\n        return Solution().kClosest(*args, **kwargs)\n",
     "reference": "_reference_k_closest = k_closest\nclass Solution:\n    def kClosest(self, *args, **kwargs):\n        return _reference_k_closest(*args, **kwargs)\n",
-    "solution": "import heapq\n\n\ndef k_closest(points: list[list[int]], k: int) -> list[list[int]]:\n    heap = []  # max-heap of the k closest: store negative distance\n    for x, y in points:\n        dist = x * x + y * y  # no square root needed to compare\n        if len(heap) < k:\n            heapq.heappush(heap, (-dist, x, y))\n        elif -dist > heap[0][0]:  # closer than the farthest we are keeping\n            heapq.heapreplace(heap, (-dist, x, y))\n    return [[x, y] for _, x, y in heap]\n\n\nclass Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        return k_closest(points, k)\n"
+    "solution": "import heapq\n\n\ndef k_closest(points: list[list[int]], k: int) -> list[list[int]]:\n    heap = []  # max-heap of the k closest: store negative distance\n    for x, y in points:\n        dist = x * x + y * y  # no square root needed to compare\n        if len(heap) < k:\n            heapq.heappush(heap, (-dist, x, y))\n        elif -dist > heap[0][0]:  # closer than the farthest we are keeping\n            heapq.heapreplace(heap, (-dist, x, y))\n    return [[x, y] for _, x, y in heap]\n\n\nclass Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        return k_closest(points, k)\n",
+    "js": "/**\n * @param {number[][]} points\n * @param {number} k\n * @return {number[][]}\n */\nvar kClosest = function(points, k) {\n    \n};\n"
    }
   },
   {
@@ -6191,7 +6240,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        \n",
     "shim": "if 'subsets' not in globals():\n    def subsets(*args, **kwargs):\n        return Solution().subsets(*args, **kwargs)\n",
     "reference": "_reference_subsets = subsets\nclass Solution:\n    def subsets(self, *args, **kwargs):\n        return _reference_subsets(*args, **kwargs)\n",
-    "solution": "def subsets(nums: list[int]) -> list[list[int]]:\n    result = [[]]\n    for n in nums:\n        # every existing subset, with and without n\n        result += [subset + [n] for subset in result]\n    return result\n\n\nclass Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        return subsets(nums)\n"
+    "solution": "def subsets(nums: list[int]) -> list[list[int]]:\n    result = [[]]\n    for n in nums:\n        # every existing subset, with and without n\n        result += [subset + [n] for subset in result]\n    return result\n\n\nclass Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        return subsets(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number[][]}\n */\nvar subsets = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -6296,7 +6346,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        \n",
     "shim": "if 'permute' not in globals():\n    def permute(*args, **kwargs):\n        return Solution().permute(*args, **kwargs)\n",
     "reference": "_reference_permute = permute\nclass Solution:\n    def permute(self, *args, **kwargs):\n        return _reference_permute(*args, **kwargs)\n",
-    "solution": "def permute(nums: list[int]) -> list[list[int]]:\n    result = []\n    path = []\n    used = [False] * len(nums)\n\n    def build():\n        if len(path) == len(nums):\n            result.append(path[:])  # copy, the path keeps changing\n            return\n        for i, n in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(n)\n            build()\n            path.pop()\n            used[i] = False\n\n    build()\n    return result\n\n\nclass Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        return permute(nums)\n"
+    "solution": "def permute(nums: list[int]) -> list[list[int]]:\n    result = []\n    path = []\n    used = [False] * len(nums)\n\n    def build():\n        if len(path) == len(nums):\n            result.append(path[:])  # copy, the path keeps changing\n            return\n        for i, n in enumerate(nums):\n            if used[i]:\n                continue\n            used[i] = True\n            path.append(n)\n            build()\n            path.pop()\n            used[i] = False\n\n    build()\n    return result\n\n\nclass Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        return permute(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number[][]}\n */\nvar permute = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -6405,7 +6456,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        \n",
     "shim": "if 'exist' not in globals():\n    def exist(*args, **kwargs):\n        return Solution().exist(*args, **kwargs)\n",
     "reference": "_reference_exist = exist\nclass Solution:\n    def exist(self, *args, **kwargs):\n        return _reference_exist(*args, **kwargs)\n",
-    "solution": "def exist(board: list[list[str]], word: str) -> bool:\n    rows, cols = len(board), len(board[0]) if board else 0\n    if not word:\n        return True\n\n    def dfs(r, c, k):\n        if board[r][c] != word[k]:\n            return False\n        if k == len(word) - 1:\n            return True\n        saved = board[r][c]\n        board[r][c] = \"#\"  # mark as used on this path\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and dfs(nr, nc, k + 1):\n                board[r][c] = saved\n                return True\n        board[r][c] = saved  # put it back for other paths\n        return False\n\n    return any(dfs(r, c, 0) for r in range(rows) for c in range(cols))\n\n\nclass Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        return exist(board, word)\n"
+    "solution": "def exist(board: list[list[str]], word: str) -> bool:\n    rows, cols = len(board), len(board[0]) if board else 0\n    if not word:\n        return True\n\n    def dfs(r, c, k):\n        if board[r][c] != word[k]:\n            return False\n        if k == len(word) - 1:\n            return True\n        saved = board[r][c]\n        board[r][c] = \"#\"  # mark as used on this path\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and dfs(nr, nc, k + 1):\n                board[r][c] = saved\n                return True\n        board[r][c] = saved  # put it back for other paths\n        return False\n\n    return any(dfs(r, c, 0) for r in range(rows) for c in range(cols))\n\n\nclass Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        return exist(board, word)\n",
+    "js": "/**\n * @param {character[][]} board\n * @param {string} word\n * @return {boolean}\n */\nvar exist = function(board, word) {\n    \n};\n"
    }
   },
   {
@@ -6513,7 +6565,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        \n",
     "shim": "if 'num_islands' not in globals():\n    def num_islands(*args, **kwargs):\n        return Solution().numIslands(*args, **kwargs)\n",
     "reference": "_reference_num_islands = num_islands\nclass Solution:\n    def numIslands(self, *args, **kwargs):\n        return _reference_num_islands(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef num_islands(grid: list[list[str]]) -> int:\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    seen = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != \"1\" or seen[r][c]:\n                continue\n            count += 1\n            seen[r][c] = True\n            queue = deque([(r, c)])\n            while queue:\n                x, y = queue.popleft()\n                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):\n                    if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == \"1\" and not seen[nx][ny]:\n                        seen[nx][ny] = True\n                        queue.append((nx, ny))\n    return count\n\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        return num_islands(grid)\n"
+    "solution": "from collections import deque\n\n\ndef num_islands(grid: list[list[str]]) -> int:\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    seen = [[False] * cols for _ in range(rows)]\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] != \"1\" or seen[r][c]:\n                continue\n            count += 1\n            seen[r][c] = True\n            queue = deque([(r, c)])\n            while queue:\n                x, y = queue.popleft()\n                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):\n                    if 0 <= nx < rows and 0 <= ny < cols and grid[nx][ny] == \"1\" and not seen[nx][ny]:\n                        seen[nx][ny] = True\n                        queue.append((nx, ny))\n    return count\n\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        return num_islands(grid)\n",
+    "js": "/**\n * @param {character[][]} grid\n * @return {number}\n */\nvar numIslands = function(grid) {\n    \n};\n"
    }
   },
   {
@@ -6722,7 +6775,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        \n",
     "shim": "if 'pacific_atlantic' not in globals():\n    def pacific_atlantic(*args, **kwargs):\n        return Solution().pacificAtlantic(*args, **kwargs)\n",
     "reference": "_reference_pacific_atlantic = pacific_atlantic\nclass Solution:\n    def pacificAtlantic(self, *args, **kwargs):\n        return _reference_pacific_atlantic(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:\n    if not heights or not heights[0]:\n        return []\n    rows, cols = len(heights), len(heights[0])\n\n    def reach(starts):\n        seen = set(starts)\n        queue = deque(starts)\n        while queue:\n            r, c = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if (0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen\n                        and heights[nr][nc] >= heights[r][c]):  # going uphill\n                    seen.add((nr, nc))\n                    queue.append((nr, nc))\n        return seen\n\n    pacific = reach([(0, c) for c in range(cols)] + [(r, 0) for r in range(1, rows)])\n    atlantic = reach([(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows - 1)])\n    return [[r, c] for r, c in pacific & atlantic]\n\n\nclass Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        return pacific_atlantic(heights)\n"
+    "solution": "from collections import deque\n\n\ndef pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:\n    if not heights or not heights[0]:\n        return []\n    rows, cols = len(heights), len(heights[0])\n\n    def reach(starts):\n        seen = set(starts)\n        queue = deque(starts)\n        while queue:\n            r, c = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if (0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen\n                        and heights[nr][nc] >= heights[r][c]):  # going uphill\n                    seen.add((nr, nc))\n                    queue.append((nr, nc))\n        return seen\n\n    pacific = reach([(0, c) for c in range(cols)] + [(r, 0) for r in range(1, rows)])\n    atlantic = reach([(rows - 1, c) for c in range(cols)] + [(r, cols - 1) for r in range(rows - 1)])\n    return [[r, c] for r, c in pacific & atlantic]\n\n\nclass Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        return pacific_atlantic(heights)\n",
+    "js": "/**\n * @param {number[][]} heights\n * @return {number[][]}\n */\nvar pacificAtlantic = function(heights) {\n    \n};\n"
    }
   },
   {
@@ -6826,7 +6880,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        \n",
     "shim": "if 'oranges_rotting' not in globals():\n    def oranges_rotting(*args, **kwargs):\n        return Solution().orangesRotting(*args, **kwargs)\n",
     "reference": "_reference_oranges_rotting = oranges_rotting\nclass Solution:\n    def orangesRotting(self, *args, **kwargs):\n        return _reference_oranges_rotting(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef oranges_rotting(grid: list[list[int]]) -> int:\n    rows, cols = len(grid), len(grid[0]) if grid else 0\n    cells = [row[:] for row in grid]  # don't change the caller's grid\n    queue = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if cells[r][c] == 2:\n                queue.append((r, c))\n            elif cells[r][c] == 1:\n                fresh += 1\n    minutes = 0\n    while queue and fresh:\n        for _ in range(len(queue)):  # one minute\n            r, c = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < rows and 0 <= nc < cols and cells[nr][nc] == 1:\n                    cells[nr][nc] = 2\n                    fresh -= 1\n                    queue.append((nr, nc))\n        minutes += 1\n    return -1 if fresh else minutes\n\n\nclass Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        return oranges_rotting(grid)\n"
+    "solution": "from collections import deque\n\n\ndef oranges_rotting(grid: list[list[int]]) -> int:\n    rows, cols = len(grid), len(grid[0]) if grid else 0\n    cells = [row[:] for row in grid]  # don't change the caller's grid\n    queue = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if cells[r][c] == 2:\n                queue.append((r, c))\n            elif cells[r][c] == 1:\n                fresh += 1\n    minutes = 0\n    while queue and fresh:\n        for _ in range(len(queue)):  # one minute\n            r, c = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < rows and 0 <= nc < cols and cells[nr][nc] == 1:\n                    cells[nr][nc] = 2\n                    fresh -= 1\n                    queue.append((nr, nc))\n        minutes += 1\n    return -1 if fresh else minutes\n\n\nclass Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        return oranges_rotting(grid)\n",
+    "js": "/**\n * @param {number[][]} grid\n * @return {number}\n */\nvar orangesRotting = function(grid) {\n    \n};\n"
    }
   },
   {
@@ -6931,7 +6986,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        \n",
     "shim": "if 'can_finish' not in globals():\n    def can_finish(*args, **kwargs):\n        return Solution().canFinish(*args, **kwargs)\n",
     "reference": "_reference_can_finish = can_finish\nclass Solution:\n    def canFinish(self, *args, **kwargs):\n        return _reference_can_finish(*args, **kwargs)\n",
-    "solution": "from collections import deque\n\n\ndef can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool:\n    after = [[] for _ in range(num_courses)]  # after[b] = courses unlocked by b\n    waiting = [0] * num_courses  # unmet prerequisites per course\n    for a, b in prerequisites:\n        after[b].append(a)\n        waiting[a] += 1\n    queue = deque(i for i in range(num_courses) if waiting[i] == 0)\n    done = 0\n    while queue:\n        course = queue.popleft()\n        done += 1\n        for nxt in after[course]:\n            waiting[nxt] -= 1\n            if waiting[nxt] == 0:\n                queue.append(nxt)\n    return done == num_courses\n\n\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        return can_finish(numCourses, prerequisites)\n"
+    "solution": "from collections import deque\n\n\ndef can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool:\n    after = [[] for _ in range(num_courses)]  # after[b] = courses unlocked by b\n    waiting = [0] * num_courses  # unmet prerequisites per course\n    for a, b in prerequisites:\n        after[b].append(a)\n        waiting[a] += 1\n    queue = deque(i for i in range(num_courses) if waiting[i] == 0)\n    done = 0\n    while queue:\n        course = queue.popleft()\n        done += 1\n        for nxt in after[course]:\n            waiting[nxt] -= 1\n            if waiting[nxt] == 0:\n                queue.append(nxt)\n    return done == num_courses\n\n\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        return can_finish(numCourses, prerequisites)\n",
+    "js": "/**\n * @param {number} numCourses\n * @param {number[][]} prerequisites\n * @return {boolean}\n */\nvar canFinish = function(numCourses, prerequisites) {\n    \n};\n"
    }
   },
   {
@@ -7036,7 +7092,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        \n",
     "shim": "if 'valid_tree' not in globals():\n    def valid_tree(*args, **kwargs):\n        return Solution().validTree(*args, **kwargs)\n",
     "reference": "_reference_valid_tree = valid_tree\nclass Solution:\n    def validTree(self, *args, **kwargs):\n        return _reference_valid_tree(*args, **kwargs)\n",
-    "solution": "def valid_tree(n: int, edges: list[list[int]]) -> bool:\n    if len(edges) != n - 1:\n        return False\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]  # path halving\n            x = parent[x]\n        return x\n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False  # already connected, so this edge closes a cycle\n        parent[ra] = rb\n    return True\n\n\nclass Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        return valid_tree(n, edges)\n"
+    "solution": "def valid_tree(n: int, edges: list[list[int]]) -> bool:\n    if len(edges) != n - 1:\n        return False\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]  # path halving\n            x = parent[x]\n        return x\n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra == rb:\n            return False  # already connected, so this edge closes a cycle\n        parent[ra] = rb\n    return True\n\n\nclass Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        return valid_tree(n, edges)\n",
+    "js": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @return {boolean}\n */\nvar validTree = function(n, edges) {\n    \n};\n"
    }
   },
   {
@@ -7141,7 +7198,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        \n",
     "shim": "if 'count_components' not in globals():\n    def count_components(*args, **kwargs):\n        return Solution().countComponents(*args, **kwargs)\n",
     "reference": "_reference_count_components = count_components\nclass Solution:\n    def countComponents(self, *args, **kwargs):\n        return _reference_count_components(*args, **kwargs)\n",
-    "solution": "def count_components(n: int, edges: list[list[int]]) -> int:\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]  # path halving\n            x = parent[x]\n        return x\n\n    groups = n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[ra] = rb\n            groups -= 1\n    return groups\n\n\nclass Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        return count_components(n, edges)\n"
+    "solution": "def count_components(n: int, edges: list[list[int]]) -> int:\n    parent = list(range(n))\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]  # path halving\n            x = parent[x]\n        return x\n\n    groups = n\n    for a, b in edges:\n        ra, rb = find(a), find(b)\n        if ra != rb:\n            parent[ra] = rb\n            groups -= 1\n    return groups\n\n\nclass Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        return count_components(n, edges)\n",
+    "js": "/**\n * @param {number} n\n * @param {number[][]} edges\n * @return {number}\n */\nvar countComponents = function(n, edges) {\n    \n};\n"
    }
   },
   {
@@ -7253,7 +7311,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        \n",
     "shim": "if 'network_delay_time' not in globals():\n    def network_delay_time(*args, **kwargs):\n        return Solution().networkDelayTime(*args, **kwargs)\n",
     "reference": "_reference_network_delay_time = network_delay_time\nclass Solution:\n    def networkDelayTime(self, *args, **kwargs):\n        return _reference_network_delay_time(*args, **kwargs)\n",
-    "solution": "import heapq\n\n\ndef network_delay_time(times: list[list[int]], n: int, k: int) -> int:\n    graph = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times:\n        graph[u].append((v, w))\n    best = {}  # node -> shortest time, filled in as nodes are settled\n    heap = [(0, k)]\n    while heap:\n        t, node = heapq.heappop(heap)\n        if node in best:\n            continue  # a shorter route already settled it\n        best[node] = t\n        for nxt, w in graph[node]:\n            if nxt not in best:\n                heapq.heappush(heap, (t + w, nxt))\n    return max(best.values()) if len(best) == n else -1\n\n\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        return network_delay_time(times, n, k)\n"
+    "solution": "import heapq\n\n\ndef network_delay_time(times: list[list[int]], n: int, k: int) -> int:\n    graph = {i: [] for i in range(1, n + 1)}\n    for u, v, w in times:\n        graph[u].append((v, w))\n    best = {}  # node -> shortest time, filled in as nodes are settled\n    heap = [(0, k)]\n    while heap:\n        t, node = heapq.heappop(heap)\n        if node in best:\n            continue  # a shorter route already settled it\n        best[node] = t\n        for nxt, w in graph[node]:\n            if nxt not in best:\n                heapq.heappush(heap, (t + w, nxt))\n    return max(best.values()) if len(best) == n else -1\n\n\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        return network_delay_time(times, n, k)\n",
+    "js": "/**\n * @param {number[][]} times\n * @param {number} n\n * @param {number} k\n * @return {number}\n */\nvar networkDelayTime = function(times, n, k) {\n    \n};\n"
    }
   },
   {
@@ -7467,7 +7526,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        \n",
     "shim": "if 'climb_stairs' not in globals():\n    def climb_stairs(*args, **kwargs):\n        return Solution().climbStairs(*args, **kwargs)\n",
     "reference": "_reference_climb_stairs = climb_stairs\nclass Solution:\n    def climbStairs(self, *args, **kwargs):\n        return _reference_climb_stairs(*args, **kwargs)\n",
-    "solution": "def climb_stairs(n: int) -> int:\n    prev, cur = 1, 1  # ways to reach step 0 and step 1\n    for _ in range(n - 1):\n        prev, cur = cur, prev + cur\n    return cur\n\n\nclass Solution:\n    def climbStairs(self, n: int) -> int:\n        return climb_stairs(n)\n"
+    "solution": "def climb_stairs(n: int) -> int:\n    prev, cur = 1, 1  # ways to reach step 0 and step 1\n    for _ in range(n - 1):\n        prev, cur = cur, prev + cur\n    return cur\n\n\nclass Solution:\n    def climbStairs(self, n: int) -> int:\n        return climb_stairs(n)\n",
+    "js": "/**\n * @param {number} n\n * @return {number}\n */\nvar climbStairs = function(n) {\n    \n};\n"
    }
   },
   {
@@ -7575,7 +7635,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'rob' not in globals():\n    def rob(*args, **kwargs):\n        return Solution().rob(*args, **kwargs)\n",
     "reference": "_reference_rob = rob\nclass Solution:\n    def rob(self, *args, **kwargs):\n        return _reference_rob(*args, **kwargs)\n",
-    "solution": "def rob(nums: list[int]) -> int:\n    skip, take = 0, 0  # best total up to the house before, and up to this house\n    for money in nums:\n        skip, take = take, max(take, skip + money)\n    return take\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        return rob(nums)\n"
+    "solution": "def rob(nums: list[int]) -> int:\n    skip, take = 0, 0  # best total up to the house before, and up to this house\n    for money in nums:\n        skip, take = take, max(take, skip + money)\n    return take\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        return rob(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar rob = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -7676,7 +7737,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'rob_circle' not in globals():\n    def rob_circle(*args, **kwargs):\n        return Solution().rob(*args, **kwargs)\n",
     "reference": "_reference_rob_circle = rob_circle\nclass Solution:\n    def rob(self, *args, **kwargs):\n        return _reference_rob_circle(*args, **kwargs)\n",
-    "solution": "def rob_circle(nums: list[int]) -> int:\n    if len(nums) == 1:\n        return nums[0]\n\n    def line(houses):\n        skip, take = 0, 0\n        for money in houses:\n            skip, take = take, max(take, skip + money)\n        return take\n\n    return max(line(nums[:-1]), line(nums[1:]))\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        return rob_circle(nums)\n"
+    "solution": "def rob_circle(nums: list[int]) -> int:\n    if len(nums) == 1:\n        return nums[0]\n\n    def line(houses):\n        skip, take = 0, 0\n        for money in houses:\n            skip, take = take, max(take, skip + money)\n        return take\n\n    return max(line(nums[:-1]), line(nums[1:]))\n\n\nclass Solution:\n    def rob(self, nums: List[int]) -> int:\n        return rob_circle(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar rob = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -7892,7 +7954,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        \n",
     "shim": "if 'count_substrings' not in globals():\n    def count_substrings(*args, **kwargs):\n        return Solution().countSubstrings(*args, **kwargs)\n",
     "reference": "_reference_count_substrings = count_substrings\nclass Solution:\n    def countSubstrings(self, *args, **kwargs):\n        return _reference_count_substrings(*args, **kwargs)\n",
-    "solution": "def count_substrings(s: str) -> int:\n    count = 0\n    for centre in range(len(s)):\n        for lo, hi in ((centre, centre), (centre, centre + 1)):  # odd, then even\n            while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n                count += 1\n                lo -= 1\n                hi += 1\n    return count\n\n\nclass Solution:\n    def countSubstrings(self, s: str) -> int:\n        return count_substrings(s)\n"
+    "solution": "def count_substrings(s: str) -> int:\n    count = 0\n    for centre in range(len(s)):\n        for lo, hi in ((centre, centre), (centre, centre + 1)):  # odd, then even\n            while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n                count += 1\n                lo -= 1\n                hi += 1\n    return count\n\n\nclass Solution:\n    def countSubstrings(self, s: str) -> int:\n        return count_substrings(s)\n",
+    "js": "/**\n * @param {string} s\n * @return {number}\n */\nvar countSubstrings = function(s) {\n    \n};\n"
    }
   },
   {
@@ -8003,7 +8066,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        \n",
     "shim": "if 'num_decodings' not in globals():\n    def num_decodings(*args, **kwargs):\n        return Solution().numDecodings(*args, **kwargs)\n",
     "reference": "_reference_num_decodings = num_decodings\nclass Solution:\n    def numDecodings(self, *args, **kwargs):\n        return _reference_num_decodings(*args, **kwargs)\n",
-    "solution": "def num_decodings(s: str) -> int:\n    prev, cur = 0, 1  # ways for the prefix two back, and one back (starts at the empty prefix)\n    for i, ch in enumerate(s):\n        nxt = cur if ch != \"0\" else 0\n        if i > 0 and 10 <= int(s[i - 1:i + 1]) <= 26:\n            nxt += prev\n        prev, cur = cur, nxt\n    return cur\n\n\nclass Solution:\n    def numDecodings(self, s: str) -> int:\n        return num_decodings(s)\n"
+    "solution": "def num_decodings(s: str) -> int:\n    prev, cur = 0, 1  # ways for the prefix two back, and one back (starts at the empty prefix)\n    for i, ch in enumerate(s):\n        nxt = cur if ch != \"0\" else 0\n        if i > 0 and 10 <= int(s[i - 1:i + 1]) <= 26:\n            nxt += prev\n        prev, cur = cur, nxt\n    return cur\n\n\nclass Solution:\n    def numDecodings(self, s: str) -> int:\n        return num_decodings(s)\n",
+    "js": "/**\n * @param {string} s\n * @return {number}\n */\nvar numDecodings = function(s) {\n    \n};\n"
    }
   },
   {
@@ -8112,7 +8176,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        \n",
     "shim": "if 'coin_change' not in globals():\n    def coin_change(*args, **kwargs):\n        return Solution().coinChange(*args, **kwargs)\n",
     "reference": "_reference_coin_change = coin_change\nclass Solution:\n    def coinChange(self, *args, **kwargs):\n        return _reference_coin_change(*args, **kwargs)\n",
-    "solution": "def coin_change(coins: list[int], amount: int) -> int:\n    INF = amount + 1  # more coins than could ever be needed\n    fewest = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and fewest[a - c] + 1 < fewest[a]:\n                fewest[a] = fewest[a - c] + 1\n    return fewest[amount] if fewest[amount] != INF else -1\n\n\nclass Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        return coin_change(coins, amount)\n"
+    "solution": "def coin_change(coins: list[int], amount: int) -> int:\n    INF = amount + 1  # more coins than could ever be needed\n    fewest = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and fewest[a - c] + 1 < fewest[a]:\n                fewest[a] = fewest[a - c] + 1\n    return fewest[amount] if fewest[amount] != INF else -1\n\n\nclass Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        return coin_change(coins, amount)\n",
+    "js": "/**\n * @param {number[]} coins\n * @param {number} amount\n * @return {number}\n */\nvar coinChange = function(coins, amount) {\n    \n};\n"
    }
   },
   {
@@ -8210,7 +8275,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'max_product' not in globals():\n    def max_product(*args, **kwargs):\n        return Solution().maxProduct(*args, **kwargs)\n",
     "reference": "_reference_max_product = max_product\nclass Solution:\n    def maxProduct(self, *args, **kwargs):\n        return _reference_max_product(*args, **kwargs)\n",
-    "solution": "def max_product(nums: list[int]) -> int:\n    hi = lo = best = nums[0]\n    for x in nums[1:]:\n        # A negative x swaps which running product is biggest, so test all three.\n        candidates = (x, hi * x, lo * x)\n        hi, lo = max(candidates), min(candidates)\n        best = max(best, hi)\n    return best\n\n\nclass Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        return max_product(nums)\n"
+    "solution": "def max_product(nums: list[int]) -> int:\n    hi = lo = best = nums[0]\n    for x in nums[1:]:\n        # A negative x swaps which running product is biggest, so test all three.\n        candidates = (x, hi * x, lo * x)\n        hi, lo = max(candidates), min(candidates)\n        best = max(best, hi)\n    return best\n\n\nclass Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        return max_product(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxProduct = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -8319,7 +8385,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        \n",
     "shim": "if 'word_break' not in globals():\n    def word_break(*args, **kwargs):\n        return Solution().wordBreak(*args, **kwargs)\n",
     "reference": "_reference_word_break = word_break\nclass Solution:\n    def wordBreak(self, *args, **kwargs):\n        return _reference_word_break(*args, **kwargs)\n",
-    "solution": "def word_break(s: str, words: list[str]) -> bool:\n    vocab = set(words)\n    longest = max(map(len, vocab), default=0)\n    ok = [True] + [False] * len(s)  # ok[i]: first i characters can be split\n    for i in range(1, len(s) + 1):\n        for j in range(max(0, i - longest), i):\n            if ok[j] and s[j:i] in vocab:\n                ok[i] = True\n                break\n    return ok[len(s)]\n\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        return word_break(s, wordDict)\n"
+    "solution": "def word_break(s: str, words: list[str]) -> bool:\n    vocab = set(words)\n    longest = max(map(len, vocab), default=0)\n    ok = [True] + [False] * len(s)  # ok[i]: first i characters can be split\n    for i in range(1, len(s) + 1):\n        for j in range(max(0, i - longest), i):\n            if ok[j] and s[j:i] in vocab:\n                ok[i] = True\n                break\n    return ok[len(s)]\n\n\nclass Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        return word_break(s, wordDict)\n",
+    "js": "/**\n * @param {string} s\n * @param {string[]} wordDict\n * @return {boolean}\n */\nvar wordBreak = function(s, wordDict) {\n    \n};\n"
    }
   },
   {
@@ -8430,7 +8497,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'length_of_lis' not in globals():\n    def length_of_lis(*args, **kwargs):\n        return Solution().lengthOfLIS(*args, **kwargs)\n",
     "reference": "_reference_length_of_lis = length_of_lis\nclass Solution:\n    def lengthOfLIS(self, *args, **kwargs):\n        return _reference_length_of_lis(*args, **kwargs)\n",
-    "solution": "from bisect import bisect_left\n\n\ndef length_of_lis(nums: list[int]) -> int:\n    tails = []  # tails[k]: smallest last value of an increasing subsequence of length k + 1\n    for x in nums:\n        k = bisect_left(tails, x)  # first tail >= x, so equal values don't extend\n        if k == len(tails):\n            tails.append(x)\n        else:\n            tails[k] = x\n    return len(tails)\n\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        return length_of_lis(nums)\n"
+    "solution": "from bisect import bisect_left\n\n\ndef length_of_lis(nums: list[int]) -> int:\n    tails = []  # tails[k]: smallest last value of an increasing subsequence of length k + 1\n    for x in nums:\n        k = bisect_left(tails, x)  # first tail >= x, so equal values don't extend\n        if k == len(tails):\n            tails.append(x)\n        else:\n            tails[k] = x\n    return len(tails)\n\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        return length_of_lis(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar lengthOfLIS = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -8537,7 +8605,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        \n",
     "shim": "if 'can_partition' not in globals():\n    def can_partition(*args, **kwargs):\n        return Solution().canPartition(*args, **kwargs)\n",
     "reference": "_reference_can_partition = can_partition\nclass Solution:\n    def canPartition(self, *args, **kwargs):\n        return _reference_can_partition(*args, **kwargs)\n",
-    "solution": "def can_partition(nums: list[int]) -> bool:\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    reach = 1  # bit s is set when some subset sums to s; sum 0 is always possible\n    for x in nums:\n        reach |= reach << x\n    return bool((reach >> target) & 1)\n\n\nclass Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        return can_partition(nums)\n"
+    "solution": "def can_partition(nums: list[int]) -> bool:\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    reach = 1  # bit s is set when some subset sums to s; sum 0 is always possible\n    for x in nums:\n        reach |= reach << x\n    return bool((reach >> target) & 1)\n\n\nclass Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        return can_partition(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {boolean}\n */\nvar canPartition = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -8641,7 +8710,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        \n",
     "shim": "if 'combination_sum4' not in globals():\n    def combination_sum4(*args, **kwargs):\n        return Solution().combinationSum4(*args, **kwargs)\n",
     "reference": "_reference_combination_sum4 = combination_sum4\nclass Solution:\n    def combinationSum4(self, *args, **kwargs):\n        return _reference_combination_sum4(*args, **kwargs)\n",
-    "solution": "def combination_sum4(nums: list[int], target: int) -> int:\n    ways = [1] + [0] * target  # ways[t]: ordered sequences summing to t\n    for t in range(1, target + 1):\n        for x in nums:\n            if x <= t:\n                ways[t] += ways[t - x]\n    return ways[target]\n\n\nclass Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        return combination_sum4(nums, target)\n"
+    "solution": "def combination_sum4(nums: list[int], target: int) -> int:\n    ways = [1] + [0] * target  # ways[t]: ordered sequences summing to t\n    for t in range(1, target + 1):\n        for x in nums:\n            if x <= t:\n                ways[t] += ways[t - x]\n    return ways[target]\n\n\nclass Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        return combination_sum4(nums, target)\n",
+    "js": "/**\n * @param {number[]} nums\n * @param {number} target\n * @return {number}\n */\nvar combinationSum4 = function(nums, target) {\n    \n};\n"
    }
   },
   {
@@ -8752,7 +8822,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        \n",
     "shim": "if 'unique_paths' not in globals():\n    def unique_paths(*args, **kwargs):\n        return Solution().uniquePaths(*args, **kwargs)\n",
     "reference": "_reference_unique_paths = unique_paths\nclass Solution:\n    def uniquePaths(self, *args, **kwargs):\n        return _reference_unique_paths(*args, **kwargs)\n",
-    "solution": "def unique_paths(m: int, n: int) -> int:\n    row = [1] * n  # the first row: one way to reach each cell\n    for _ in range(m - 1):\n        for c in range(1, n):\n            row[c] += row[c - 1]  # old row[c] is \"from above\", row[c-1] is \"from the left\"\n    return row[-1]\n\n\nclass Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        return unique_paths(m, n)\n"
+    "solution": "def unique_paths(m: int, n: int) -> int:\n    row = [1] * n  # the first row: one way to reach each cell\n    for _ in range(m - 1):\n        for c in range(1, n):\n            row[c] += row[c - 1]  # old row[c] is \"from above\", row[c-1] is \"from the left\"\n    return row[-1]\n\n\nclass Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        return unique_paths(m, n)\n",
+    "js": "/**\n * @param {number} m\n * @param {number} n\n * @return {number}\n */\nvar uniquePaths = function(m, n) {\n    \n};\n"
    }
   },
   {
@@ -8867,7 +8938,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        \n",
     "shim": "if 'longest_common_subsequence' not in globals():\n    def longest_common_subsequence(*args, **kwargs):\n        return Solution().longestCommonSubsequence(*args, **kwargs)\n",
     "reference": "_reference_longest_common_subsequence = longest_common_subsequence\nclass Solution:\n    def longestCommonSubsequence(self, *args, **kwargs):\n        return _reference_longest_common_subsequence(*args, **kwargs)\n",
-    "solution": "def longest_common_subsequence(a: str, b: str) -> int:\n    prev = [0] * (len(b) + 1)  # row for the first i-1 characters of a\n    for x in a:\n        cur = [0]\n        for j, y in enumerate(b, start=1):\n            if x == y:\n                cur.append(prev[j - 1] + 1)\n            else:\n                cur.append(max(prev[j], cur[j - 1]))\n        prev = cur\n    return prev[-1]\n\n\nclass Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        return longest_common_subsequence(text1, text2)\n"
+    "solution": "def longest_common_subsequence(a: str, b: str) -> int:\n    prev = [0] * (len(b) + 1)  # row for the first i-1 characters of a\n    for x in a:\n        cur = [0]\n        for j, y in enumerate(b, start=1):\n            if x == y:\n                cur.append(prev[j - 1] + 1)\n            else:\n                cur.append(max(prev[j], cur[j - 1]))\n        prev = cur\n    return prev[-1]\n\n\nclass Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:\n        return longest_common_subsequence(text1, text2)\n",
+    "js": "/**\n * @param {string} text1\n * @param {string} text2\n * @return {number}\n */\nvar longestCommonSubsequence = function(text1, text2) {\n    \n};\n"
    }
   },
   {
@@ -8977,7 +9049,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        \n",
     "shim": "if 'min_distance' not in globals():\n    def min_distance(*args, **kwargs):\n        return Solution().minDistance(*args, **kwargs)\n",
     "reference": "_reference_min_distance = min_distance\nclass Solution:\n    def minDistance(self, *args, **kwargs):\n        return _reference_min_distance(*args, **kwargs)\n",
-    "solution": "def min_distance(a: str, b: str) -> int:\n    prev = list(range(len(b) + 1))  # turning \"\" into b[:j] takes j inserts\n    for i, x in enumerate(a, start=1):\n        cur = [i]  # turning a[:i] into \"\" takes i deletes\n        for j, y in enumerate(b, start=1):\n            if x == y:\n                cur.append(prev[j - 1])\n            else:\n                cur.append(1 + min(prev[j], cur[j - 1], prev[j - 1]))\n        prev = cur\n    return prev[-1]\n\n\nclass Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        return min_distance(word1, word2)\n"
+    "solution": "def min_distance(a: str, b: str) -> int:\n    prev = list(range(len(b) + 1))  # turning \"\" into b[:j] takes j inserts\n    for i, x in enumerate(a, start=1):\n        cur = [i]  # turning a[:i] into \"\" takes i deletes\n        for j, y in enumerate(b, start=1):\n            if x == y:\n                cur.append(prev[j - 1])\n            else:\n                cur.append(1 + min(prev[j], cur[j - 1], prev[j - 1]))\n        prev = cur\n    return prev[-1]\n\n\nclass Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        return min_distance(word1, word2)\n",
+    "js": "/**\n * @param {string} word1\n * @param {string} word2\n * @return {number}\n */\nvar minDistance = function(word1, word2) {\n    \n};\n"
    }
   },
   {
@@ -9082,7 +9155,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'max_sub_array' not in globals():\n    def max_sub_array(*args, **kwargs):\n        return Solution().maxSubArray(*args, **kwargs)\n",
     "reference": "_reference_max_sub_array = max_sub_array\nclass Solution:\n    def maxSubArray(self, *args, **kwargs):\n        return _reference_max_sub_array(*args, **kwargs)\n",
-    "solution": "def max_sub_array(nums: list[int]) -> int:\n    best_here = best = nums[0]\n    for x in nums[1:]:\n        best_here = max(x, best_here + x)  # extend the run, or start over at x\n        best = max(best, best_here)\n    return best\n\n\nclass Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        return max_sub_array(nums)\n"
+    "solution": "def max_sub_array(nums: list[int]) -> int:\n    best_here = best = nums[0]\n    for x in nums[1:]:\n        best_here = max(x, best_here + x)  # extend the run, or start over at x\n        best = max(best, best_here)\n    return best\n\n\nclass Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        return max_sub_array(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar maxSubArray = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -9190,7 +9264,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        \n",
     "shim": "if 'can_jump' not in globals():\n    def can_jump(*args, **kwargs):\n        return Solution().canJump(*args, **kwargs)\n",
     "reference": "_reference_can_jump = can_jump\nclass Solution:\n    def canJump(self, *args, **kwargs):\n        return _reference_can_jump(*args, **kwargs)\n",
-    "solution": "def can_jump(nums: list[int]) -> bool:\n    reach = 0  # farthest index we can get to so far\n    for i, step in enumerate(nums):\n        if i > reach:\n            return False  # an earlier gap we couldn't cross\n        reach = max(reach, i + step)\n    return True\n\n\nclass Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        return can_jump(nums)\n"
+    "solution": "def can_jump(nums: list[int]) -> bool:\n    reach = 0  # farthest index we can get to so far\n    for i, step in enumerate(nums):\n        if i > reach:\n            return False  # an earlier gap we couldn't cross\n        reach = max(reach, i + step)\n    return True\n\n\nclass Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        return can_jump(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {boolean}\n */\nvar canJump = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -9288,7 +9363,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        \n",
     "shim": "if 'can_attend_meetings' not in globals():\n    def can_attend_meetings(*args, **kwargs):\n        return Solution().canAttendMeetings(*args, **kwargs)\n",
     "reference": "_reference_can_attend_meetings = can_attend_meetings\nclass Solution:\n    def canAttendMeetings(self, *args, **kwargs):\n        return _reference_can_attend_meetings(*args, **kwargs)\n",
-    "solution": "def can_attend_meetings(intervals: list[list[int]]) -> bool:\n    ordered = sorted(intervals)\n    for prev, cur in zip(ordered, ordered[1:]):\n        if cur[0] < prev[1]:  # starts before the last one ended\n            return False\n    return True\n\n\nclass Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        return can_attend_meetings(intervals)\n"
+    "solution": "def can_attend_meetings(intervals: list[list[int]]) -> bool:\n    ordered = sorted(intervals)\n    for prev, cur in zip(ordered, ordered[1:]):\n        if cur[0] < prev[1]:  # starts before the last one ended\n            return False\n    return True\n\n\nclass Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        return can_attend_meetings(intervals)\n",
+    "js": "/**\n * @param {number[][]} intervals\n * @return {boolean}\n */\nvar canAttendMeetings = function(intervals) {\n    \n};\n"
    }
   },
   {
@@ -9393,7 +9469,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        \n",
     "shim": "if 'insert' not in globals():\n    def insert(*args, **kwargs):\n        return Solution().insert(*args, **kwargs)\n",
     "reference": "_reference_insert = insert\nclass Solution:\n    def insert(self, *args, **kwargs):\n        return _reference_insert(*args, **kwargs)\n",
-    "solution": "def insert(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]:\n    result = []\n    start, end = new_interval\n    i, n = 0, len(intervals)\n    while i < n and intervals[i][1] < start:  # entirely before the new one\n        result.append(intervals[i])\n        i += 1\n    while i < n and intervals[i][0] <= end:  # overlaps the new one\n        start = min(start, intervals[i][0])\n        end = max(end, intervals[i][1])\n        i += 1\n    result.append([start, end])\n    result.extend(intervals[i:])  # entirely after\n    return result\n\n\nclass Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        return insert(intervals, newInterval)\n"
+    "solution": "def insert(intervals: list[list[int]], new_interval: list[int]) -> list[list[int]]:\n    result = []\n    start, end = new_interval\n    i, n = 0, len(intervals)\n    while i < n and intervals[i][1] < start:  # entirely before the new one\n        result.append(intervals[i])\n        i += 1\n    while i < n and intervals[i][0] <= end:  # overlaps the new one\n        start = min(start, intervals[i][0])\n        end = max(end, intervals[i][1])\n        i += 1\n    result.append([start, end])\n    result.extend(intervals[i:])  # entirely after\n    return result\n\n\nclass Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        return insert(intervals, newInterval)\n",
+    "js": "/**\n * @param {number[][]} intervals\n * @param {number[]} newInterval\n * @return {number[][]}\n */\nvar insert = function(intervals, newInterval) {\n    \n};\n"
    }
   },
   {
@@ -9498,7 +9575,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        \n",
     "shim": "if 'merge' not in globals():\n    def merge(*args, **kwargs):\n        return Solution().merge(*args, **kwargs)\n",
     "reference": "_reference_merge = merge\nclass Solution:\n    def merge(self, *args, **kwargs):\n        return _reference_merge(*args, **kwargs)\n",
-    "solution": "def merge(intervals: list[list[int]]) -> list[list[int]]:\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:  # overlaps the last one\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\n\nclass Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        return merge(intervals)\n"
+    "solution": "def merge(intervals: list[list[int]]) -> list[list[int]]:\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:  # overlaps the last one\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\n\nclass Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        return merge(intervals)\n",
+    "js": "/**\n * @param {number[][]} intervals\n * @return {number[][]}\n */\nvar merge = function(intervals) {\n    \n};\n"
    }
   },
   {
@@ -9603,7 +9681,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        \n",
     "shim": "if 'erase_overlap_intervals' not in globals():\n    def erase_overlap_intervals(*args, **kwargs):\n        return Solution().eraseOverlapIntervals(*args, **kwargs)\n",
     "reference": "_reference_erase_overlap_intervals = erase_overlap_intervals\nclass Solution:\n    def eraseOverlapIntervals(self, *args, **kwargs):\n        return _reference_erase_overlap_intervals(*args, **kwargs)\n",
-    "solution": "def erase_overlap_intervals(intervals: list[list[int]]) -> int:\n    removed = 0\n    last_end = float(\"-inf\")\n    for start, end in sorted(intervals, key=lambda iv: iv[1]):\n        if start >= last_end:\n            last_end = end  # keep it\n        else:\n            removed += 1  # overlaps the one we kept, which ends no later\n    return removed\n\n\nclass Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        return erase_overlap_intervals(intervals)\n"
+    "solution": "def erase_overlap_intervals(intervals: list[list[int]]) -> int:\n    removed = 0\n    last_end = float(\"-inf\")\n    for start, end in sorted(intervals, key=lambda iv: iv[1]):\n        if start >= last_end:\n            last_end = end  # keep it\n        else:\n            removed += 1  # overlaps the one we kept, which ends no later\n    return removed\n\n\nclass Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        return erase_overlap_intervals(intervals)\n",
+    "js": "/**\n * @param {number[][]} intervals\n * @return {number}\n */\nvar eraseOverlapIntervals = function(intervals) {\n    \n};\n"
    }
   },
   {
@@ -9711,7 +9790,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        \n",
     "shim": "if 'min_meeting_rooms' not in globals():\n    def min_meeting_rooms(*args, **kwargs):\n        return Solution().minMeetingRooms(*args, **kwargs)\n",
     "reference": "_reference_min_meeting_rooms = min_meeting_rooms\nclass Solution:\n    def minMeetingRooms(self, *args, **kwargs):\n        return _reference_min_meeting_rooms(*args, **kwargs)\n",
-    "solution": "import heapq\n\n\ndef min_meeting_rooms(intervals: list[list[int]]) -> int:\n    ends = []  # min-heap: when each busy room becomes free\n    rooms = 0\n    for start, end in sorted(intervals):\n        if ends and ends[0] <= start:\n            heapq.heapreplace(ends, end)  # reuse the room that frees up first\n        else:\n            heapq.heappush(ends, end)  # need another room\n        rooms = max(rooms, len(ends))\n    return rooms\n\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        return min_meeting_rooms(intervals)\n"
+    "solution": "import heapq\n\n\ndef min_meeting_rooms(intervals: list[list[int]]) -> int:\n    ends = []  # min-heap: when each busy room becomes free\n    rooms = 0\n    for start, end in sorted(intervals):\n        if ends and ends[0] <= start:\n            heapq.heapreplace(ends, end)  # reuse the room that frees up first\n        else:\n            heapq.heappush(ends, end)  # need another room\n        rooms = max(rooms, len(ends))\n    return rooms\n\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        return min_meeting_rooms(intervals)\n",
+    "js": "/**\n * @param {number[][]} intervals\n * @return {number}\n */\nvar minMeetingRooms = function(intervals) {\n    \n};\n"
    }
   },
   {
@@ -9814,7 +9894,8 @@ window.PROBLEMS = {
     "starter": "# Do not return anything, modify matrix in-place instead.\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        \n",
     "shim": "if 'rotate' not in globals():\n    def rotate(*args, **kwargs):\n        return Solution().rotate(*args, **kwargs)\n",
     "reference": "_reference_rotate = rotate\nclass Solution:\n    def rotate(self, *args, **kwargs):\n        return _reference_rotate(*args, **kwargs)\n",
-    "solution": "def rotate(matrix: list[list[int]]) -> None:\n    n = len(matrix)\n    for r in range(n):\n        for c in range(r + 1, n):\n            matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]  # transpose\n    for row in matrix:\n        row.reverse()\n\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        return rotate(matrix)\n"
+    "solution": "def rotate(matrix: list[list[int]]) -> None:\n    n = len(matrix)\n    for r in range(n):\n        for c in range(r + 1, n):\n            matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]  # transpose\n    for row in matrix:\n        row.reverse()\n\n\nclass Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        return rotate(matrix)\n",
+    "js": "/**\n * @param {number[][]} matrix\n * @return {void} Do not return anything, modify the input in-place instead.\n */\nvar rotate = function(matrix) {\n    \n};\n"
    }
   },
   {
@@ -9912,7 +9993,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        \n",
     "shim": "if 'spiral_order' not in globals():\n    def spiral_order(*args, **kwargs):\n        return Solution().spiralOrder(*args, **kwargs)\n",
     "reference": "_reference_spiral_order = spiral_order\nclass Solution:\n    def spiralOrder(self, *args, **kwargs):\n        return _reference_spiral_order(*args, **kwargs)\n",
-    "solution": "def spiral_order(matrix: list[list[int]]) -> list[int]:\n    if not matrix or not matrix[0]:\n        return []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    out = []\n    while top <= bottom and left <= right:\n        for c in range(left, right + 1):\n            out.append(matrix[top][c])\n        top += 1\n        for r in range(top, bottom + 1):\n            out.append(matrix[r][right])\n        right -= 1\n        if top <= bottom:  # a row is left to walk back along\n            for c in range(right, left - 1, -1):\n                out.append(matrix[bottom][c])\n            bottom -= 1\n        if left <= right:  # a column is left to walk up\n            for r in range(bottom, top - 1, -1):\n                out.append(matrix[r][left])\n            left += 1\n    return out\n\n\nclass Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        return spiral_order(matrix)\n"
+    "solution": "def spiral_order(matrix: list[list[int]]) -> list[int]:\n    if not matrix or not matrix[0]:\n        return []\n    top, bottom = 0, len(matrix) - 1\n    left, right = 0, len(matrix[0]) - 1\n    out = []\n    while top <= bottom and left <= right:\n        for c in range(left, right + 1):\n            out.append(matrix[top][c])\n        top += 1\n        for r in range(top, bottom + 1):\n            out.append(matrix[r][right])\n        right -= 1\n        if top <= bottom:  # a row is left to walk back along\n            for c in range(right, left - 1, -1):\n                out.append(matrix[bottom][c])\n            bottom -= 1\n        if left <= right:  # a column is left to walk up\n            for r in range(bottom, top - 1, -1):\n                out.append(matrix[r][left])\n            left += 1\n    return out\n\n\nclass Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        return spiral_order(matrix)\n",
+    "js": "/**\n * @param {number[][]} matrix\n * @return {number[]}\n */\nvar spiralOrder = function(matrix) {\n    \n};\n"
    }
   },
   {
@@ -10015,7 +10097,8 @@ window.PROBLEMS = {
     "starter": "# Do not return anything, modify matrix in-place instead.\n\nclass Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        \n",
     "shim": "if 'set_zeroes' not in globals():\n    def set_zeroes(*args, **kwargs):\n        return Solution().setZeroes(*args, **kwargs)\n",
     "reference": "_reference_set_zeroes = set_zeroes\nclass Solution:\n    def setZeroes(self, *args, **kwargs):\n        return _reference_set_zeroes(*args, **kwargs)\n",
-    "solution": "def set_zeroes(matrix: list[list[int]]) -> None:\n    rows, cols = len(matrix), len(matrix[0]) if matrix else 0\n    first_row = any(matrix[0][c] == 0 for c in range(cols))\n    first_col = any(matrix[r][0] == 0 for r in range(rows))\n    # Use the first row and column as notes for the rest of the grid.\n    for r in range(1, rows):\n        for c in range(1, cols):\n            if matrix[r][c] == 0:\n                matrix[r][0] = 0\n                matrix[0][c] = 0\n    for r in range(1, rows):\n        for c in range(1, cols):\n            if matrix[r][0] == 0 or matrix[0][c] == 0:\n                matrix[r][c] = 0\n    if first_row:\n        for c in range(cols):\n            matrix[0][c] = 0\n    if first_col:\n        for r in range(rows):\n            matrix[r][0] = 0\n\n\nclass Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        return set_zeroes(matrix)\n"
+    "solution": "def set_zeroes(matrix: list[list[int]]) -> None:\n    rows, cols = len(matrix), len(matrix[0]) if matrix else 0\n    first_row = any(matrix[0][c] == 0 for c in range(cols))\n    first_col = any(matrix[r][0] == 0 for r in range(rows))\n    # Use the first row and column as notes for the rest of the grid.\n    for r in range(1, rows):\n        for c in range(1, cols):\n            if matrix[r][c] == 0:\n                matrix[r][0] = 0\n                matrix[0][c] = 0\n    for r in range(1, rows):\n        for c in range(1, cols):\n            if matrix[r][0] == 0 or matrix[0][c] == 0:\n                matrix[r][c] = 0\n    if first_row:\n        for c in range(cols):\n            matrix[0][c] = 0\n    if first_col:\n        for r in range(rows):\n            matrix[r][0] = 0\n\n\nclass Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        return set_zeroes(matrix)\n",
+    "js": "/**\n * @param {number[][]} matrix\n * @return {void} Do not return anything, modify the input in-place instead.\n */\nvar setZeroes = function(matrix) {\n    \n};\n"
    }
   },
   {
@@ -10116,7 +10199,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        \n",
     "shim": "if 'hamming_weight' not in globals():\n    def hamming_weight(*args, **kwargs):\n        return Solution().hammingWeight(*args, **kwargs)\n",
     "reference": "_reference_hamming_weight = hamming_weight\nclass Solution:\n    def hammingWeight(self, *args, **kwargs):\n        return _reference_hamming_weight(*args, **kwargs)\n",
-    "solution": "def hamming_weight(n: int) -> int:\n    n &= 0xFFFFFFFF  # treat as unsigned 32-bit\n    count = 0\n    while n:\n        n &= n - 1  # drops the lowest set bit\n        count += 1\n    return count\n\n\nclass Solution:\n    def hammingWeight(self, n: int) -> int:\n        return hamming_weight(n)\n"
+    "solution": "def hamming_weight(n: int) -> int:\n    n &= 0xFFFFFFFF  # treat as unsigned 32-bit\n    count = 0\n    while n:\n        n &= n - 1  # drops the lowest set bit\n        count += 1\n    return count\n\n\nclass Solution:\n    def hammingWeight(self, n: int) -> int:\n        return hamming_weight(n)\n",
+    "js": "/**\n * @param {number} n\n * @return {number}\n */\nvar hammingWeight = function(n) {\n    \n};\n"
    }
   },
   {
@@ -10218,7 +10302,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        \n",
     "shim": "if 'count_bits' not in globals():\n    def count_bits(*args, **kwargs):\n        return Solution().countBits(*args, **kwargs)\n",
     "reference": "_reference_count_bits = count_bits\nclass Solution:\n    def countBits(self, *args, **kwargs):\n        return _reference_count_bits(*args, **kwargs)\n",
-    "solution": "def count_bits(n: int) -> list[int]:\n    bits = [0] * (n + 1)\n    for i in range(1, n + 1):\n        bits[i] = bits[i >> 1] + (i & 1)  # same as i without its last bit, plus that bit\n    return bits\n\n\nclass Solution:\n    def countBits(self, n: int) -> List[int]:\n        return count_bits(n)\n"
+    "solution": "def count_bits(n: int) -> list[int]:\n    bits = [0] * (n + 1)\n    for i in range(1, n + 1):\n        bits[i] = bits[i >> 1] + (i & 1)  # same as i without its last bit, plus that bit\n    return bits\n\n\nclass Solution:\n    def countBits(self, n: int) -> List[int]:\n        return count_bits(n)\n",
+    "js": "/**\n * @param {number} n\n * @return {number[]}\n */\nvar countBits = function(n) {\n    \n};\n"
    }
   },
   {
@@ -10322,7 +10407,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        \n",
     "shim": "if 'reverse_bits' not in globals():\n    def reverse_bits(*args, **kwargs):\n        return Solution().reverseBits(*args, **kwargs)\n",
     "reference": "_reference_reverse_bits = reverse_bits\nclass Solution:\n    def reverseBits(self, *args, **kwargs):\n        return _reference_reverse_bits(*args, **kwargs)\n",
-    "solution": "def reverse_bits(n: int) -> int:\n    n &= 0xFFFFFFFF  # treat as unsigned 32-bit\n    result = 0\n    for _ in range(32):\n        result = (result << 1) | (n & 1)  # take the lowest bit of n\n        n >>= 1\n    return result\n\n\nclass Solution:\n    def reverseBits(self, n: int) -> int:\n        return reverse_bits(n)\n"
+    "solution": "def reverse_bits(n: int) -> int:\n    n &= 0xFFFFFFFF  # treat as unsigned 32-bit\n    result = 0\n    for _ in range(32):\n        result = (result << 1) | (n & 1)  # take the lowest bit of n\n        n >>= 1\n    return result\n\n\nclass Solution:\n    def reverseBits(self, n: int) -> int:\n        return reverse_bits(n)\n",
+    "js": "/**\n * @param {number} n\n * @return {number}\n */\nvar reverseBits = function(n) {\n    \n};\n"
    }
   },
   {
@@ -10433,7 +10519,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        \n",
     "shim": "if 'missing_number' not in globals():\n    def missing_number(*args, **kwargs):\n        return Solution().missingNumber(*args, **kwargs)\n",
     "reference": "_reference_missing_number = missing_number\nclass Solution:\n    def missingNumber(self, *args, **kwargs):\n        return _reference_missing_number(*args, **kwargs)\n",
-    "solution": "def missing_number(nums: list[int]) -> int:\n    result = len(nums)  # start with n, the one index the loop doesn't cover\n    for i, x in enumerate(nums):\n        result ^= i ^ x  # present values cancel against their index\n    return result\n\n\nclass Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        return missing_number(nums)\n"
+    "solution": "def missing_number(nums: list[int]) -> int:\n    result = len(nums)  # start with n, the one index the loop doesn't cover\n    for i, x in enumerate(nums):\n        result ^= i ^ x  # present values cancel against their index\n    return result\n\n\nclass Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        return missing_number(nums)\n",
+    "js": "/**\n * @param {number[]} nums\n * @return {number}\n */\nvar missingNumber = function(nums) {\n    \n};\n"
    }
   },
   {
@@ -10538,7 +10625,8 @@ window.PROBLEMS = {
     "starter": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        \n",
     "shim": "if 'get_sum' not in globals():\n    def get_sum(*args, **kwargs):\n        return Solution().getSum(*args, **kwargs)\n",
     "reference": "_reference_get_sum = get_sum\nclass Solution:\n    def getSum(self, *args, **kwargs):\n        return _reference_get_sum(*args, **kwargs)\n",
-    "solution": "def get_sum(a: int, b: int) -> int:\n    mask = 0xFFFFFFFF  # keep values to 32 bits, since Python ints never overflow\n    a &= mask\n    b &= mask\n    while b:\n        a, b = (a ^ b) & mask, ((a & b) << 1) & mask  # sum without carry, and the carry\n    # If the 32-bit sign bit is set, convert back to a negative Python int.\n    return a if a <= 0x7FFFFFFF else ~(a ^ mask)\n\n\nclass Solution:\n    def getSum(self, a: int, b: int) -> int:\n        return get_sum(a, b)\n"
+    "solution": "def get_sum(a: int, b: int) -> int:\n    mask = 0xFFFFFFFF  # keep values to 32 bits, since Python ints never overflow\n    a &= mask\n    b &= mask\n    while b:\n        a, b = (a ^ b) & mask, ((a & b) << 1) & mask  # sum without carry, and the carry\n    # If the 32-bit sign bit is set, convert back to a negative Python int.\n    return a if a <= 0x7FFFFFFF else ~(a ^ mask)\n\n\nclass Solution:\n    def getSum(self, a: int, b: int) -> int:\n        return get_sum(a, b)\n",
+    "js": "/**\n * @param {number} a\n * @param {number} b\n * @return {number}\n */\nvar getSum = function(a, b) {\n    \n};\n"
    }
   }
  ]

@@ -141,3 +141,15 @@
 **Alternatives.** Hand-write every quiz question: better questions, but 90 more things to keep correct. Lock the problems until a part is done: more course-like, but it gets in the way of people who already know a pattern.
 
 **Tradeoffs.** In generated questions the right answer is often the longest option, which a sharp student can game. Videos are NeetCode problem walkthroughs, not pattern lectures.
+
+## 2026-12-22: JavaScript on problems
+
+**What changed.** The problem page has a Python3 / JavaScript picker. In JavaScript you get LeetCode's own starter (`var twoSum = function(nums, target)`, with the ListNode/TreeNode comment where needed). Run and Submit judge your code in the browser, and each language keeps its own saved code. 88 of the 100 problems support it.
+
+**How the checks get into JavaScript.** The Python checks call our function directly, so they can't run JS code. Instead, the build runs our reference solution behind the same adapter Submit uses, with a recorder on `Solution.method`. Every call the examples and checks make leaves behind its arguments and the right answer, as LeetCode JSON (lists for linked lists and trees), in `cases/<slug>.json`. The JS runner only needs that file: it builds ListNode/TreeNode from the lists, calls your function, turns the answer back into lists, and compares it with the same rules as the Python judge ("any order", floats within 1e-5).
+
+**Safety and time limits.** Your code runs in a fresh Web Worker for each Run or Submit. A loop that never ends is stopped by ending the worker after 4–6 seconds ("Time limit exceeded"), and the page never freezes.
+
+**Alternatives.** Hand-write JS tests per problem: 100 more test files to keep in sync with the Python ones. Run JS inside Python (a JS engine in Pyodide): heavy and slow. Translate the checks to JS automatically: fragile.
+
+**Tradeoffs.** Checks that inspect something other than the answer (for example, "the list was changed in place") only check the answer in JS. The 12 Python-only problems are the design classes (LRU cache, Trie…), the ones with special drivers (cycle detection, clone graph) and the ones with several right answers. Show the solution in JS shows the Python reference.

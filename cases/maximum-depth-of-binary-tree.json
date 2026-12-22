@@ -1,0 +1,1 @@
+{"method":"maxDepth","params":["root: Optional[TreeNode]"],"returns":"int","order":null,"inplace":null,"cases":[{"args":[[3,9,20,null,null,15,7]],"expected":3},{"args":[[1,null,2]],"expected":2},{"args":[null],"expected":0},{"args":[[1]],"expected":1},{"args":[[1,null,2,null,3]],"expected":3},{"args":[[-5,-1,null,-7]],"expected":3}]}

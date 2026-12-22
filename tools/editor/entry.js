@@ -5,7 +5,7 @@
 // .focus(), and its "input", "select", "keyup", "click" and "focus" events all go through to the editor.
 // So the pages' existing code doesn't change. Keys with Ctrl, Cmd or Alt, and Escape, are offered to the
 // textarea's own keydown handlers first (Cmd+Enter to submit); everything else is the editor's.
-import { EditorState, Prec } from "@codemirror/state";
+import { EditorState, Prec, Compartment } from "@codemirror/state";
 import {
   EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection,
   highlightSpecialChars,
@@ -15,6 +15,10 @@ import { indentUnit, indentOnInput, bracketMatching, syntaxHighlighting } from "
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { searchKeymap, highlightSelectionMatches } from "@codemirror/search";
 import { python } from "@codemirror/lang-python";
+import { javascript } from "@codemirror/lang-javascript";
+import { java } from "@codemirror/lang-java";
+
+const LANGS = { python: () => python(), javascript: () => javascript(), java: () => java() };
 import { tags as t, tagHighlighter } from "@lezer/highlight";
 
 // Our own class names, coloured by the page's CSS so light and dark both work.
@@ -52,6 +56,7 @@ function upgrade(ta) {
   const fire = (type) => ta.dispatchEvent(new Event(type, { bubbles: type === "input" }));
   let quiet = false; // programmatic changes, like setting .value, don't fire "input" (a textarea doesn't either)
 
+  ta._lang = new Compartment();
   const view = new EditorView({
     parent: wrap,
     state: EditorState.create({
@@ -60,7 +65,7 @@ function upgrade(ta) {
         lineNumbers(), highlightActiveLineGutter(), highlightActiveLine(), highlightSpecialChars(),
         history(), drawSelection(), indentOnInput(), bracketMatching(), closeBrackets(),
         highlightSelectionMatches(),
-        python(), syntaxHighlighting(colours),
+        ta._lang.of(python()), syntaxHighlighting(colours),
         indentUnit.of("    "), EditorState.tabSize.of(4),
         keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...searchKeymap, ...historyKeymap, indentWithTab]),
         EditorView.contentAttributes.of({ "aria-label": label, spellcheck: "false", autocapitalize: "off", autocorrect: "off" }),
@@ -154,4 +159,10 @@ const style = document.createElement("style");
 style.textContent = CSS;
 document.head.appendChild(style);
 
-window.CodeEditor = { upgrade };
+// Switch an upgraded editor's language: "python", "javascript" or "java". Indent stays four spaces.
+function setLanguage(ta, name) {
+  if (!ta._cm || !LANGS[name]) return;
+  ta._cm.dispatch({ effects: ta._lang.reconfigure(LANGS[name]()) });
+}
+
+window.CodeEditor = { upgrade, setLanguage };

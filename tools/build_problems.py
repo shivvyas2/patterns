@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import harness  # noqa: E402  the same runner the browser uses
 import walk  # noqa: E402  records the walkthrough steps
 import leetcode  # noqa: E402  LeetCode-style starter, adapter and Run
+import portable  # noqa: E402  every check as plain data, for other languages
 from manifest import PATTERNS, PROBLEMS  # noqa: E402
 
 HELPERS = (CONTENT / "helpers.py").read_text()
@@ -248,7 +249,7 @@ def stamp_shell():
 
 def main(only):
     rows = [p for p in PROBLEMS if not only or p[0] in only]
-    out, walks, failed = [], {}, 0
+    out, walks, ported, failed = [], {}, {}, 0
     for slug, number, title, difficulty, pattern, lists, premium in rows:
         module, missing = load(slug)
         errors = [missing] if missing else problems_in(module)
@@ -286,6 +287,10 @@ def main(only):
         })
         if walk_data:
             walks[slug] = walk_data
+        port = portable.capture(module, HELPERS)
+        if port:
+            ported[slug] = port
+            out[-1]["leetcode"]["js"] = portable.js_starter(module.LEETCODE)
     print(f"\n{len(out)} passed, {failed} failed, {len(rows)} checked")
     if failed:
         sys.exit(1)
@@ -314,6 +319,14 @@ def main(only):
             old.unlink()
     for slug, data in walks.items():
         (folder / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    cases_dir = ROOT / "cases"
+    cases_dir.mkdir(exist_ok=True)
+    for old in cases_dir.glob("*.json"):
+        if old.stem not in ported:
+            old.unlink()
+    for slug, data in ported.items():
+        (cases_dir / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    print(f"cases: {len(ported)} problems can be judged in other languages")
     stamp_shell()
     stamp_assets()
     print(f"wrote problems-data.js and {len(walks)} walkthroughs")

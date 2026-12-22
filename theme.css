@@ -791,3 +791,9 @@ body.app .top-row { display: none; }
 .unit-problems .pill { margin-left: auto; }
 .assign-editor { width: 100%; min-height: 200px; font-family: var(--font-code); }
 @media (max-width: 760px) { .part-row { grid-template-columns: 1fr; padding-right: 22px; } .part-row .vlabel { display: none; } .unit-step { grid-template-columns: 1fr; } }
+
+/* Language picker on the problem page */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lang-pick select { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 7px 30px 7px 12px; border: 2px solid var(--edge); border-radius: 999px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317171C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center; color: var(--ink); appearance: none; cursor: pointer; }
+.lang-pick select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#other-solution { margin-top: 10px; }

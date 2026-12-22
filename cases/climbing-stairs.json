@@ -1,0 +1,1 @@
+{"method":"climbStairs","params":["n: int"],"returns":"int","order":null,"inplace":null,"cases":[{"args":[2],"expected":2},{"args":[3],"expected":3},{"args":[1],"expected":1},{"args":[0],"expected":1},{"args":[10],"expected":89},{"args":[90],"expected":4660046610375530309}]}

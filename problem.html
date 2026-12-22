@@ -7,7 +7,7 @@
 <title>Problem · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=2371f64c">
+<link rel="stylesheet" href="theme.css?v=3ea05be9">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
@@ -75,7 +75,7 @@
     <div class="section-head">
       <h2 id="h-solve">Solve it</h2>
       <span class="row">
-        <span class="pill">Python3</span>
+        <label class="lang-pick"><span class="visually-hidden">Language</span><select id="lang"><option value="python">Python3</option><option value="javascript">JavaScript</option></select></label>
         <a class="btn" id="lc-open" target="_blank" rel="noopener">Open on LeetCode</a>
         <button type="button" class="btn" id="reset">Start over</button>
         <button type="button" class="btn" id="show">Show the solution</button>
@@ -86,6 +86,7 @@
     </div>
     <p class="small" id="solve-help">Set up as on LeetCode. Run tries your code on the test cases below, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python.</p>
     <textarea id="editor" spellcheck="false" aria-label="Your code" rows="16"></textarea>
+    <pre class="code" id="other-solution" hidden></pre>
     <div class="console">
       <div class="console-tabs" role="tablist">
         <button type="button" role="tab" id="tab-cases" aria-selected="true">Testcase</button>
@@ -129,14 +130,15 @@
   </footer>
 </div>
 
-<script src="vendor/editor.js?v=b1dd62f9"></script>
-<script src="problems-data.js?v=649c9281"></script>
+<script src="vendor/editor.js?v=eb698044"></script>
+<script src="problems-data.js?v=6c99890d"></script>
 <script src="site.js?v=9add3d31"></script>
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script src="course-data.js?v=59361d5a"></script>
 <script src="plan.js?v=64e50427"></script>
 <script src="shell.js?v=82588822"></script>
 <script src="player.js?v=eae2ccaf"></script>
+<script src="js-runner.js?v=4a4633e8"></script>
 <script src="walk.js?v=c9f54035"></script>
 <script>
 (function () {
@@ -210,11 +212,32 @@
   const saved = read(KEY, {});
   const editor = $("editor");
   if (window.CodeEditor) CodeEditor.upgrade(editor);  // Python colours and indentation; the textarea stays the handle
-  // Code written before the LeetCode setup (plain functions) still passes Submit, so it is not hidden.
-  editor.value = saved[p.slug] || (lcSetup && read("patterns-code.v1", {})[p.slug]) || starter;
+  // Language: Python, or JavaScript where the problem's checks were recorded (cases/<slug>.json). Each keeps its own code.
+  const canJS = !!(lcSetup && lcSetup.js);
+  let lang = canJS && localStorage.getItem("sheetcode-lang") === "javascript" ? "javascript" : "python";
+  const codeKey = () => (lang === "python" ? p.slug : `${p.slug}:js`);
+  const starterFor = () => (lang === "python" ? starter : lcSetup.js);
+  if (!canJS) { const o = $("lang").querySelector('option[value="javascript"]'); o.disabled = true; o.textContent = "JavaScript (Python only for this one)"; }
+  function applyLang() {
+    $("lang").value = lang;
+    editor.value = saved[codeKey()] || (lang === "python" && lcSetup && read("patterns-code.v1", {})[p.slug]) || starterFor();
+    if (window.CodeEditor && CodeEditor.setLanguage) CodeEditor.setLanguage(editor, lang);
+    $("walk-mine").hidden = lang !== "python" || !lcSetup;
+    $("show").textContent = lang === "python" ? "Show the solution" : "Show the Python solution";
+    $("show").dataset.shown = "0"; $("other-solution").hidden = true;
+    $("solve-help").textContent = lang === "python"
+      ? "Set up as on LeetCode. Run tries your code on the test cases below, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python."
+      : "Set up as on LeetCode. Run tries your code on the test cases below; Submit runs every hidden check. Your JavaScript runs in your browser, and a loop that never ends is stopped after a few seconds.";
+  }
+  $("lang").addEventListener("change", () => {
+    lang = $("lang").value;
+    try { localStorage.setItem("sheetcode-lang", lang); } catch (_) { /* storage off */ }
+    applyLang();
+  });
+  applyLang();
   $("lc-open").href = p.url;
   if (p.premium) $("lc-open").textContent = "Open on LeetCode (Premium)";
-  editor.addEventListener("input", () => { saved[p.slug] = editor.value; write(KEY, saved); });
+  editor.addEventListener("input", () => { if ($("show").dataset.shown === "1" && lang === "python") return; saved[codeKey()] = editor.value; write(KEY, saved); });
   editor.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
       e.preventDefault();
@@ -226,10 +249,16 @@
     if (e.key === "'" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); runCasesNow(); }
   });
   $("reset").addEventListener("click", () => {
-    editor.value = starter;
-    delete saved[p.slug]; write(KEY, saved);
+    editor.value = starterFor();
+    delete saved[codeKey()]; write(KEY, saved);
   });
   $("show").addEventListener("click", () => {
+    if (lang !== "python") {  // no JavaScript reference yet: show the Python one beside your code
+      const open = $("other-solution").hidden;
+      $("other-solution").textContent = solutionText; $("other-solution").hidden = !open;
+      $("show").textContent = open ? "Hide the Python solution" : "Show the Python solution";
+      return;
+    }
     const shown = $("show").dataset.shown === "1";
     if (!shown) { $("show").dataset.mine = editor.value; editor.value = solutionText; $("show").textContent = "Back to my code"; }
     else { editor.value = $("show").dataset.mine || starter; $("show").textContent = "Show the solution"; }
@@ -320,12 +349,30 @@
     box.appendChild(el("pre", "io " + cls, text));
   };
 
+  // JavaScript Run: expected answers come from the recorded cases when the inputs match one; for your own
+  // inputs, Python works them out with the reference solution.
+  async function runJS(textCases) {
+    const port = await window.JSRunner.loadCases(p.slug);
+    const parsed = textCases.map((lines) => lines.map((t) => JSON.parse(t)));
+    const known = new Map(port.cases.map((c) => [JSON.stringify(c.args), c.expected]));
+    let expected = parsed.map((args) => (known.has(JSON.stringify(args)) ? known.get(JSON.stringify(args)) : undefined));
+    if (expected.some((x) => x === undefined)) {
+      const ref = await window.Site.runCases(solutionText, textCases, lcSetup, p.solution);
+      expected = ref.cases.map((c, i) => (expected[i] !== undefined ? expected[i] : c.expected === null ? null : JSON.parse(c.expected)));
+    }
+    const r = await window.JSRunner.run(editor.value, port, parsed.map((args, i) => ({ args, expected: expected[i] })));
+    return { compile_error: r.compile_error, cases: r.cases.map((c, i) => ({ ok: c.ok, error: c.error, stdout: c.stdout,
+      output: c.error ? null : JSON.stringify(c.got), expected: expected[i] === undefined ? null : JSON.stringify(expected[i]) })) };
+  }
+
   async function runCasesNow() {
     if (!lcSetup) return submit();
     const out = $("result"); tab("result");
     out.textContent = ""; out.appendChild(el("p", "small", "Running…"));
     busy(true);
-    const report = await window.Site.runCases(editor.value, cases, lcSetup, p.solution);
+    let report;
+    try { report = lang === "javascript" ? await runJS(cases) : await window.Site.runCases(editor.value, cases, lcSetup, p.solution); }
+    catch (err) { busy(false); out.textContent = ""; verdict(out, false, "Couldn't run", err.message); return; }
     busy(false);
     out.textContent = "";
     if (report.compile_error) { verdict(out, false, "Compile error", report.compile_error); return; }
@@ -357,13 +404,25 @@
     const out = $("result"); tab("result");
     out.textContent = ""; out.appendChild(el("p", "small", "Submitting…"));
     busy(true);
-    const report = await run(editor.value, p.tests, lcSetup);
+    let report;
+    try {
+      if (lang === "javascript") {
+        const port = await window.JSRunner.loadCases(p.slug);
+        const r = await window.JSRunner.run(editor.value, port, port.cases, { timeout: 4000 });
+        const show = (v) => { const t = JSON.stringify(v); return t && t.length > 160 ? t.slice(0, 160) + "…" : t; };
+        report = { compile_error: r.compile_error, stdout: r.cases.map((c) => c.stdout).filter(Boolean).join("\n").slice(-2000),
+          timeout: r.cases.some((c) => c.timeout),
+          cases: r.cases.map((c, i) => ({ ok: c.ok, name: `Case ${i + 1}`, why: c.timeout ? c.error : c.error ? `${c.error} (input ${show(port.cases[i].args)})`
+            : `input ${show(port.cases[i].args)}: got ${show(c.got)}, expected ${show(port.cases[i].expected)}` })) };
+        if (!report.compile_error && report.cases.length < port.cases.length) report.cases.push(...port.cases.slice(report.cases.length).map((_, k) => ({ ok: false, name: `Case ${report.cases.length + k + 1}`, why: "not run" })));
+      } else report = await run(editor.value, p.tests, lcSetup);
+    } catch (err) { report = { compile_error: err.message, cases: [] }; }
     busy(false);
     out.textContent = "";
     if (report.compile_error) { verdict(out, false, "Compile error", report.compile_error); return; }
     const passed = report.cases.filter((c) => c.ok).length;
     const all = passed === report.cases.length;
-    verdict(out, all, all ? "Accepted" : "Wrong answer", `${passed} of ${report.cases.length} checks pass`);
+    verdict(out, all, all ? "Accepted" : report.timeout ? "Time limit exceeded" : "Wrong answer", `${passed} of ${report.cases.length} checks pass`);
     const ul = el("ul", "cases");
     for (const c of [...report.cases].sort((a, b) => a.ok - b.ok)) ul.appendChild(el("li", c.ok ? "ok" : "bad", (c.ok ? "Pass: " : "Fail: ") + c.name + (c.ok ? "" : ". " + c.why)));
     out.appendChild(ul);
