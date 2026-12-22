@@ -291,6 +291,7 @@ def main(only):
         if port:
             ported[slug] = port
             out[-1]["leetcode"]["js"] = portable.js_starter(module.LEETCODE)
+            out[-1]["leetcode"]["java"] = portable.java_starter(module.LEETCODE)
     print(f"\n{len(out)} passed, {failed} failed, {len(rows)} checked")
     if failed:
         sys.exit(1)

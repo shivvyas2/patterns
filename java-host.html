@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Java runner</title>
+<meta name="robots" content="noindex">
+<!-- Hidden helper page: java-runner.js loads it in an invisible frame. It starts CheerpJ (a Java virtual
+     machine in the browser, https://cheerpj.com) with the judge on the classpath. When a run takes too long,
+     the runner reloads this frame, which is the only way to stop a Java loop that never ends. -->
+<script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+<pre id="console"></pre>
+<script>
+  window.SheetJava = {
+    ready: (async () => {
+      await cheerpjInit({ version: 17, status: "none" });
+      // One library session per page: CheerpJ allows only one, and its classpath is fixed here.
+      const lib = await cheerpjRunLibrary("/app/vendor/java/judge.jar");
+      const Judge = await lib.Judge;
+      return {
+        compile: (source) => Judge.compile(source),
+        call: (method, argsJson, inplace, limitMs) => Judge.call(method, argsJson, inplace, limitMs),
+      };
+    })(),
+  };
+</script>
+</body>
+</html>

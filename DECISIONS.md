@@ -153,3 +153,15 @@
 **Alternatives.** Hand-write JS tests per problem: 100 more test files to keep in sync with the Python ones. Run JS inside Python (a JS engine in Pyodide): heavy and slow. Translate the checks to JS automatically: fragile.
 
 **Tradeoffs.** Checks that inspect something other than the answer (for example, "the list was changed in place") only check the answer in JS. The 12 Python-only problems are the design classes (LRU cache, Trie…), the ones with special drivers (cycle detection, clone graph) and the ones with several right answers. Show the solution in JS shows the Python reference.
+
+## 2026-12-22: Java on problems
+
+**What changed.** Java is the third language in the picker, on the same 88 problems as JavaScript. It uses LeetCode's Java starter (`class Solution { public int[] twoSum(int[] nums, int target) }`), with `java.util` imported for you as on LeetCode.
+
+**How it runs.** The real javac and JVM run in the browser through CheerpJ, inside a hidden frame (`java-host.html`). A small judge (`tools/java/Judge.java`, shipped precompiled as `vendor/java/judge.jar`) compiles your class, then calls your method once per recorded case (`cases/<slug>.json`). It reads your method's declared types by reflection, so `int[]` and `List<Integer>` both work. The answers come back as JSON and are compared with the same `same()` as JavaScript. The first run downloads Java (about 8 seconds); later runs take about a second.
+
+**The hard part: endless loops.** Java under CheerpJ runs on the page's own thread, so a `while (true)` froze the whole tab, and no JavaScript timer could fire to stop it. The fix happens at compile time: the judge parses your code with javac's own tree API and adds `Judge.tick();` at the top of every loop body and method, on the same line so error line numbers still match. `tick()` throws once the time is up. It throws an `Error`, not an `Exception`, so a `catch (Exception e)` in your code can't swallow it.
+
+**Alternatives.** Host Java on another site, so the browser gives it its own process: depends on the browser (Safari doesn't isolate), and needs a second deployment. Bytecode instrumentation: needs ASM, more moving parts. Compile on a server: costs money and needs a sandbox for untrusted code.
+
+**Tradeoffs.** The check runs every 1024 loop passes, so a long stretch of work without loops (none in practice) isn't covered. Exceptions under CheerpJ come without messages or line numbers ("java.lang.NullPointerException"). The CheerpJ community licence asks for the "Built with CheerpJ" credit, which sits under the editor when Java is picked.

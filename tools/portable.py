@@ -123,3 +123,66 @@ def js_starter(spec):
     doc.append(" */")
     names = ", ".join(n.strip() for n, _ in kinds)
     return head + "\n".join(doc) + f"\nvar {spec['method']} = function({names}) {{\n    \n}};\n"
+
+
+# ---- LeetCode's Java starter ----
+
+JAVA_PARAM = {
+    "int": "int", "float": "double", "str": "String", "bool": "boolean",
+    "List[int]": "int[]", "List[str]": "String[]", "List[List[int]]": "int[][]", "List[List[str]]": "char[][]",
+    "Optional[ListNode]": "ListNode", "ListNode": "ListNode", "List[Optional[ListNode]]": "ListNode[]",
+    "Optional[TreeNode]": "TreeNode", "TreeNode": "TreeNode",
+}
+JAVA_RETURN = {
+    "int": "int", "float": "double", "str": "String", "bool": "boolean", "None": "void",
+    "List[int]": "int[]", "List[str]": "List<String>", "List[List[int]]": "List<List<Integer>>",
+    "List[List[str]]": "List<List<String>>",
+    "Optional[ListNode]": "ListNode", "Optional[TreeNode]": "TreeNode",
+}
+# Where LeetCode's Java signature differs from the general rule above.
+JAVA_OVERRIDE = {
+    ("rightSideView", None): "List<Integer>", ("spiralOrder", None): "List<Integer>",
+    ("insert", None): "int[][]", ("kClosest", None): "int[][]", ("merge", None): "int[][]",
+    ("wordBreak", "wordDict"): "List<String>",
+}
+JAVA_LIST = """/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+"""
+JAVA_TREE = """/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+"""
+
+
+def java_starter(spec):
+    """The Java Solution class. The judge reads its real types by reflection, so int[] or List<Integer> both work."""
+    method = spec["method"]
+    kinds = [p.split(":", 1) for p in spec["params"]]
+    words = " ".join(k for _, k in kinds) + " " + spec["returns"]
+    head = (JAVA_LIST if "ListNode" in words else "") + (JAVA_TREE if "TreeNode" in words else "")
+    params = []
+    for name, kind in kinds:
+        name, kind = name.strip(), kind.strip()
+        params.append(f"{JAVA_OVERRIDE.get((method, name)) or JAVA_PARAM[kind]} {name}")
+    ret = "void" if spec.get("inplace") is not None else (JAVA_OVERRIDE.get((method, None)) or JAVA_RETURN[spec["returns"].strip()])
+    return head + f"class Solution {{\n    public {ret} {method}({', '.join(params)}) {{\n        \n    }}\n}}\n"

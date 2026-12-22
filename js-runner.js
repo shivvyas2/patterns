@@ -9,7 +9,20 @@
 (function () {
   "use strict";
 
-  // Everything below runs inside the worker.
+  function text(v) { return JSON.stringify(v); }
+  // Same rule as the Python judge (_lc_same): "any" order compares as sorted lists, "any-nested" sorts the
+  // inner lists too, and numbers that aren't whole are equal within 1e-5.
+  function same(got, want, order) {
+    if (order === "any" && Array.isArray(got) && Array.isArray(want)) return text(got.map(text).sort()) === text(want.map(text).sort());
+    if (order === "any-nested" && Array.isArray(got) && Array.isArray(want)) {
+      const norm = (xs) => xs.map((x) => text(Array.isArray(x) ? [...x].sort((a, b) => (text(a) < text(b) ? -1 : text(a) > text(b) ? 1 : 0)) : x)).sort();
+      return text(norm(got)) === text(norm(want));
+    }
+    if (typeof got === "number" && typeof want === "number") return Math.abs(got - want) < 1e-5;
+    return text(got) === text(want);
+  }
+
+  // Everything below runs inside the worker (text and same are added to it as source).
   function worker() {
     function ListNode(val, next) { this.val = val === undefined ? 0 : val; this.next = next === undefined ? null : next; }
     function TreeNode(val, left, right) { this.val = val === undefined ? 0 : val; this.left = left === undefined ? null : left; this.right = right === undefined ? null : right; }
@@ -45,18 +58,6 @@
       if (typeof v === "number" && !Number.isInteger(v)) return Math.round(v * 1e5) / 1e5;
       if (v instanceof Set || v instanceof Map) return plain([...v], depth + 1);
       return v;
-    }
-    const text = (v) => JSON.stringify(v);
-    // Same rule as the Python judge (_lc_same): "any" order compares as sorted lists, "any-nested" sorts the
-    // inner lists too, and numbers that aren't whole are equal within 1e-5.
-    function same(got, want, order) {
-      if (order === "any" && Array.isArray(got) && Array.isArray(want)) return text(got.map(text).sort()) === text(want.map(text).sort());
-      if (order === "any-nested" && Array.isArray(got) && Array.isArray(want)) {
-        const norm = (xs) => xs.map((x) => text(Array.isArray(x) ? [...x].sort((a, b) => (text(a) < text(b) ? -1 : text(a) > text(b) ? 1 : 0)) : x)).sort();
-        return text(norm(got)) === text(norm(want));
-      }
-      if (typeof got === "number" && typeof want === "number") return Math.abs(got - want) < 1e-5;
-      return text(got) === text(want);
     }
     // "line 3: TypeError: x is undefined", with the line in your code (new Function adds two lines on top).
     function describe(err) {
@@ -99,7 +100,7 @@
     };
   }
 
-  const source = `(${worker.toString()})();`;
+  const source = `${text.toString()}\n${same.toString()}\n(${worker.toString()})();`;
   const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
 
   function run(code, port, cases, { timeout = 6000 } = {}) {
@@ -129,5 +130,5 @@
   const cache = {};
   const loadCases = (slug) => cache[slug] || (cache[slug] = fetch(`cases/${slug}.json`).then((r) => { if (!r.ok) throw new Error("No JavaScript checks for this problem yet."); return r.json(); }));
 
-  window.JSRunner = { run, loadCases };
+  window.JSRunner = { run, loadCases, same };
 })();

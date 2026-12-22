@@ -75,7 +75,7 @@
     <div class="section-head">
       <h2 id="h-solve">Solve it</h2>
       <span class="row">
-        <label class="lang-pick"><span class="visually-hidden">Language</span><select id="lang"><option value="python">Python3</option><option value="javascript">JavaScript</option></select></label>
+        <label class="lang-pick"><span class="visually-hidden">Language</span><select id="lang"><option value="python">Python3</option><option value="javascript">JavaScript</option><option value="java">Java</option></select></label>
         <a class="btn" id="lc-open" target="_blank" rel="noopener">Open on LeetCode</a>
         <button type="button" class="btn" id="reset">Start over</button>
         <button type="button" class="btn" id="show">Show the solution</button>
@@ -131,14 +131,15 @@
 </div>
 
 <script src="vendor/editor.js?v=eb698044"></script>
-<script src="problems-data.js?v=6c99890d"></script>
+<script src="problems-data.js?v=96b20bcb"></script>
 <script src="site.js?v=9add3d31"></script>
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script src="course-data.js?v=59361d5a"></script>
 <script src="plan.js?v=64e50427"></script>
 <script src="shell.js?v=82588822"></script>
 <script src="player.js?v=eae2ccaf"></script>
-<script src="js-runner.js?v=4a4633e8"></script>
+<script src="js-runner.js?v=b9b51f6d"></script>
+<script src="java-runner.js?v=294c0753"></script>
 <script src="walk.js?v=c9f54035"></script>
 <script>
 (function () {
@@ -213,11 +214,14 @@
   const editor = $("editor");
   if (window.CodeEditor) CodeEditor.upgrade(editor);  // Python colours and indentation; the textarea stays the handle
   // Language: Python, or JavaScript where the problem's checks were recorded (cases/<slug>.json). Each keeps its own code.
+  // JavaScript and Java are judged with the recorded checks (cases/<slug>.json), so they come and go together.
   const canJS = !!(lcSetup && lcSetup.js);
-  let lang = canJS && localStorage.getItem("sheetcode-lang") === "javascript" ? "javascript" : "python";
-  const codeKey = () => (lang === "python" ? p.slug : `${p.slug}:js`);
-  const starterFor = () => (lang === "python" ? starter : lcSetup.js);
-  if (!canJS) { const o = $("lang").querySelector('option[value="javascript"]'); o.disabled = true; o.textContent = "JavaScript (Python only for this one)"; }
+  const wanted = localStorage.getItem("sheetcode-lang");
+  let lang = canJS && (wanted === "javascript" || wanted === "java") ? wanted : "python";
+  const SUFFIX = { python: "", javascript: ":js", java: ":java" };
+  const codeKey = () => p.slug + SUFFIX[lang];
+  const starterFor = () => (lang === "python" ? starter : lang === "java" ? lcSetup.java : lcSetup.js);
+  if (!canJS) for (const o of $("lang").querySelectorAll('option[value="javascript"], option[value="java"]')) { o.disabled = true; o.textContent += " (Python only for this one)"; }
   function applyLang() {
     $("lang").value = lang;
     editor.value = saved[codeKey()] || (lang === "python" && lcSetup && read("patterns-code.v1", {})[p.slug]) || starterFor();
@@ -225,9 +229,17 @@
     $("walk-mine").hidden = lang !== "python" || !lcSetup;
     $("show").textContent = lang === "python" ? "Show the solution" : "Show the Python solution";
     $("show").dataset.shown = "0"; $("other-solution").hidden = true;
-    $("solve-help").textContent = lang === "python"
+    const help = $("solve-help");
+    help.textContent = lang === "python"
       ? "Set up as on LeetCode. Run tries your code on the test cases below, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python."
-      : "Set up as on LeetCode. Run tries your code on the test cases below; Submit runs every hidden check. Your JavaScript runs in your browser, and a loop that never ends is stopped after a few seconds.";
+      : lang === "javascript"
+        ? "Set up as on LeetCode. Run tries your code on the test cases below; Submit runs every hidden check. Your JavaScript runs in your browser, and a loop that never ends is stopped after a few seconds."
+        : "Set up as on LeetCode, with java.util already imported. Run tries your code on the test cases below; Submit runs every hidden check. Java compiles and runs in your browser; the first run downloads Java, which takes a while, and later runs take about a second. ";
+    if (lang === "java") {
+      const credit = el("a", "", "Built with CheerpJ"); credit.href = "https://cheerpj.com/"; credit.target = "_blank"; credit.rel = "noopener";
+      help.append(credit, ".");
+      window.JavaRunner.warm();
+    }
   }
   $("lang").addEventListener("change", () => {
     lang = $("lang").value;
@@ -351,6 +363,9 @@
 
   // JavaScript Run: expected answers come from the recorded cases when the inputs match one; for your own
   // inputs, Python works them out with the reference solution.
+  // Runs code in the chosen language (JavaScript or Java) on recorded-format cases.
+  const runner = () => (lang === "java" ? window.JavaRunner : window.JSRunner);
+  const status = (text) => { const p0 = $("result").querySelector("p.small"); if (p0) p0.textContent = text; };
   async function runJS(textCases) {
     const port = await window.JSRunner.loadCases(p.slug);
     const parsed = textCases.map((lines) => lines.map((t) => JSON.parse(t)));
@@ -360,7 +375,7 @@
       const ref = await window.Site.runCases(solutionText, textCases, lcSetup, p.solution);
       expected = ref.cases.map((c, i) => (expected[i] !== undefined ? expected[i] : c.expected === null ? null : JSON.parse(c.expected)));
     }
-    const r = await window.JSRunner.run(editor.value, port, parsed.map((args, i) => ({ args, expected: expected[i] })));
+    const r = await runner().run(editor.value, port, parsed.map((args, i) => ({ args, expected: expected[i] })), { onStatus: status });
     return { compile_error: r.compile_error, cases: r.cases.map((c, i) => ({ ok: c.ok, error: c.error, stdout: c.stdout,
       output: c.error ? null : JSON.stringify(c.got), expected: expected[i] === undefined ? null : JSON.stringify(expected[i]) })) };
   }
@@ -371,7 +386,7 @@
     out.textContent = ""; out.appendChild(el("p", "small", "Running…"));
     busy(true);
     let report;
-    try { report = lang === "javascript" ? await runJS(cases) : await window.Site.runCases(editor.value, cases, lcSetup, p.solution); }
+    try { report = lang !== "python" ? await runJS(cases) : await window.Site.runCases(editor.value, cases, lcSetup, p.solution); }
     catch (err) { busy(false); out.textContent = ""; verdict(out, false, "Couldn't run", err.message); return; }
     busy(false);
     out.textContent = "";
@@ -406,9 +421,9 @@
     busy(true);
     let report;
     try {
-      if (lang === "javascript") {
+      if (lang !== "python") {
         const port = await window.JSRunner.loadCases(p.slug);
-        const r = await window.JSRunner.run(editor.value, port, port.cases, { timeout: 4000 });
+        const r = await runner().run(editor.value, port, port.cases, { timeout: lang === "java" ? 3000 : 4000, onStatus: status });
         const show = (v) => { const t = JSON.stringify(v); return t && t.length > 160 ? t.slice(0, 160) + "…" : t; };
         report = { compile_error: r.compile_error, stdout: r.cases.map((c) => c.stdout).filter(Boolean).join("\n").slice(-2000),
           timeout: r.cases.some((c) => c.timeout),
