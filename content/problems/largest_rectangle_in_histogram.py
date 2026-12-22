@@ -81,3 +81,28 @@ FLASHCARDS = [
 ]
 
 RELATED = ["daily-temperatures", "min-stack", "valid-parentheses"]
+
+VIDEO = "zx5Sw9130L0"
+
+WALK = {
+    "call": "largest_rectangle_area([2, 1, 5, 6, 2, 3])",
+    "watch": [
+        "heights",
+        "i",
+        "h",
+        "stack",
+        "best"
+    ],
+    "pointers": {
+        "i": "heights"
+    },
+    "notes": {
+        "stack = []": "Indices of bars, kept in increasing height order.",
+        "enumerate(heights + [0])": "A final bar of height 0 forces every remaining bar to be popped.",
+        "while stack and heights[stack[-1]] >= h": "A shorter bar ends the rectangles of the taller bars before it.",
+        "height = heights[stack.pop()]": "This bar's rectangle can no longer grow to the right.",
+        "left = stack[-1] if stack else -1": "The bar below it on the stack is the first shorter bar on the left.",
+        "best = max(best, height * (i - left - 1))": "Width is the gap between the two shorter bars on either side.",
+        "stack.append(i)": "Push this bar; it may stretch further right."
+    }
+}

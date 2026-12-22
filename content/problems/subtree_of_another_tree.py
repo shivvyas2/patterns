@@ -86,3 +86,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["same-tree", "maximum-depth-of-binary-tree", "binary-tree-level-order-traversal"]
+
+
+WALK = {'call': 'is_subtree(build_tree([3, 4, 5, 1, 2]), build_tree([4, 1, 2]))',
+ 'watch': ['cur', 'out', 'stack = [n.val if n else None for n in stack]'],
+ 'notes': {'out, stack = [], [node]': 'Turn a tree into a string of tokens, using a stack for a preorder walk.',
+           'cur = stack.pop()': 'Take the next node to write down.',
+           'out.append("#")': 'An empty child is written as # so the shape is captured, not just the values.',
+           'out.append("^" + str(cur.val))': 'The ^ stops 12 from being mistaken for 2.',
+           'stack.append(cur.right)': 'Right goes on first so the left child is popped first.',
+           'return ",".join(out) + ","': 'One string describes the whole tree.',
+           'return "," + serialize(sub_root) in "," + serialize(root)': "If the small tree's string appears inside the "
+                                                                        "big tree's string, it is a subtree."}}
+
+VIDEO = 'E36O5SWp-LE'

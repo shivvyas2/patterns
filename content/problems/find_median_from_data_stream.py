@@ -109,3 +109,18 @@ FLASHCARDS = [
 ]
 
 RELATED = ["kth-largest-element-in-an-array", "k-closest-points-to-origin", "implement-trie"]
+
+
+WALK = {'call': 'm = MedianFinder()\nm.add_num(1)\nm.add_num(2)\nm.find_median()\nm.add_num(3)\nm.find_median()',
+ 'watch': ['num', 'smaller half = sorted(-x for x in self.low)', 'larger half = sorted(self.high)'],
+ 'notes': {'self.low = []': 'The smaller half, stored negated so the biggest of them sits at the front.',
+           'self.high = []': 'The larger half, with its smallest at the front.',
+           'biggest_low = -heapq.heappushpop(self.low, -num)': "Push num into the small half and take that half's "
+                                                               'largest out.',
+           'heapq.heappush(self.high, biggest_low)': 'Move it to the large half, so every small number stays at most '
+                                                     'as big as every large one.',
+           'if len(self.high) > len(self.low):': 'Keep the small half equal in size, or one bigger.',
+           'return float(-self.low[0])': 'Odd count: the middle is the top of the small half.',
+           'return (-self.low[0] + self.high[0]) / 2': 'Even count: average the two middles.'}}
+
+VIDEO = 'itmhHWaHupI'

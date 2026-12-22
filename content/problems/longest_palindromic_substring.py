@@ -75,3 +75,29 @@ FLASHCARDS = [
 ]
 
 RELATED = ["palindromic-substrings", "valid-palindrome", "longest-common-subsequence"]
+
+WALK = {
+    "call": "longest_palindrome(\"babad\")",
+    "watch": [
+        "s",
+        "centre",
+        "lo",
+        "hi",
+        "best = s[best_lo:best_hi + 1]"
+    ],
+    "pointers": {
+        "centre": "s",
+        "lo": "s",
+        "hi": "s"
+    },
+    "notes": {
+        "best_lo, best_hi = 0, 0": "Bounds of the longest palindrome seen so far.",
+        "while lo >= 0 and hi < len(s) and s[lo] == s[hi]": "Keep widening while both ends match and stay inside the string.",
+        "return lo + 1, hi - 1": "The loop stepped one too far on each side, so pull the bounds back in.",
+        "for centre in range(len(s))": "Every palindrome has a centre, so try each one.",
+        "grow(centre, centre), grow(centre, centre + 1)": "Odd palindromes centre on a letter, even ones between two letters.",
+        "if hi - lo > best_hi - best_lo": "Keep it only if it is longer than the best so far."
+    }
+}
+
+VIDEO = "XYQecbcd6_c"

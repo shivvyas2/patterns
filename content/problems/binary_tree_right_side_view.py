@@ -81,3 +81,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["binary-tree-level-order-traversal", "maximum-depth-of-binary-tree", "diameter-of-binary-tree"]
+
+
+WALK = {'call': 'right_side_view(build_tree([1, 2, 3, None, 5, None, 4]))',
+ 'watch': ['queue = [n.val for n in queue]', 'view'],
+ 'notes': {'queue = deque([root] if root else [])': 'Same level by level walk as level order.',
+           'for _ in range(len(queue)):': 'Process exactly the nodes of one level.',
+           'node = queue.popleft()': 'Take the next node on this level.',
+           'queue.append(node.left)': 'Left children are queued before right ones.',
+           'view.append(node.val)': 'The loop is over, so node is the last (rightmost) node of the level. That is what '
+                                    'you would see from the right.'}}
+
+VIDEO = 'd4zLyf32e3I'

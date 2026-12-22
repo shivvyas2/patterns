@@ -60,3 +60,23 @@ FLASHCARDS = [
 ]
 
 RELATED = ["maximum-subarray", "house-robber", "longest-increasing-subsequence"]
+
+WALK = {
+    "call": "max_product([2, 3, -2, 4])",
+    "watch": [
+        "nums",
+        "x",
+        "hi",
+        "lo",
+        "best"
+    ],
+    "notes": {
+        "hi = lo = best = nums[0]": "Biggest and smallest product ending here, and the best overall.",
+        "candidates = (x, hi * x, lo * x)": "Start fresh at x, or extend the biggest or the smallest run.",
+        "hi, lo = max(candidates), min(candidates)": "The smallest can become the biggest after a negative, so track both.",
+        "best = max(best, hi)": "Only the biggest product ending here can beat the best so far.",
+        "return best": "The best product over every subarray."
+    }
+}
+
+VIDEO = "lXVy6YWFcRM"

@@ -73,3 +73,24 @@ FLASHCARDS = [
 ]
 
 RELATED = ["merge-k-sorted-lists", "reverse-linked-list", "add-two-numbers"]
+
+VIDEO = "XIdigk956u0"
+
+WALK = {
+    "call": "to_list(merge_two_lists(build_list([1, 2, 4]), build_list([1, 3, 4])))",
+    "watch": [
+        "list1",
+        "list2",
+        "dummy"
+    ],
+    "notes": {
+        "dummy = tail = ListNode()": "A placeholder head, so the first append is not a special case.",
+        "while list1 and list2": "Compare fronts while both lists have nodes.",
+        "if list2.val < list1.val": "Take the smaller front node.",
+        "tail.next, list2 = list2, list2.next": "Link the node from list2 and step list2 forward.",
+        "tail.next, list1 = list1, list1.next": "Link the node from list1 and step list1 forward.",
+        "tail = tail.next": "The tail moves to the node just added.",
+        "tail.next = list1 or list2": "One list ran out, so the rest of the other is already sorted: link it whole.",
+        "return dummy.next": "Skip the placeholder."
+    }
+}

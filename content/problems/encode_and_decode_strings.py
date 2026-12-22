@@ -76,3 +76,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["group-anagrams", "valid-anagram", "valid-palindrome"]
+
+WALK = {'call': 'c = Codec()\ne = c.encode(["hi", "yo"])\nc.decode(e)',
+ 'watch': ['s', 'i', 'j', 'size', 'out'],
+ 'pointers': {'i': 's', 'j': 's'},
+ 'notes': {'"".join(f"{len(s)}#{s}" for s in strs)': 'Put the length and a # before each string, so the text '
+                                                     'itself never confuses us.',
+           'out, i = [], 0': 'i marks where the next length starts.',
+           'j = s.index("#", i)': 'The first # after i ends the length number.',
+           'size = int(s[i:j])': 'Read how many characters the next string has.',
+           'out.append(s[j + 1:j + 1 + size])': 'Take exactly size characters, even if they contain a #.',
+           'i = j + 1 + size': 'Jump past that string to the next length.'}}
+
+VIDEO = 'B1k_sxOSgv8'

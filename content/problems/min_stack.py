@@ -106,3 +106,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["valid-parentheses", "daily-temperatures", "evaluate-reverse-polish-notation"]
+
+VIDEO = "qkLl7nAwDPo"
+
+WALK = {
+    "call": "s = MinStack()\ns.push(5)\ns.push(3)\ns.push(7)\ns.push(2)\ns.get_min()\ns.pop()\ns.pop()\ns.get_min()",
+    "watch": [
+        "self.stack",
+        "smallest"
+    ],
+    "notes": {
+        "self.stack = []": "Each entry keeps the value and the smallest value at or below it.",
+        "smallest = min(val, self.stack[-1][1]) if self.stack else val": "The new minimum is the smaller of this value and the old minimum.",
+        "self.stack.append((val, smallest))": "Store the pair so the minimum travels with the entry.",
+        "self.stack.pop()": "Popping removes the value and its minimum together, so the older minimum is back automatically.",
+        "return self.stack[-1][0]": "The top value is the first part of the top pair.",
+        "return self.stack[-1][1]": "The minimum is already stored on top, so no search is needed."
+    }
+}

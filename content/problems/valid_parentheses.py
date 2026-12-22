@@ -65,3 +65,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["min-stack", "generate-parentheses", "daily-temperatures"]
+
+VIDEO = "WTzjTskDFMg"
+
+WALK = {
+    "call": "is_valid(\"({[]})\")",
+    "watch": [
+        "ch",
+        "stack"
+    ],
+    "notes": {
+        "pairs = {": "Each closing bracket maps to the opener it must match.",
+        "stack = []": "Openers wait here until their closer shows up.",
+        "if ch in pairs": "A closing bracket: time to check the most recent opener.",
+        "stack.pop() != pairs[ch]": "The newest unclosed opener must be the partner of this closer; anything else is a crossed pair.",
+        "stack.append(ch)": "An opener: remember it and wait for its closer.",
+        "return not stack": "An empty stack means every opener was closed."
+    }
+}

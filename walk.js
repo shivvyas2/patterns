@@ -167,7 +167,7 @@
 
     const head = el("div", "section-head");
     head.appendChild(el("h2", "", "Walkthrough"));
-    head.appendChild(el("span", "small mono", data.call.split("\n").length > 1 ? "a few calls in a row" : data.call));
+    head.appendChild(el("span", "small mono w-call", data.call.split("\n").join("; ")));
     box.appendChild(head);
 
     const run = el("div", "w-run");
@@ -206,7 +206,7 @@
       const now = code.children[s.line - 1];
       if (now) code.scrollTop = now.offsetTop - code.clientHeight / 2;
       let text = data.notes[s.line] || "";
-      if (s.d > 1) text = `${text ? text + " " : ""}(inside ${s.fn}, ${s.d} calls deep)`;
+      if (s.d > 1) text = `${text ? text + " " : ""}Inside ${s.fn}, ${s.d} calls deep.`;
       if ("ret" in s) text = `${s.fn} returns ${s.ret}.` + (data.notes[s.line] ? " " + data.notes[s.line] : "");
       note.textContent = text || "\u00a0";
       count.textContent = `Step ${at + 1} of ${data.steps.length}` + (at === data.steps.length - 1 ? ` · answer ${data.answer}` : "");
@@ -219,7 +219,10 @@
       const mainTree = trees.sort((a, b) => s.v[b]._tree.length - s.v[a]._tree.length)[0];
       for (const name of data.watch) {
         if (!(name in s.v)) continue;
-        const v = s.v[name], k = kind(v);
+        const v = s.v[name];
+        const pointedAt = Object.values(pointerOf).includes(name);
+        // A string that a pointer indexes into draws as a row of characters.
+        const k = typeof v === "string" && pointedAt ? "row" : kind(v);
         if (Object.keys(pointerOf).some((p) => p === name || p.split(",").includes(name))) {
           if (isScalar(v)) { scalars.appendChild(el("span", "pair" + (changed(name) ? " hit" : ""), `${name} = ${s.t[name]}`)); continue; }
         }
@@ -227,7 +230,9 @@
         if (k === "tree" && name !== mainTree) { scalars.appendChild(el("span", "pair" + (changed(name) ? " hit" : ""), `${name} = ${s.t[name]}`)); continue; }
         if (k === "row") {
           const flags = Object.entries(pointerOf).filter(([p, arr]) => arr === name && !p.includes(",") && Number.isInteger(s.v[p])).map(([p]) => ({ name: p, at: s.v[p] }));
-          plane.appendChild(drawRow(name, v, flags, changed(name), prev && prev.v[name]));
+          const items = typeof v === "string" ? [...v] : v;
+          const before = prev && (typeof prev.v[name] === "string" ? [...prev.v[name]] : prev.v[name]);
+          plane.appendChild(drawRow(name, items, flags, changed(name), before));
         } else if (k === "grid") {
           const pair = Object.entries(pointerOf).find(([p, arr]) => arr === name && p.includes(","));
           let flag = null;

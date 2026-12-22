@@ -78,3 +78,26 @@ FLASHCARDS = [
 ]
 
 RELATED = ["merge-two-sorted-lists", "reverse-linked-list", "remove-nth-node-from-end-of-list"]
+
+VIDEO = "wgFPrzTjm7s"
+
+WALK = {
+    "call": "to_list(add_two_numbers(build_list([9, 9]), build_list([1])))",
+    "watch": [
+        "l1",
+        "l2",
+        "carry",
+        "total",
+        "dummy"
+    ],
+    "notes": {
+        "dummy = tail = ListNode()": "A placeholder head for the result.",
+        "while l1 or l2 or carry": "Keep going while either list has digits or a carry is left.",
+        "total = carry": "Start from the carry of the last column.",
+        "total += l1.val": "Add the digit from l1 if it still has one.",
+        "l1 = l1.next": "Move on to the next digit.",
+        "carry, digit = divmod(total, 10)": "The tens part carries over, the ones part is this digit.",
+        "tail.next = ListNode(digit)": "Append the digit to the result.",
+        "return dummy.next": "Skip the placeholder."
+    }
+}

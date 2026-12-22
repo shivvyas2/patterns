@@ -62,3 +62,27 @@ FLASHCARDS = [
 ]
 
 RELATED = ["climbing-stairs", "word-break", "house-robber"]
+
+WALK = {
+    "call": "num_decodings(\"226\")",
+    "watch": [
+        "s",
+        "i",
+        "prev",
+        "cur",
+        "nxt"
+    ],
+    "pointers": {
+        "i": "s"
+    },
+    "notes": {
+        "prev, cur = 0, 1": "Ways for the prefix two back and one back. The empty prefix has one way.",
+        "nxt = cur if ch != \"0\" else 0": "A single digit works unless it is 0; then it adds the ways before it.",
+        "if i > 0 and 10 <= int(s[i - 1:i + 1]) <= 26": "Two digits also work as one letter when they make 10 to 26.",
+        "nxt += prev": "Add the ways that end two digits back.",
+        "prev, cur = cur, nxt": "Slide the window forward one digit.",
+        "return cur": "Ways to decode the whole string."
+    }
+}
+
+VIDEO = "6aEyTjOwlJU"

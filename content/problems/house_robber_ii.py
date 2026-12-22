@@ -62,3 +62,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["house-robber", "climbing-stairs", "maximum-subarray"]
+
+WALK = {
+    "call": "rob_circle([2, 3, 2, 4])",
+    "watch": [
+        "houses",
+        "money",
+        "skip",
+        "take"
+    ],
+    "notes": {
+        "if len(nums) == 1": "One house is its own circle; the two-slice trick would give nothing.",
+        "def line(houses)": "The plain street problem from House Robber.",
+        "skip, take = take, max(take, skip + money)": "Rob this house or not, based on the best two houses back.",
+        "return max(line(nums[:-1]), line(nums[1:]))": "First and last are neighbours, so try without the last, then without the first."
+    }
+}
+
+VIDEO = "rWAJCfYYOvM"

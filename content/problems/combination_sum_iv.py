@@ -59,3 +59,25 @@ FLASHCARDS = [
 ]
 
 RELATED = ["coin-change", "climbing-stairs", "partition-equal-subset-sum"]
+
+WALK = {
+    "call": "combination_sum4([1, 2, 3], 4)",
+    "watch": [
+        "ways",
+        "t",
+        "x"
+    ],
+    "pointers": {
+        "t": "ways"
+    },
+    "notes": {
+        "ways = [1] + [0] * target": "ways[t] counts ordered sequences that sum to t. One way to make 0: pick nothing.",
+        "for t in range(1, target + 1)": "Build each total from small to large.",
+        "for x in nums": "Any number could be the last one picked, which is why order counts.",
+        "if x <= t": "x can't be the last pick if it is bigger than t.",
+        "ways[t] += ways[t - x]": "Every way to make t - x, with x added at the end.",
+        "return ways[target]": "The count for the full target."
+    }
+}
+
+VIDEO = "dw2nMCxG0ik"

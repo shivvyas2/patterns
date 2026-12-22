@@ -65,3 +65,28 @@ FLASHCARDS = [
 ]
 
 RELATED = ["longest-common-subsequence", "unique-paths", "word-break"]
+
+WALK = {
+    "call": "min_distance(\"horse\", \"ros\")",
+    "watch": [
+        "prev",
+        "cur",
+        "x",
+        "y",
+        "j"
+    ],
+    "pointers": {
+        "j": "prev"
+    },
+    "notes": {
+        "prev = list(range(len(b) + 1))": "Turning an empty a into b[:j] takes j inserts.",
+        "for i, x in enumerate(a, start=1)": "One row per letter of a.",
+        "cur = [i]": "Turning a[:i] into nothing takes i deletes.",
+        "cur.append(prev[j - 1])": "The letters match, so no edit is needed.",
+        "cur.append(1 + min(prev[j], cur[j - 1], prev[j - 1]))": "One edit on top of the cheapest of: delete, insert, or replace.",
+        "prev = cur": "The finished row becomes the previous row.",
+        "return prev[-1]": "The cost to turn all of a into all of b."
+    }
+}
+
+VIDEO = "XYi2-LPrwm4"

@@ -84,3 +84,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["binary-tree-right-side-view", "maximum-depth-of-binary-tree", "serialize-and-deserialize-binary-tree"]
+
+
+WALK = {'call': 'level_order(build_tree([3, 9, 20, None, None, 15, 7]))',
+ 'watch': ['queue = [n.val for n in queue]', 'level', 'levels'],
+ 'notes': {'queue = deque([root] if root else [])': 'The queue holds nodes waiting to be visited.',
+           'for _ in range(len(queue)):': 'Freeze the queue size: this many nodes make up the current level.',
+           'node = queue.popleft()': 'Take the next node of this level.',
+           'level.append(node.val)': "Record it in this level's row.",
+           'queue.append(node.left)': 'Children join the back, so they are handled in the next level.',
+           'levels.append(level)': 'The level is finished; store its row.'}}
+
+VIDEO = '6ZnyEApgFYg'

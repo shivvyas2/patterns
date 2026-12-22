@@ -72,3 +72,19 @@ FLASHCARDS = [
 ]
 
 RELATED = ["course-schedule", "rotting-oranges", "alien-dictionary"]
+
+VIDEO = "EaphyqKU4PQ"
+
+WALK = {
+    "call": "network_delay_time([[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2)",
+    "watch": ["heap", "best", "node", "t"],
+    "notes": {
+        "graph[u].append((v, w))": "Adjacency list: each node lists where it can send, and how long that takes.",
+        "heap = [(0, k)]": "Start at the source at time 0. The heap always gives the earliest time.",
+        "t, node = heapq.heappop(heap)": "The earliest unsettled arrival is now final.",
+        "if node in best": "Stale entry: a faster route already settled this node.",
+        "best[node] = t": "Settle the node: nothing can reach it faster than t.",
+        "heapq.heappush(heap, (t + w, nxt))": "Offer each neighbour a route through this node.",
+        "return max(best.values())": "The signal finishes when the last node hears it, or -1 if one never does."
+    },
+}

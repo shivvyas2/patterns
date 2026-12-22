@@ -71,3 +71,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["valid-anagram", "minimum-window-substring", "longest-repeating-character-replacement"]
+
+WALK = {'call': 'check_inclusion("ab", "eidba")',
+ 'watch': ['s2', 'need', 'window', 'i'],
+ 'pointers': {'i': 's2'},
+ 'notes': {'m = len(s1)': 'The window is always this long.',
+           'need[ch] = need.get(ch, 0) + 1': 'What a permutation must contain.',
+           'window[ch] = window.get(ch, 0) + 1': 'The new character enters the window.',
+           'if i >= m': 'The window is now too long by one.',
+           'old = s2[i - m]': 'This character just slid out of the window.',
+           'del window[old]': 'Remove zero counts so the dictionaries compare equal.',
+           'if window == need': 'Same letters and counts means a permutation.'}}
+
+VIDEO = 'UbyhOgBN834'

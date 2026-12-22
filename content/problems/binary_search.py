@@ -65,3 +65,29 @@ FLASHCARDS = [
 ]
 
 RELATED = ["search-a-2d-matrix", "find-minimum-in-rotated-sorted-array", "koko-eating-bananas"]
+
+VIDEO = "s4DPM8ct1pI"
+
+WALK = {
+    "call": "search([-1, 0, 3, 5, 9, 12], 9)",
+    "watch": [
+        "nums",
+        "lo",
+        "hi",
+        "mid"
+    ],
+    "pointers": {
+        "lo": "nums",
+        "hi": "nums",
+        "mid": "nums"
+    },
+    "notes": {
+        "lo, hi = 0, len(nums) - 1": "The target, if present, is somewhere between lo and hi.",
+        "while lo <= hi": "Keep going while at least one candidate is left.",
+        "mid = (lo + hi) // 2": "Look at the middle of what is left.",
+        "return mid": "Found it.",
+        "lo = mid + 1": "The middle is too small, so drop it and everything left of it.",
+        "hi = mid - 1": "The middle is too big, so drop it and everything right of it.",
+        "return -1": "The range emptied without finding the target."
+    }
+}

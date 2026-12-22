@@ -119,3 +119,19 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-islands", "course-schedule", "graph-valid-tree"]
+
+VIDEO = "mQeF6bN8hMk"
+
+WALK = {
+    "call": "a, b, c = Node(1), Node(2), Node(3)\na.neighbors = [b, c]\nb.neighbors = [a, c]\nc.neighbors = [a, b]\ncl = clone_graph(a)\n[cl.val, [x.val for x in cl.neighbors]]",
+    "watch": ["copies", "queue", "cur", "nb"],
+    "notes": {
+        "copies = {node: Node(node.val)}": "Map each original node to its copy. The map also doubles as the visited set.",
+        "queue = deque([node])": "Breadth first search from the start node.",
+        "cur = queue.popleft()": "Next original node whose neighbours we must wire up.",
+        "if nb not in copies": "First time we see this neighbour: it has no copy yet.",
+        "copies[nb] = Node(nb.val)": "Make its copy now, then queue it to be visited.",
+        "copies[cur].neighbors.append(copies[nb])": "Connect copy to copy, never to an original.",
+        "return copies[node]": "The copy of the start node leads to the whole cloned graph."
+    },
+}

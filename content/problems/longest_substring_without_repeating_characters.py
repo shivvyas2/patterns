@@ -62,3 +62,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["longest-repeating-character-replacement", "minimum-window-substring", "permutation-in-string"]
+
+WALK = {'call': 'length_of_longest_substring("abcbd")',
+ 'watch': ['s', 'last', 'left', 'right', 'best'],
+ 'pointers': {'left': 's', 'right': 's'},
+ 'notes': {'last = {}': 'The last index where each character was seen.',
+           'for right, ch in enumerate(s)': 'right grows the window one character at a time.',
+           'if ch in last and last[ch] >= left': 'A repeat inside the window: it is no longer valid.',
+           'left = last[ch] + 1': 'Jump left just past the earlier copy.',
+           'last[ch] = right': 'Remember this newest position.',
+           'best = max(best, right - left + 1)': 'Window size is right - left + 1.'}}
+
+VIDEO = 'wiGpQwVHdE0'

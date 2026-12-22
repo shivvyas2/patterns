@@ -57,3 +57,24 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-1-bits", "counting-bits", "sum-of-two-integers"]
+
+WALK = {
+    "call": "missing_number([3, 0, 1])",
+    "watch": [
+        "nums",
+        "i",
+        "x",
+        "result"
+    ],
+    "pointers": {
+        "i": "nums"
+    },
+    "notes": {
+        "result = len(nums)": "Start with n, the one index the loop never visits.",
+        "for i, x in enumerate(nums)": "Pair each index with the value stored there.",
+        "result ^= i ^ x": "XOR cancels equal numbers. Every present value cancels its index, and only the missing one is left.",
+        "return result": "The one number that didn't cancel."
+    }
+}
+
+VIDEO = "WnPLSRLSANE"

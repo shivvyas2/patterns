@@ -62,3 +62,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["subtree-of-another-tree", "maximum-depth-of-binary-tree", "validate-binary-search-tree"]
+
+
+WALK = {'call': 'is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 4]))',
+ 'watch': ['p', 'q'],
+ 'notes': {'if p is None and q is None:': 'Both ran out together: this part matches.',
+           'if p is None or q is None or p.val != q.val:': 'Only one is empty, or the values differ: the trees are '
+                                                           'different.',
+           'return is_same_tree(p.left, q.left) and is_same_tree(p.right, q.right)': 'Both sides must match. The and '
+                                                                                     'stops at the first mismatch, so '
+                                                                                     'the rest is skipped.'}}
+
+VIDEO = 'vRbbcKXCxOw'

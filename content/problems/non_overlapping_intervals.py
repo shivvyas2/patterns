@@ -62,3 +62,18 @@ FLASHCARDS = [
 ]
 
 RELATED = ["merge-intervals", "meeting-rooms", "meeting-rooms-ii"]
+
+VIDEO = "nONCGxWoUfM"
+
+WALK = {
+    "call": "erase_overlap_intervals([[1, 2], [2, 3], [3, 4], [1, 3]])",
+    "watch": ["start", "end", "last_end", "removed"],
+    "notes": {
+        "last_end = float(\"-inf\")": "End of the last interval we kept. Nothing kept yet.",
+        "key=lambda iv: iv[1]": "Sort by end time: finishing early leaves the most room for the rest.",
+        "if start >= last_end": "It starts after the kept one ends, so no overlap.",
+        "last_end = end": "Keep it, and remember where it ends.",
+        "removed += 1": "Overlap: drop this one. It ends no earlier than the one we kept.",
+        "return removed": "Greedy keeps the most intervals, so this removes the fewest."
+    },
+}

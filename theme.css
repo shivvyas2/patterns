@@ -492,3 +492,4 @@ li.chip { border-radius: 999px; }
 .w-bar input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--accent); }
 .w-bar select { font: inherit; padding: 6px 10px; border: 2px solid var(--edge); border-radius: 10px; background: var(--surface); color: var(--ink); }
 @media (max-width: 860px) { .w-run { grid-template-columns: 1fr; } }
+.w-call { max-width: 60%; text-align: right; overflow-wrap: anywhere; }

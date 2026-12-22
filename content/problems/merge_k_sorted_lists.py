@@ -89,3 +89,23 @@ FLASHCARDS = [
 ]
 
 RELATED = ["merge-two-sorted-lists", "median-of-two-sorted-arrays", "find-median-from-data-stream"]
+
+VIDEO = "q5a5OiGbT6Q"
+
+WALK = {
+    "call": "to_list(merge_k_lists([build_list([1, 4]), build_list([1, 3]), build_list([2, 6])]))",
+    "watch": [
+        "node",
+        "queued = [(v, i) for v, i, _ in heap]",
+        "dummy"
+    ],
+    "notes": {
+        "heap.append((node.val, i, node))": "Put the first node of each list in the heap.",
+        "heapq.heapify(heap)": "Arrange so the smallest front node is on top.",
+        "while heap": "As long as some list still has nodes.",
+        "_, i, node = heapq.heappop(heap)": "Take the smallest front node among all lists.",
+        "tail.next = node": "Append it to the result.",
+        "if node.next": "Does that list have more nodes?",
+        "heapq.heappush(heap, (node.next.val, i, node.next))": "Its next node becomes that list's new front."
+    }
+}

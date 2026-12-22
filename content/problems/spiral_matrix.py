@@ -82,3 +82,22 @@ FLASHCARDS = [
 ]
 
 RELATED = ["rotate-image", "set-matrix-zeroes", "search-a-2d-matrix"]
+
+VIDEO = "BJnMZNwUk1M"
+
+WALK = {
+    "call": "spiral_order([[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+    "watch": ["matrix", "top", "bottom", "left", "right", "r", "c", "out"],
+    "pointers": {"r,c": "matrix"},
+    "notes": {
+        "top, bottom = 0, len(matrix) - 1": "Four borders shrink inward as each side is walked.",
+        "while top <= bottom and left <= right": "Keep going while some cells remain inside the borders.",
+        "out.append(matrix[top][c])": "Walk the top row, left to right.",
+        "top += 1": "That row is done, so the top border moves down.",
+        "out.append(matrix[r][right])": "Walk the right column, top to bottom.",
+        "if top <= bottom": "Check a row is still left, or we would walk one twice.",
+        "out.append(matrix[bottom][c])": "Walk the bottom row, right to left.",
+        "if left <= right": "Check a column is still left before walking it.",
+        "out.append(matrix[r][left])": "Walk the left column, bottom to top."
+    },
+}

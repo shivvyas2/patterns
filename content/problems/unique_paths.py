@@ -61,3 +61,23 @@ FLASHCARDS = [
 ]
 
 RELATED = ["climbing-stairs", "longest-common-subsequence", "edit-distance"]
+
+WALK = {
+    "call": "unique_paths(3, 4)",
+    "watch": [
+        "row",
+        "c"
+    ],
+    "pointers": {
+        "c": "row"
+    },
+    "notes": {
+        "row = [1] * n": "The top row: only one way to reach each cell, going right.",
+        "for _ in range(m - 1)": "Each pass builds the next row down.",
+        "for c in range(1, n)": "The first column stays 1, since you can only come from above.",
+        "row[c] += row[c - 1]": "Ways from above (old value) plus ways from the left (already updated).",
+        "return row[-1]": "The bottom-right corner."
+    }
+}
+
+VIDEO = "IlEsdxuD4lY"

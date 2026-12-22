@@ -41,3 +41,13 @@
 **Tradeoffs:** Progress doesn't sync on its own; Export/Import is the manual bridge. The log has a date on every entry, so adding accounts later only needs an upload of the same data.
 
 **Streak rule:** Count consecutive active days back from today, or from yesterday if today has nothing yet, so a streak doesn't read 0 every morning before you practise. Days are local dates, not UTC, so a late-evening session counts for that evening.
+
+## 2026-12-22: Walkthroughs recorded by tracing the real solution
+
+**What changed:** Every problem page gets a video and a walkthrough: the solution's code with the running line highlighted, a note for key lines, and a 3D picture of the watched variables (lists as tiles with pointer flags, grids as boards, trees, linked lists, maps and sets). Each problem file has a small WALK spec (an example call, the variables to watch, which ints index which lists, notes). `tools/walk.py` runs the solution under `sys.settrace` and records every line with those variables; the build writes one `walks/<slug>.json` per problem, loaded only when the page opens.
+
+**Why:** Hand-made animations for 100 problems would be slow to write and could disagree with the code. A trace is the code running, so the picture is right by construction, and the build rejects a walkthrough that is too long, names a variable that never appears, or has a note that doesn't match exactly one line.
+
+**Alternatives:** Hand-written step lists per problem (full control of the story, but 100 chances to be wrong); a custom picture per pattern (prettier, much more code); tracing in the browser with Pyodide (no build step, but slow to start and needs Python before anything shows).
+
+**Tradeoffs:** One generic renderer guesses the picture from the value's shape, so some problems look plainer than a custom one would. Objects need a readable form, so the tracer prints plain objects by their simple fields (never memory addresses, which would change every build and break the CI check that the output is current).

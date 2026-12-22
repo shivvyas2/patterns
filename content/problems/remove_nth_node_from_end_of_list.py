@@ -75,3 +75,23 @@ FLASHCARDS = [
 ]
 
 RELATED = ["linked-list-cycle", "reorder-list", "reverse-linked-list"]
+
+VIDEO = "XVuQxVej6y8"
+
+WALK = {
+    "call": "to_list(remove_nth_from_end(build_list([1, 2, 3, 4, 5]), 2))",
+    "watch": [
+        "dummy",
+        "slow",
+        "fast"
+    ],
+    "notes": {
+        "dummy = ListNode(0, head)": "A placeholder before the head, so removing the first node works too.",
+        "slow = fast = dummy": "Both pointers start at the placeholder.",
+        "for _ in range(n + 1)": "Move fast ahead so the gap to slow is n nodes plus one.",
+        "while fast:": "Move both together until fast falls off the end.",
+        "slow = slow.next": "Slow follows fast at a fixed distance.",
+        "slow.next = slow.next.next": "Slow is just before the target, so skip over the target.",
+        "return dummy.next": "The real head, even if it was removed."
+    }
+}

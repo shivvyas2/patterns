@@ -97,3 +97,18 @@ FLASHCARDS = [
 ]
 
 RELATED = ["implement-trie", "design-add-and-search-words", "find-median-from-data-stream"]
+
+
+WALK = {'call': 'find_words([["o", "a"], ["e", "t"]], ["oat", "eat"])',
+ 'watch': ['board', 'r', 'c', 'ch', 'found'],
+ 'pointers': {'r,c': 'board'},
+ 'notes': {'node["$"] = word': 'Put every word in a trie, saving the word at its last letter.',
+           'node = parent[ch]': "Step into the trie with this cell's letter.",
+           'word = node.pop("$", None)': 'If a word ends here, take it out so it is found only once.',
+           'found.append(word)': 'Record the word.',
+           'board[r][c] = "#"': 'Mark the cell used so a path cannot reuse it.',
+           'board[nr][nc] in node': 'Only continue if the trie has a word going that way. That is what saves work.',
+           'board[r][c] = ch': 'Undo the mark when backing out (backtracking).',
+           'del parent[ch]': 'Nothing is left below this letter, so remove it and never search it again.'}}
+
+VIDEO = 'asbcE9mZz_U'

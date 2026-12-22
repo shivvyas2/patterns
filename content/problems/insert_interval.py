@@ -68,3 +68,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["merge-intervals", "non-overlapping-intervals", "meeting-rooms"]
+
+VIDEO = "A8NUOmlwOlM"
+
+WALK = {
+    "call": "insert([[1, 2], [3, 5], [6, 7], [8, 10]], [4, 8])",
+    "watch": ["intervals", "i", "start", "end", "result"],
+    "pointers": {"i": "intervals"},
+    "notes": {
+        "start, end = new_interval": "The new interval grows as we absorb overlaps.",
+        "while i < n and intervals[i][1] < start": "These end before the new one starts: keep them as they are.",
+        "while i < n and intervals[i][0] <= end": "These touch the new one: merge them in.",
+        "start = min(start, intervals[i][0])": "The merged interval starts at the earliest start.",
+        "end = max(end, intervals[i][1])": "And ends at the latest end.",
+        "result.append([start, end])": "Place the merged interval once, after all overlaps are absorbed.",
+        "result.extend(intervals[i:])": "Everything left starts after it, so copy it over."
+    },
+}

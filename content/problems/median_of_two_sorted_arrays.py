@@ -94,3 +94,33 @@ FLASHCARDS = [
 ]
 
 RELATED = ["binary-search", "find-minimum-in-rotated-sorted-array", "find-median-from-data-stream"]
+
+VIDEO = "q6IEA26hvXc"
+
+WALK = {
+    "call": "find_median_sorted_arrays([1, 2, 3], [4, 5])",
+    "watch": [
+        "a",
+        "b",
+        "lo",
+        "hi",
+        "i",
+        "j"
+    ],
+    "pointers": {
+        "i": "a",
+        "j": "b",
+        "lo": "a",
+        "hi": "a"
+    },
+    "notes": {
+        "if len(a) > len(b)": "Search a cut position in the shorter list only.",
+        "half = (total + 1) // 2": "How many numbers belong on the left side of the cut.",
+        "i = (lo + hi) // 2": "Try cutting a after i numbers.",
+        "j = half - i": "Then b must give the rest of the left side.",
+        "a_left = a[i - 1] if i > 0 else -inf": "Cut edges use infinity so the comparisons still work.",
+        "if a_left <= b_right and b_left <= a_right": "Every number on the left is no bigger than every number on the right: a valid cut.",
+        "if a_left > b_right": "Too many numbers taken from a.",
+        "hi = i - 1": "Move the cut left in a."
+    }
+}

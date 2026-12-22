@@ -81,3 +81,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["validate-binary-search-tree", "lowest-common-ancestor-of-a-bst", "kth-largest-element-in-an-array"]
+
+
+WALK = {'call': 'kth_smallest(build_tree([3, 1, 4, None, 2]), 2)',
+ 'watch': ['node', 'stack = [n.val for n in stack]', 'k'],
+ 'notes': {'stack = []': 'Holds the nodes whose left side we are still exploring.',
+           'while node:  # go as far left as possible': 'The smallest values are down the left edge.',
+           'stack.append(node)': 'Remember the node so we can come back to it.',
+           'node = stack.pop()': 'The most recent node is the next smallest in sorted order.',
+           'k -= 1': 'One more value visited in order.',
+           'if k == 0:': 'We have now visited k values, so this one is the answer.',
+           'node = node.right': 'After a node, its right subtree holds the next larger values.'}}
+
+VIDEO = '5LUXSvjmGCw'

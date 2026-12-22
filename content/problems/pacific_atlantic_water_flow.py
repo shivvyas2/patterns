@@ -80,3 +80,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-islands", "rotting-oranges", "word-search"]
+
+VIDEO = "s-VkcjHqkGI"
+
+WALK = {
+    "call": "pacific_atlantic([[1, 2, 2], [3, 2, 3], [2, 4, 5]])",
+    "watch": ["heights", "starts", "seen", "queue", "r", "c"],
+    "pointers": {"r,c": "heights"},
+    "notes": {
+        "def reach(starts)": "Find every cell that water can flow from down to this ocean's edge.",
+        "seen = set(starts)": "Start at the ocean's own border cells.",
+        "r, c = queue.popleft()": "Take a cell already known to reach this ocean.",
+        "heights[nr][nc] >= heights[r][c]": "Search backwards: a neighbour reaches the ocean through us if it is as high or higher.",
+        "seen.add((nr, nc))": "Mark it so it is never queued twice.",
+        "pacific = reach(": "Pacific is the top and left borders.",
+        "atlantic = reach(": "Atlantic is the bottom and right borders.",
+        "return [[r, c] for r, c in pacific & atlantic]": "Cells that reach both oceans are the answer."
+    },
+}

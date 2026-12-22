@@ -58,3 +58,14 @@ FLASHCARDS = [
 ]
 
 RELATED = ["longest-substring-without-repeating-characters", "container-with-most-water", "trapping-rain-water"]
+
+WALK = {'call': 'max_profit([7, 1, 5, 3, 6, 4])',
+ 'watch': ['prices', 'price', 'lowest', 'best'],
+ 'notes': {'lowest = float("inf")': 'Cheapest price so far; starts higher than anything.',
+           'best = 0': "Best profit so far; 0 means don't trade.",
+           'for price in prices': 'Treat each day as a possible selling day.',
+           'lowest = min(lowest, price)': 'Track the cheapest day to have bought before now.',
+           'best = max(best, price - lowest)': 'Selling today after buying at the lowest: is that a new '
+                                               'best?'}}
+
+VIDEO = '1pkOgXD63yU'

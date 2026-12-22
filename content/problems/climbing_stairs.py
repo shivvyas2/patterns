@@ -57,3 +57,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["house-robber", "coin-change", "decode-ways"]
+
+WALK = {
+    "call": "climb_stairs(6)",
+    "watch": [
+        "n",
+        "prev",
+        "cur"
+    ],
+    "notes": {
+        "prev, cur = 1, 1": "Ways to reach step 0 and step 1: one each.",
+        "for _ in range(n - 1)": "Each pass moves up one step, starting from step 2.",
+        "prev, cur = cur, prev + cur": "You arrive from one step below or two below, so the ways add up. Then slide the window up.",
+        "return cur": "cur now holds the ways to reach step n."
+    }
+}
+
+VIDEO = "Y0lT9Fck7qI"

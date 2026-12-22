@@ -78,3 +78,22 @@ FLASHCARDS = [
 ]
 
 RELATED = ["reverse-linked-list", "reorder-list", "remove-nth-node-from-end-of-list"]
+
+VIDEO = "gBTe7lFR3vc"
+
+WALK = {
+    "call": "a = build_list([3, 2, 0, -4])\nend = a\nwhile end.next:\n    end = end.next\nend.next = a.next\nhas_cycle(a)",
+    "watch": [
+        "slow",
+        "fast"
+    ],
+    "notes": {
+        "slow = fast = head": "Two walkers start together.",
+        "while fast and fast.next": "If fast reaches the end, the list has no cycle.",
+        "slow = slow.next": "Slow moves one step.",
+        "fast = fast.next.next": "Fast moves two steps, so inside a loop it gains one step per round.",
+        "if slow is fast": "They can only meet inside a cycle.",
+        "return True": "They met, so there is a cycle.",
+        "return False": "Fast fell off the end, so no cycle."
+    }
+}

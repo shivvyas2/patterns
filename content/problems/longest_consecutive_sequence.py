@@ -63,3 +63,14 @@ FLASHCARDS = [
 ]
 
 RELATED = ["contains-duplicate", "two-sum", "top-k-frequent-elements"]
+
+WALK = {'call': 'longest_consecutive([100, 4, 200, 1, 3, 2])',
+ 'watch': ['values', 'n', 'length', 'best'],
+ 'notes': {'values = set(nums)': "A set makes 'is this number here' instant.",
+           'if n - 1 in values': 'If n-1 exists, n is in the middle of a run, so skip it.',
+           'continue': 'Only run starts do the counting, which keeps this O(n).',
+           'length = 1': 'A run start counts as one.',
+           'while n + length in values': 'Keep stepping up while the next number exists.',
+           'best = max(best, length)': 'Remember the longest run so far.'}}
+
+VIDEO = 'P6RZZMu_maU'

@@ -118,3 +118,18 @@ FLASHCARDS = [
 ]
 
 RELATED = ["construct-binary-tree-from-preorder-and-inorder", "binary-tree-level-order-traversal", "same-tree"]
+
+
+WALK = {'call': 'c = Codec()\ns = c.serialize(build_tree([1, 2, 3, None, None, 4, 5]))\nto_level_list(c.deserialize(s))',
+ 'watch': ['tokens', 'queue = [n.val if n else None for n in queue]', 'i', 'data'],
+ 'pointers': {'i': 'tokens'},
+ 'notes': {'tokens = []': 'The pieces of the string are collected here, walking the tree level by level.',
+           'tokens.append("#")': 'A missing child is written as #, so the shape is saved too.',
+           'tokens.append(str(node.val))': 'Write the value.',
+           'return ",".join(tokens)': 'The whole tree is now one string.',
+           'tokens = data.split(",")': 'Back to a list of pieces.',
+           'root = TreeNode(int(tokens[0]))': 'The first token is the root.',
+           'if tokens[i] != "#":': "Read the next two tokens as this node's children.",
+           'i += 2': 'Each node consumes exactly two tokens.'}}
+
+VIDEO = 'u4JAi2JJhI8'

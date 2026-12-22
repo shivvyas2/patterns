@@ -64,3 +64,14 @@ FLASHCARDS = [
 ]
 
 RELATED = ["diameter-of-binary-tree", "same-tree", "binary-tree-level-order-traversal"]
+
+
+WALK = {'call': 'max_depth(build_tree([3, 9, 20, None, None, 15, 7]))',
+ 'watch': ['root'],
+ 'notes': {'if root is None:': 'An empty spot has depth 0, which ends the recursion.',
+           'return 0': 'Nothing here, so it adds nothing to the height.',
+           'return 1 + max(max_depth(root.left), max_depth(root.right))': 'This node adds 1 on top of its deeper '
+                                                                          'child. The answer builds up as the calls '
+                                                                          'return.'}}
+
+VIDEO = 'hTM3phVI6YQ'

@@ -86,3 +86,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["spiral-matrix", "set-matrix-zeroes", "search-a-2d-matrix"]
+
+VIDEO = "fMSJSS7eO1w"
+
+WALK = {
+    "call": "m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nrotate(m)\nm",
+    "watch": ["matrix", "r", "c"],
+    "pointers": {"r,c": "matrix"},
+    "notes": {
+        "for c in range(r + 1, n)": "Only the cells above the diagonal, so each pair swaps once.",
+        "matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]": "Transpose: swap each cell with its mirror across the diagonal.",
+        "for row in matrix": "A transpose followed by a mirror is a clockwise turn.",
+        "row.reverse()": "Reverse each row to finish the rotation, in place."
+    },
+}

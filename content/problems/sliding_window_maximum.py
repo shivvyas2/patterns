@@ -67,3 +67,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["minimum-window-substring", "top-k-frequent-elements", "best-time-to-buy-and-sell-stock"]
+
+WALK = {'call': 'max_sliding_window([1, 3, -1, -3, 5], 3)',
+ 'watch': ['nums', 'window', 'out', 'i'],
+ 'pointers': {'i': 'nums'},
+ 'notes': {'window = deque()': 'Holds indices, with the biggest value at the front.',
+           'while window and nums[window[-1]] <= n': 'Smaller values behind a bigger newcomer can never be '
+                                                     'the max.',
+           'window.pop()': 'Drop them from the back.',
+           'window.append(i)': 'Add the new index at the back.',
+           'if window[0] <= i - k': 'The front index is older than the window.',
+           'window.popleft()': 'Remove it from the front.',
+           'out.append(nums[window[0]])': 'The front is always the current maximum.'}}
+
+VIDEO = 'DfljaUwZsOk'

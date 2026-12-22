@@ -65,3 +65,25 @@ FLASHCARDS = [
 ]
 
 RELATED = ["binary-search", "search-a-2d-matrix", "median-of-two-sorted-arrays"]
+
+VIDEO = "U2SozAs9RzA"
+
+WALK = {
+    "call": "min_eating_speed([3, 6, 7, 11], 8)",
+    "watch": [
+        "lo",
+        "hi",
+        "mid",
+        "hours = hours_needed(mid)"
+    ],
+    "notes": {
+        "return sum((p + k - 1) // k for p in piles)": "Each pile takes ceil(pile / k) hours.",
+        "lo, hi = 1, max(piles)": "The speed is at least 1 and never needs to exceed the biggest pile.",
+        "while lo < hi": "Stop when one candidate speed is left.",
+        "mid = (lo + hi) // 2": "Try the middle speed.",
+        "if hours_needed(mid) <= h": "Fast enough to finish in time.",
+        "hi = mid": "mid works, so look for something slower, keeping mid as a candidate.",
+        "lo = mid + 1": "Too slow, so the answer must be faster than mid.",
+        "return lo": "The smallest speed that still works."
+    }
+}

@@ -62,3 +62,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["insert-interval", "meeting-rooms", "non-overlapping-intervals"]
+
+VIDEO = "44H3cEC2fFM"
+
+WALK = {
+    "call": "merge([[8, 10], [1, 3], [2, 6], [15, 18]])",
+    "watch": ["start", "end", "merged"],
+    "notes": {
+        "for start, end in sorted(intervals)": "Sorted by start, an overlap can only be with the last merged interval.",
+        "if merged and start <= merged[-1][1]": "It starts before the last one ends, so they overlap.",
+        "merged[-1][1] = max(merged[-1][1], end)": "Stretch the last interval. max handles one fully inside another.",
+        "merged.append([start, end])": "No overlap: start a new interval."
+    },
+}

@@ -115,3 +115,24 @@ FLASHCARDS = [
 ]
 
 RELATED = ["implement-trie", "word-search-ii", "find-median-from-data-stream"]
+
+
+WALK = {'call': "d = WordDictionary()\nd.add_word('bad')\nd.add_word('mad')\nd.search('pad')\nd.search('.ad')",
+ 'watch': ['i', 'ch', 'options = sorted(node)', 'stored = stored_words(self.root)'],
+ 'notes': {'self.root = {}': 'A trie: letter to child dictionary.',
+           'node = node.setdefault(ch, {})': 'Add the letter if it is not there yet.',
+           'node["$"] = True': 'Marks the end of a word.',
+           'if i == len(word):': 'Every letter matched; now check that a word really ends here.',
+           'if ch == ".":': 'A dot can be any letter, so try every child.',
+           'return any(match(i + 1, child)': 'Try each child; one success is enough.',
+           'return ch in node and match(i + 1, node[ch])': 'A normal letter has exactly one way forward, or none.'},
+ 'view': "def stored_words(node, prefix=''):\n"
+         '    out = []\n'
+         '    for k, v in node.items():\n'
+         "        if k == '$':\n"
+         '            out.append(prefix)\n'
+         '        else:\n'
+         '            out += stored_words(v, prefix + k)\n'
+         '    return sorted(out)\n'}
+
+VIDEO = 'BTf05gs_8iU'

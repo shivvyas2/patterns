@@ -61,3 +61,29 @@ FLASHCARDS = [
 ]
 
 RELATED = ["largest-rectangle-in-histogram", "min-stack", "valid-parentheses"]
+
+VIDEO = "cTBiBSnjO3c"
+
+WALK = {
+    "call": "daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73])",
+    "watch": [
+        "temperatures",
+        "i",
+        "t",
+        "j",
+        "waiting",
+        "answer"
+    ],
+    "pointers": {
+        "i": "temperatures",
+        "j": "answer"
+    },
+    "notes": {
+        "answer = [0] * len(temperatures)": "Zero means no warmer day, and stays zero if none is found.",
+        "waiting = []": "Days still waiting for a warmer day; their temperatures only go down as the stack grows.",
+        "while waiting and temperatures[waiting[-1]] < t": "Today is warmer than the newest waiting day, so that day is answered.",
+        "j = waiting.pop()": "Take the day that just found its warmer day.",
+        "answer[j] = i - j": "The wait is the gap in days.",
+        "waiting.append(i)": "Today now waits for its own warmer day."
+    }
+}

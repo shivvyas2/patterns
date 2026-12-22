@@ -75,3 +75,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["permutation-in-string", "longest-substring-without-repeating-characters", "sliding-window-maximum"]
+
+WALK = {'call': 'min_window("XABYC", "ABC")',
+ 'watch': ['s', 'need', 'missing', 'left', 'right', 'best_len'],
+ 'pointers': {'left': 's', 'right': 's'},
+ 'notes': {'missing = len(t)': 'How many needed characters we still lack.',
+           'if need.get(ch, 0) > 0': 'This character is still needed, so it counts.',
+           'missing -= 1': 'One fewer needed character missing.',
+           'need[ch] = need.get(ch, 0) - 1': 'Extra characters go negative, so we know they are spare.',
+           'while missing == 0': 'The window is valid: shrink it from the left while it stays valid.',
+           'best_start, best_len = left, right - left + 1': 'A smaller valid window: save it.',
+           'if need[s[left]] > 0': 'We just dropped a character we truly need.',
+           'left += 1': 'Move the left edge in.'}}
+
+VIDEO = 'jSto0O4AJbM'

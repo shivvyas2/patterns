@@ -65,3 +65,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["longest-substring-without-repeating-characters", "permutation-in-string", "minimum-window-substring"]
+
+WALK = {'call': 'character_replacement("AABAB", 1)',
+ 'watch': ['s', 'counts', 'left', 'right', 'most', 'best'],
+ 'pointers': {'left': 's', 'right': 's'},
+ 'notes': {'counts = {}': 'Letter counts inside the current window.',
+           'most = max(most, counts[ch])': 'The most common letter decides how few replacements we need.',
+           'while (right - left + 1) - most > k': 'Window size minus the common letter is the replacements '
+                                                  'needed. Too many, so shrink.',
+           'counts[s[left]] -= 1': 'The leftmost letter leaves the window.',
+           'left += 1': 'Slide the left edge in.',
+           'best = max(best, right - left + 1)': 'Record the biggest valid window.'}}
+
+VIDEO = 'gqXU1UyA8pk'

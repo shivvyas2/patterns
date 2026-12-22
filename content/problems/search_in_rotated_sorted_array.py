@@ -74,3 +74,29 @@ FLASHCARDS = [
 ]
 
 RELATED = ["find-minimum-in-rotated-sorted-array", "binary-search", "search-a-2d-matrix"]
+
+VIDEO = "U8XENwh8Oy8"
+
+WALK = {
+    "call": "search_rotated([4, 5, 6, 7, 0, 1, 2], 0)",
+    "watch": [
+        "nums",
+        "lo",
+        "hi",
+        "mid"
+    ],
+    "pointers": {
+        "lo": "nums",
+        "hi": "nums",
+        "mid": "nums"
+    },
+    "notes": {
+        "mid = (lo + hi) // 2": "Look at the middle.",
+        "if nums[mid] == target": "Found it.",
+        "if nums[lo] <= nums[mid]": "If the left end is not above the middle, the left half is in order.",
+        "if nums[lo] <= target < nums[mid]": "The target is inside the sorted left half, so keep that half.",
+        "else:  # right half is sorted": "Otherwise the right half is the sorted one.",
+        "if nums[mid] < target <= nums[hi]": "The target is inside the sorted right half, so keep that half.",
+        "return -1": "No half could hold the target."
+    }
+}

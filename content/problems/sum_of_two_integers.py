@@ -61,3 +61,19 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-1-bits", "reverse-bits", "missing-number"]
+
+WALK = {
+    "call": "get_sum(5, 3)",
+    "watch": [
+        "a_bits = format(a, '04b')",
+        "b_bits = format(b, '04b')"
+    ],
+    "notes": {
+        "mask = 0xFFFFFFFF": "Python ints never overflow, so a mask keeps us to 32 bits.",
+        "while b": "Carries remain until b is zero.",
+        "a, b = (a ^ b) & mask, ((a & b) << 1) & mask": "XOR adds without carrying; AND shifted left is the carry. Repeat until no carry.",
+        "return a if a <= 0x7FFFFFFF else ~(a ^ mask)": "If the sign bit is set, turn the 32-bit value back into a negative Python int."
+    }
+}
+
+VIDEO = "gVUrDV4tZfY"

@@ -87,3 +87,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["rotate-image", "spiral-matrix", "number-of-islands"]
+
+VIDEO = "T41rL0L3Pnw"
+
+WALK = {
+    "call": "m = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]\nset_zeroes(m)\nm",
+    "watch": ["matrix", "first_row", "first_col", "r", "c"],
+    "pointers": {"r,c": "matrix"},
+    "notes": {
+        "first_row = any(": "The first row doubles as notes, so remember if it had a zero itself.",
+        "first_col = any(": "Same for the first column.",
+        "if matrix[r][c] == 0": "Found a zero: its row and column must be wiped.",
+        "                matrix[r][0] = 0": "Leave a note on the left edge for this row.",
+        "                matrix[0][c] = 0": "And a note on the top edge for this column.",
+        "if matrix[r][0] == 0 or matrix[0][c] == 0": "A note for this cell's row or column says to zero it.",
+        "if first_row": "Only now is it safe to zero the first row, as the notes are used up.",
+        "if first_col": "Same for the first column."
+    },
+}

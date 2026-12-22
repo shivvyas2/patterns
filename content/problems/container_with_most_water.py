@@ -62,3 +62,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["trapping-rain-water", "two-sum-ii", "3sum"]
+
+WALK = {'call': 'max_area([1, 8, 6, 2, 5, 4, 8])',
+ 'watch': ['height', 'left', 'right', 'h', 'best'],
+ 'pointers': {'left': 'height', 'right': 'height'},
+ 'notes': {'left, right = 0, len(height) - 1': 'Start with the widest container.',
+           'h = min(height[left], height[right])': 'Water level is set by the shorter wall.',
+           'best = max(best, h * (right - left))': 'Area is level times width.',
+           'if height[left] < height[right]': 'The shorter wall is the limit, so it is the one to move.',
+           'left += 1': "A smaller width with the same short wall can't win, so drop it.",
+           'right -= 1': 'Otherwise drop the right wall.'}}
+
+VIDEO = 'UuiTKBwPgAo'

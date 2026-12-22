@@ -63,3 +63,23 @@ FLASHCARDS = [
 ]
 
 RELATED = ["coin-change", "combination-sum-iv", "house-robber"]
+
+WALK = {
+    "call": "can_partition([1, 5, 11, 5])",
+    "watch": [
+        "x",
+        "target",
+        "sums = sums_of(reach)"
+    ],
+    "notes": {
+        "total = sum(nums)": "Both halves must be equal, so the total decides everything.",
+        "if total % 2": "An odd total can never split evenly.",
+        "target = total // 2": "We need a subset that adds up to half.",
+        "reach = 1": "A number is a row of bits: bit s on means some subset sums to s. Start with just 0.",
+        "reach |= reach << x": "Shifting by x adds x to every reachable sum. OR keeps the old ones too.",
+        "return bool((reach >> target) & 1)": "Is the half-total bit switched on?"
+    },
+    "view": "def sums_of(r):\n    out, s = [], 0\n    while r >> s:\n        if (r >> s) & 1:\n            out.append(s)\n        s += 1\n    return out\n"
+}
+
+VIDEO = "IsvocB5BJhw"

@@ -73,3 +73,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["alien-dictionary", "graph-valid-tree", "number-of-connected-components"]
+
+VIDEO = "EgI5nU9etnU"
+
+WALK = {
+    "call": "can_finish(4, [[1, 0], [2, 1], [3, 1], [3, 2]])",
+    "watch": ["after", "waiting", "queue", "course", "done"],
+    "notes": {
+        "after[b].append(a)": "b must come first, so taking b unlocks a.",
+        "waiting[a] += 1": "Count each course's unmet prerequisites.",
+        "queue = deque(": "Courses with no prerequisites can be taken right away.",
+        "course = queue.popleft()": "Take a course that is ready.",
+        "done += 1": "Count it as completed.",
+        "waiting[nxt] -= 1": "One prerequisite of nxt is now satisfied.",
+        "if waiting[nxt] == 0": "All its prerequisites are done, so it is ready too.",
+        "return done == num_courses": "If a cycle blocks some courses, they never reach zero and done falls short."
+    },
+}

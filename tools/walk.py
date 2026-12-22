@@ -100,6 +100,8 @@ def raw(v, depth=0):
         return {"_set": [raw(x, depth + 1) for x in sorted(v, key=repr)[:MAX_ITEMS]]}
     if isinstance(v, dict):
         return {"_map": [[show(k), raw(x, depth + 1)] for k, x in list(v.items())[:MAX_ITEMS]]}
+    if isinstance(v, float) and v != v or v in (float("inf"), float("-inf")):
+        return repr(v)  # JSON has no Infinity or NaN; the browser would refuse the whole file
     if v is None or isinstance(v, (bool, int, float, str)):
         return v
     return show(v)

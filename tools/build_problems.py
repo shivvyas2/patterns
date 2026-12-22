@@ -84,10 +84,10 @@ def run_checks(module):
 
 
 def make_walk(module):
-    """The walkthrough for one problem, or an error sentence. WALK is optional until every file has one."""
+    """The walkthrough for one problem, or an error sentence."""
     spec = getattr(module, "WALK", None)
     if spec is None:
-        return None, None
+        return None, "WALK is missing: every problem needs a walkthrough"
     if not isinstance(spec, dict) or not {"call", "watch"} <= set(spec) or set(spec) - {"call", "watch", "pointers", "notes", "view"}:
         return None, "WALK needs call and watch, and may have pointers and notes"
     try:
@@ -149,7 +149,7 @@ def main(only):
         if old.stem not in walks:
             old.unlink()
     for slug, data in walks.items():
-        (folder / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+        (folder / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     print(f"wrote problems-data.js and {len(walks)} walkthroughs")
 
 

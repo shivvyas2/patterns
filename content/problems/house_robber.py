@@ -58,3 +58,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["house-robber-ii", "climbing-stairs", "maximum-subarray"]
+
+WALK = {
+    "call": "rob([2, 7, 9, 3, 1])",
+    "watch": [
+        "nums",
+        "money",
+        "skip",
+        "take"
+    ],
+    "notes": {
+        "skip, take = 0, 0": "Best total before this house (skip) and including this house's choice (take).",
+        "for money in nums": "Look at each house once, left to right.",
+        "skip, take = take, max(take, skip + money)": "Either keep the old best, or rob this house on top of the best from two houses back.",
+        "return take": "The best total after the last house."
+    }
+}
+
+VIDEO = "73r3KWiEvyk"

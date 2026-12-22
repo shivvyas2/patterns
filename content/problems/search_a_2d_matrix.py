@@ -71,3 +71,30 @@ FLASHCARDS = [
 ]
 
 RELATED = ["binary-search", "find-minimum-in-rotated-sorted-array", "koko-eating-bananas"]
+
+VIDEO = "Ber2pi2C0j0"
+
+WALK = {
+    "call": "search_matrix([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 16)",
+    "watch": [
+        "flat = [x for row in matrix for x in row]",
+        "lo",
+        "hi",
+        "mid",
+        "value"
+    ],
+    "pointers": {
+        "lo": "flat",
+        "hi": "flat",
+        "mid": "flat"
+    },
+    "notes": {
+        "rows, cols = len(matrix), len(matrix[0])": "The grid is treated as one sorted line of rows * cols numbers.",
+        "lo, hi = 0, rows * cols - 1": "Positions in that imaginary line.",
+        "mid = (lo + hi) // 2": "Middle position in the line.",
+        "value = matrix[mid // cols][mid % cols]": "Turn a line position back into a row and column.",
+        "if value == target": "Found the target.",
+        "lo = mid + 1": "Too small: search the later positions.",
+        "hi = mid - 1": "Too big: search the earlier positions."
+    }
+}

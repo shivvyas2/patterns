@@ -59,3 +59,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-1-bits", "counting-bits", "sum-of-two-integers"]
+
+WALK = {
+    "call": "reverse_bits(6)",
+    "watch": [
+        "n_bits = format(n, '032b')",
+        "result_bits = format(result, '032b')"
+    ],
+    "notes": {
+        "n &= 0xFFFFFFFF": "Treat n as an unsigned 32-bit number.",
+        "for _ in range(32)": "One pass per bit.",
+        "result = (result << 1) | (n & 1)": "Shift result left to make room, then drop in n's lowest bit.",
+        "n >>= 1": "Move to the next bit of n.",
+        "return result": "The bits now appear in the opposite order."
+    }
+}
+
+VIDEO = "UcoN6UjAI64"

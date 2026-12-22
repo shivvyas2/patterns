@@ -103,3 +103,22 @@ FLASHCARDS = [
 ]
 
 RELATED = ["course-schedule", "network-delay-time", "graph-valid-tree"]
+
+VIDEO = "6kTZYvNNyps"
+
+WALK = {
+    "call": "alien_order([\"wrt\", \"wrf\", \"er\"])",
+    "watch": ["after", "waiting", "queue", "order"],
+    "notes": {
+        "after = {c: set()": "Each letter maps to the letters that must come after it.",
+        "for a, b in zip(words, words[1:])": "Only neighbouring words reveal an order.",
+        "if x != y": "The first differing letters give a rule: x comes before y.",
+        "waiting[y] += 1": "y has one more letter that must come before it.",
+        "break": "Later letters in these words say nothing about order.",
+        "if len(a) > len(b)": "A longer word before its own prefix is impossible.",
+        "queue = deque(": "Letters with nothing that must come before them go first.",
+        "order.append(c)": "Place the letter in the alphabet.",
+        "if waiting[nxt] == 0": "Everything before nxt is placed, so it is ready.",
+        "return \"\".join(order)": "A shortfall means a cycle, so no valid order."
+    },
+}

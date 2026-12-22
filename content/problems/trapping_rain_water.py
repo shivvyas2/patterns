@@ -67,3 +67,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["container-with-most-water", "product-of-array-except-self", "two-sum-ii"]
+
+WALK = {'call': 'trap([3, 0, 2, 0, 4])',
+ 'watch': ['height', 'left', 'right', 'left_max', 'right_max', 'water'],
+ 'pointers': {'left': 'height', 'right': 'height'},
+ 'notes': {'left, right = 0, len(height) - 1': 'Two pointers moving inward.',
+           'left_max = right_max = 0': 'Tallest wall seen from each side.',
+           'if height[left] < height[right]': 'The shorter side is the safe one: its water level is known.',
+           'left_max = max(left_max, height[left])': 'Update the tallest wall on the left.',
+           'water += left_max - height[left]': 'Water above this bar is the wall minus the bar.',
+           'right_max = max(right_max, height[right])': 'Same on the right side.',
+           'water += right_max - height[right]': 'Add the water above this bar.'}}
+
+VIDEO = 'ZI2z5pq0TqA'

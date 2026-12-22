@@ -61,3 +61,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["two-sum", "3sum", "container-with-most-water"]
+
+WALK = {'call': 'two_sum_ii([1, 2, 4, 7, 11], 9)',
+ 'watch': ['numbers', 'left', 'right', 'total'],
+ 'pointers': {'left': 'numbers', 'right': 'numbers'},
+ 'notes': {'left, right = 0, len(numbers) - 1': 'Smallest on the left, largest on the right.',
+           'total = numbers[left] + numbers[right]': 'The sum of the two ends.',
+           'return [left + 1, right + 1]': 'Found it; the question wants 1-based positions.',
+           'if total < target': 'Too small: only a bigger left number can help.',
+           'left += 1': 'Move left to the next bigger number.',
+           'right -= 1': 'Too big: drop the largest number.'}}
+
+VIDEO = 'cQ1Oz4ckceM'

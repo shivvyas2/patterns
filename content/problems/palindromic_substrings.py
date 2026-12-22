@@ -61,3 +61,28 @@ FLASHCARDS = [
 ]
 
 RELATED = ["longest-palindromic-substring", "valid-palindrome", "decode-ways"]
+
+WALK = {
+    "call": "count_substrings(\"aaa\")",
+    "watch": [
+        "s",
+        "centre",
+        "lo",
+        "hi",
+        "count"
+    ],
+    "pointers": {
+        "centre": "s",
+        "lo": "s",
+        "hi": "s"
+    },
+    "notes": {
+        "for centre in range(len(s))": "Every palindrome has a centre, so try each one.",
+        "for lo, hi in ((centre, centre), (centre, centre + 1))": "Odd palindromes centre on a letter, even ones between two letters.",
+        "while lo >= 0 and hi < len(s) and s[lo] == s[hi]": "While the ends match, the slice from lo to hi is a palindrome.",
+        "count += 1": "Each successful widening is one more palindromic substring.",
+        "lo -= 1": "Step outwards to test the next bigger palindrome around the same centre."
+    }
+}
+
+VIDEO = "4RACzI5-du8"

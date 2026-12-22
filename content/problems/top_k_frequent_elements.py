@@ -76,3 +76,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["group-anagrams", "contains-duplicate", "sliding-window-maximum"]
+
+WALK = {'call': 'top_k_frequent([1, 1, 1, 2, 2, 3], 2)',
+ 'watch': ['counts', 'buckets', 'c', 'out'],
+ 'notes': {'counts = {}': 'How many times each number appears.',
+           'counts[n] = counts.get(n, 0) + 1': "Bump this number's count.",
+           'buckets = [[] for _ in range(len(nums) + 1)]': 'One bucket per possible count, so no sorting is '
+                                                           'needed.',
+           'buckets[c].append(value)': 'File each number under how often it appeared.',
+           'for c in range(len(buckets) - 1, 0, -1)': 'Walk from the highest count down, so the most '
+                                                      'frequent come first.',
+           'if len(out) == k': 'We have k numbers, so we can stop.'}}
+
+VIDEO = 'YPTqKIgVk-k'

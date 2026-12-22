@@ -56,3 +56,25 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-1-bits", "climbing-stairs", "reverse-bits"]
+
+WALK = {
+    "call": "count_bits(8)",
+    "watch": [
+        "bits",
+        "i",
+        "half = i >> 1",
+        "last = i & 1"
+    ],
+    "pointers": {
+        "i": "bits",
+        "half": "bits"
+    },
+    "notes": {
+        "bits = [0] * (n + 1)": "bits[i] will hold the 1 bits in i. Zero has none.",
+        "for i in range(1, n + 1)": "Fill in order, so smaller numbers are already known.",
+        "bits[i] = bits[i >> 1] + (i & 1)": "i without its last bit is i >> 1, already solved. Add 1 if the last bit is set.",
+        "return bits": "The whole table."
+    }
+}
+
+VIDEO = "RyBM56RIWrM"

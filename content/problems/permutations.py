@@ -76,3 +76,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["subsets", "word-search", "generate-parentheses"]
+
+VIDEO = "s7AvT7cGdSo"
+
+WALK = {
+    "call": "permute([1, 2, 3])",
+    "watch": ["nums", "path", "used", "result"],
+    "notes": {
+        "used = [False] * len(nums)": "Tracks which numbers are already in the current path.",
+        "if len(path) == len(nums)": "The path holds every number, so it is one full ordering.",
+        "result.append(path[:])": "Save a copy, because the path keeps changing as we backtrack.",
+        "if used[i]": "Skip a number this path already holds.",
+        "used[i] = True": "Choose n: mark it used.",
+        "            build()": "Fill the next position with whatever is still unused.",
+        "path.pop()": "Undo the choice so the next number can take this spot.",
+        "used[i] = False": "Free n up again for other paths."
+    },
+}

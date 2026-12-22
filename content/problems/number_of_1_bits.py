@@ -58,3 +58,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["counting-bits", "reverse-bits", "missing-number"]
+
+WALK = {
+    "call": "hamming_weight(11)",
+    "watch": [
+        "bits = bin(n)",
+        "count"
+    ],
+    "notes": {
+        "n &= 0xFFFFFFFF": "Python ints are unbounded, so cut it to 32 bits.",
+        "while n": "Stop when no 1 bits are left.",
+        "n &= n - 1": "Subtracting 1 flips the lowest 1 bit and everything below it, so AND clears just that bit.",
+        "count += 1": "One 1 bit removed, one counted.",
+        "return count": "The number of 1 bits."
+    }
+}
+
+VIDEO = "5Km3utixwZs"

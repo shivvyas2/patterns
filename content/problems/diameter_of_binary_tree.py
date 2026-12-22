@@ -73,3 +73,19 @@ FLASHCARDS = [
 ]
 
 RELATED = ["maximum-depth-of-binary-tree", "binary-tree-maximum-path-sum", "same-tree"]
+
+
+WALK = {'call': 'diameter_of_binary_tree(build_tree([1, 2, 3, 4, 5]))',
+ 'watch': ['node', 'left', 'right', 'best'],
+ 'notes': {'best = 0': 'The longest path seen so far, counted in edges.',
+           'nonlocal best': 'Lets the inner function update best, the single answer shared by every call.',
+           'if node is None:': 'No node means height 0.',
+           'left, right = height(node.left), height(node.right)': 'Ask both children how tall they are before deciding '
+                                                                  'anything here.',
+           'best = max(best, left + right)': 'A path that bends at this node uses the left height plus the right '
+                                             'height. Try it at every node.',
+           'return 1 + max(left, right)': 'Going up to the parent, a path can only continue down one side, so return '
+                                          'the taller one.',
+           'return best': 'The best bend found anywhere.'}}
+
+VIDEO = 'bkxqA8Rfv04'

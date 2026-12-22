@@ -97,3 +97,28 @@ FLASHCARDS = [
 ]
 
 RELATED = ["reverse-linked-list", "linked-list-cycle", "merge-two-sorted-lists"]
+
+VIDEO = "S5bfdUTrKLM"
+
+WALK = {
+    "call": "h = build_list([1, 2, 3, 4, 5])\nreorder_list(h)\nto_list(h)",
+    "watch": [
+        "head",
+        "slow",
+        "fast",
+        "prev",
+        "curr",
+        "second"
+    ],
+    "notes": {
+        "slow, fast = head, head": "Slow and fast pointers will find the middle.",
+        "while fast.next and fast.next.next": "When fast runs out, slow is at the middle.",
+        "prev, curr = None, slow.next": "Reverse everything after the middle.",
+        "slow.next = None": "Cut the list in two so the front half ends here.",
+        "curr.next = prev": "Point this node backwards.",
+        "first, second = head, prev": "One pointer per half: front half and reversed back half.",
+        "a, b = first.next, second.next": "Save both next nodes before relinking.",
+        "first.next = second": "Weave: front node, then back node.",
+        "second.next = a": "Then the next front node."
+    }
+}

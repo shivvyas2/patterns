@@ -78,3 +78,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-islands", "pacific-atlantic-water-flow", "course-schedule"]
+
+VIDEO = "y704fEOx0s0"
+
+WALK = {
+    "call": "oranges_rotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]])",
+    "watch": ["cells", "queue", "fresh", "minutes", "r", "c"],
+    "pointers": {"r,c": "cells"},
+    "notes": {
+        "if cells[r][c] == 2": "Every rotten orange starts in the queue together.",
+        "fresh += 1": "Count fresh oranges, so we know when everything has rotted.",
+        "while queue and fresh": "Stop when nothing is left to spread or nothing is left to rot.",
+        "for _ in range(len(queue))": "Process exactly the oranges in the queue now: that is one minute.",
+        "cells[nr][nc] == 1": "A fresh neighbour is about to rot.",
+        "cells[nr][nc] = 2": "Rot it. Marking now stops it being added twice.",
+        "minutes += 1": "One full round of spreading is one minute.",
+        "return -1 if fresh else minutes": "Fresh oranges left means some were out of reach."
+    },
+}

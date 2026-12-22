@@ -62,3 +62,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["trapping-rain-water", "best-time-to-buy-and-sell-stock", "two-sum"]
+
+WALK = {'call': 'product_except_self([1, 2, 3, 4])',
+ 'watch': ['nums', 'out', 'left', 'right', 'i'],
+ 'pointers': {'i': 'nums'},
+ 'notes': {'out = [1] * n': 'The answer array, filled in by two passes.',
+           'out[i] = left': 'Store the product of everything to the left of i.',
+           'left *= nums[i]': 'Grow the left product for the next position.',
+           'out[i] *= right': 'Multiply in the product of everything to the right of i.',
+           'right *= nums[i]': 'Grow the right product, walking backwards.',
+           'for i in range(n - 1, -1, -1)': 'Second pass runs right to left.'}}
+
+VIDEO = 'bNvIQI2wAjk'

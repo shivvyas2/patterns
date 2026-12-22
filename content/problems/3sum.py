@@ -77,3 +77,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["two-sum-ii", "two-sum", "container-with-most-water"]
+
+WALK = {'call': 'three_sum([-1, 0, 1, 2, -1, -4])',
+ 'watch': ['nums', 'i', 'first', 'left', 'right', 'total', 'out'],
+ 'pointers': {'i': 'nums', 'left': 'nums', 'right': 'nums'},
+ 'notes': {'nums = sorted(nums)': 'Sorting lets two pointers work and puts duplicates side by side.',
+           'if first > 0': "A positive first number can't sum to zero with bigger ones.",
+           'if i > 0 and first == nums[i - 1]': 'Skip a repeated first value so triples are not duplicated.',
+           'left, right = i + 1, len(nums) - 1': 'Two pointers over the rest of the list.',
+           'total = first + nums[left] + nums[right]': 'Three numbers added up.',
+           'if total < 0': 'Too small: move left to a bigger number.',
+           'out.append([first, nums[left], nums[right]])': 'Sum is zero: record the triple.',
+           'while left < right and nums[left] == nums[left - 1]': 'Skip repeated second values.'}}
+
+VIDEO = 'jzZsG8n2R9A'

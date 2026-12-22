@@ -69,3 +69,21 @@ FLASHCARDS = [
 ]
 
 RELATED = ["graph-valid-tree", "number-of-islands", "course-schedule"]
+
+VIDEO = "8f1XPm4WOUc"
+
+WALK = {
+    "call": "count_components(5, [[0, 1], [1, 2], [3, 4]])",
+    "watch": ["parent", "a", "b", "ra", "rb"],
+    "pointers": {"a": "parent", "b": "parent"},
+    "notes": {
+        "parent = list(range(n))": "Every node starts as its own component.",
+        "groups = n": "So we start with n components.",
+        "parent[x] = parent[parent[x]]": "Shortcut the chain as we climb so later lookups are faster.",
+        "ra, rb = find(a), find(b)": "Find each end's component leader.",
+        "if ra != rb": "Different leaders: this edge joins two separate components.",
+        "parent[ra] = rb": "Merge them under one leader.",
+        "groups -= 1": "Two components became one.",
+        "return groups": "What remains is the number of components."
+    },
+}

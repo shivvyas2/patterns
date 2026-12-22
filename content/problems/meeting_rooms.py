@@ -59,3 +59,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["meeting-rooms-ii", "merge-intervals", "non-overlapping-intervals"]
+
+VIDEO = "PaJxqZVPhbg"
+
+WALK = {
+    "call": "can_attend_meetings([[7, 10], [0, 5], [5, 8]])",
+    "watch": ["ordered", "prev", "cur"],
+    "notes": {
+        "ordered = sorted(intervals)": "Sort by start time, so only neighbours can clash.",
+        "for prev, cur in zip(ordered, ordered[1:])": "Look at each pair of back to back meetings.",
+        "if cur[0] < prev[1]": "The next meeting starts before the last one ends.",
+        "return False": "An overlap means one person can't attend both.",
+        "return True": "No neighbours overlapped, so none do."
+    },
+}

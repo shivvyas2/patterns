@@ -90,3 +90,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["kth-smallest-element-in-a-bst", "lowest-common-ancestor-of-a-bst", "same-tree"]
+
+
+WALK = {'call': 'is_valid_bst(build_tree([5, 1, 4, None, None, 3, 6]))',
+ 'watch': ['node', 'low', 'high'],
+ 'notes': {'def check(node, low, high):': 'Every node must sit strictly between low and high, which come from its '
+                                          'ancestors.',
+           'if node is None:': 'An empty spot is always fine.',
+           'if not (low < node.val < high):': 'The value breaks a rule set by an ancestor, not just its parent. That '
+                                              'is the common mistake.',
+           'return check(node.left, low, node.val)': "Going left, the parent's value becomes the new upper limit.",
+           'check(node.right, node.val, high)': "Going right, the parent's value becomes the new lower limit.",
+           'return check(root, float("-inf"), float("inf"))': 'The root has no limits yet.'}}
+
+VIDEO = 's6ATEkipzow'

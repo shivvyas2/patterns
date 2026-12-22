@@ -63,3 +63,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["group-anagrams", "permutation-in-string", "contains-duplicate"]
+
+WALK = {'call': 'is_anagram("cat", "act")',
+ 'watch': ['s', 't', 'ch', 'counts'],
+ 'notes': {'if len(s) != len(t)': 'Different lengths can never be anagrams, so stop early.',
+           'counts = {}': 'A tally of how many of each letter s has.',
+           'for ch in s': 'First pass: count every letter of s.',
+           'counts[ch] = counts.get(ch, 0) + 1': "Add one to this letter's tally, starting from 0 if new.",
+           'for ch in t': 'Second pass: spend the letters using t.',
+           'if counts.get(ch, 0) == 0': 't uses a letter that s has none of left, so they differ.',
+           'counts[ch] -= 1': 'Use up one copy of this letter.'}}
+
+VIDEO = '9UtInBqnCgA'

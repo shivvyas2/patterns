@@ -63,3 +63,29 @@ FLASHCARDS = [
 ]
 
 RELATED = ["decode-ways", "coin-change", "longest-increasing-subsequence"]
+
+WALK = {
+    "call": "word_break(\"leetcode\", [\"leet\", \"code\"])",
+    "watch": [
+        "ok",
+        "i",
+        "j",
+        "piece = s[j:i]"
+    ],
+    "pointers": {
+        "i": "ok",
+        "j": "ok"
+    },
+    "notes": {
+        "vocab = set(words)": "A set makes each word lookup constant time.",
+        "longest = max(map(len, vocab), default=0)": "No word is longer than this, so we never need to look further back.",
+        "ok = [True] + [False] * len(s)": "ok[i] is true when the first i letters can be split. The empty start works.",
+        "for j in range(max(0, i - longest), i)": "Try each split point j for the piece s[j:i].",
+        "if ok[j] and s[j:i] in vocab": "The front part must be splittable and the last piece must be a word.",
+        "ok[i] = True": "Found one way, so this prefix works.",
+        "                break": "One way is enough, so stop trying splits.",
+        "return ok[len(s)]": "Can the whole string be split?"
+    }
+}
+
+VIDEO = "Sx9NNgInc3A"

@@ -62,3 +62,14 @@ FLASHCARDS = [
 ]
 
 RELATED = ["valid-anagram", "top-k-frequent-elements", "contains-duplicate"]
+
+WALK = {'call': 'group_anagrams(["eat", "tea", "tan", "nat"])',
+ 'watch': ['word', 'key', 'groups'],
+ 'notes': {'groups = {}': 'Maps a sorted-letters key to the words that share it.',
+           'for word in strs': 'Handle each word once.',
+           'key = "".join(sorted(word))': 'Sorting the letters gives the same key to every anagram.',
+           'groups.setdefault(key, []).append(word)': 'Make the bucket if it is new, then drop the word in '
+                                                      'it.',
+           'return list(groups.values())': 'Each bucket is one group of anagrams.'}}
+
+VIDEO = 'vzdNOK2oB2E'

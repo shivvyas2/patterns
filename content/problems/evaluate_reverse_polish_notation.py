@@ -71,3 +71,23 @@ FLASHCARDS = [
 ]
 
 RELATED = ["valid-parentheses", "min-stack", "daily-temperatures"]
+
+VIDEO = "iu0082c4HDE"
+
+WALK = {
+    "call": "eval_rpn([\"4\", \"13\", \"5\", \"/\", \"+\"])",
+    "watch": [
+        "t",
+        "stack",
+        "a",
+        "b"
+    ],
+    "notes": {
+        "if t in (\"+\", \"-\", \"*\", \"/\")": "An operator: it works on the two newest numbers.",
+        "b = stack.pop()": "The top of the stack is the right operand.",
+        "a = stack.pop()": "The next one down is the left operand.",
+        "stack.append(int(a / b))": "Division truncates toward zero, which int() of a float does.",
+        "stack.append(int(t))": "A number: push it and wait for an operator.",
+        "return stack[0]": "One value is left: the answer."
+    }
+}

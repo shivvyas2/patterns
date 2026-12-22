@@ -71,3 +71,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["number-of-connected-components", "course-schedule", "number-of-islands"]
+
+VIDEO = "bXsUuownnoQ"
+
+WALK = {
+    "call": "valid_tree(5, [[0, 1], [1, 2], [2, 3], [1, 4]])",
+    "watch": ["parent", "a", "b", "ra", "rb"],
+    "pointers": {"a": "parent", "b": "parent"},
+    "notes": {
+        "if len(edges) != n - 1": "A tree on n nodes has exactly n - 1 edges. Any other count fails at once.",
+        "parent = list(range(n))": "Union-Find: every node starts as its own group.",
+        "parent[x] = parent[parent[x]]": "Shortcut the chain as we climb so later lookups are faster.",
+        "ra, rb = find(a), find(b)": "Find each end's group leader.",
+        "if ra == rb": "Both ends are already connected, so this edge would make a cycle.",
+        "parent[ra] = rb": "Different groups: merge them.",
+        "return True": "n - 1 edges and no cycle means connected: a tree."
+    },
+}

@@ -63,3 +63,28 @@ FLASHCARDS = [
 ]
 
 RELATED = ["search-in-rotated-sorted-array", "binary-search", "median-of-two-sorted-arrays"]
+
+VIDEO = "nIVW4P8b1VA"
+
+WALK = {
+    "call": "find_min([4, 5, 6, 7, 0, 1, 2])",
+    "watch": [
+        "nums",
+        "lo",
+        "hi",
+        "mid"
+    ],
+    "pointers": {
+        "lo": "nums",
+        "hi": "nums",
+        "mid": "nums"
+    },
+    "notes": {
+        "while lo < hi": "Narrow down until one position is left.",
+        "mid = (lo + hi) // 2": "Look at the middle.",
+        "if nums[mid] > nums[hi]": "The middle is bigger than the right end, so the drop is somewhere to the right.",
+        "lo = mid + 1": "The minimum is after mid.",
+        "hi = mid": "The right half is in order, so the minimum is mid or to its left.",
+        "return nums[lo]": "lo and hi met on the smallest value."
+    }
+}

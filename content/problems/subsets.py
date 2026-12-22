@@ -62,3 +62,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["permutations", "word-search", "generate-parentheses"]
+
+VIDEO = "REOH22Xwdkk"
+
+WALK = {
+    "call": "subsets([1, 2, 3])",
+    "watch": ["nums", "n", "result"],
+    "notes": {
+        "result = [[]]": "Start with just the empty subset.",
+        "for n in nums": "Take the numbers one at a time.",
+        "result += [subset + [n] for subset in result]": "Every subset so far is copied with n added. Each number doubles the list: in or out.",
+        "return result": "After the last number, every combination of in and out is here."
+    },
+}

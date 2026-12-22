@@ -129,3 +129,24 @@ FLASHCARDS = [
 ]
 
 RELATED = ["design-add-and-search-words", "word-search-ii", "find-median-from-data-stream"]
+
+
+WALK = {'call': "t = Trie()\nt.insert('app')\nt.insert('apple')\nt.search('app')\nt.starts_with('ap')\nt.search('ap')",
+ 'watch': ['word', 'ch', 'stored = stored_words(self.root)'],
+ 'notes': {'self.root = {}': 'Each node is a dictionary from a letter to the next node.',
+           'node = node.setdefault(ch, {})': 'Follow the letter, creating the node if it is new. Shared prefixes share '
+                                             'nodes.',
+           'node["$"] = True': "Mark that a whole word ends here. 'app' passes through this spot but 'ap' does not.",
+           'node = node.get(ch)': 'Follow the letters; missing means no word has this prefix.',
+           'return node is not None and "$" in node': 'The path must exist and a word must end there.',
+           'return self._walk(prefix) is not None': 'A prefix only needs the path to exist.'},
+ 'view': "def stored_words(node, prefix=''):\n"
+         '    out = []\n'
+         '    for k, v in node.items():\n'
+         "        if k == '$':\n"
+         '            out.append(prefix)\n'
+         '        else:\n'
+         '            out += stored_words(v, prefix + k)\n'
+         '    return sorted(out)\n'}
+
+VIDEO = 'oobqoCJlHA0'

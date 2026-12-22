@@ -93,3 +93,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["serialize-and-deserialize-binary-tree", "validate-binary-search-tree", "same-tree"]
+
+
+WALK = {'call': 'to_level_list(construct_tree([3, 9, 20], [9, 3, 20]))',
+ 'watch': ['lo', 'hi', 'val', 'mid', 'node'],
+ 'notes': {'where = {v: i for i, v in enumerate(inorder)}': "Where each value sits in inorder, so we can find a root's "
+                                                            'position instantly.',
+           'roots = iter(preorder)': 'Preorder lists each root before its children, so we just take them one by one.',
+           'if lo >= hi:': 'An empty slice of inorder means no node here.',
+           'val = next(roots)': 'The next unused preorder value is the root of this slice.',
+           'mid = where[val]': 'In inorder, everything left of mid is the left subtree.',
+           'node.left = build(lo, mid)': 'Build the left side first, because preorder visits it first.',
+           'node.right = build(mid + 1, hi)': 'What is right of mid is the right subtree.'}}
+
+VIDEO = 'ihj4IQGZ2zc'

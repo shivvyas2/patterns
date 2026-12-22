@@ -76,3 +76,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["validate-binary-search-tree", "kth-smallest-element-in-a-bst", "same-tree"]
+
+
+WALK = {'call': 'lowest_common_ancestor(build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5]), 3, 5)',
+ 'watch': ['node', 'p', 'q'],
+ 'notes': {'node = root': 'Start at the top and walk down.',
+           'if p < node.val and q < node.val:': 'Both targets are smaller, so the answer is in the left subtree.',
+           'node = node.left': 'Step left.',
+           'elif p > node.val and q > node.val:': 'Both are larger, so go right.',
+           'return node.val': 'They are on different sides (or one is this node), so this is where their paths split: '
+                              'the lowest common ancestor.'}}
+
+VIDEO = 'gs2LMfuOR9k'

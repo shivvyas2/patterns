@@ -66,3 +66,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["two-sum-ii", "container-with-most-water", "valid-anagram"]
+
+WALK = {'call': 'is_palindrome("Ab,bA")',
+ 'watch': ['s', 'left', 'right'],
+ 'pointers': {'left': 's', 'right': 's'},
+ 'notes': {'left, right = 0, len(s) - 1': 'One pointer at each end.',
+           'while left < right': 'Stop when the pointers meet: everything matched.',
+           'if not s[left].isalnum()': 'Skip commas and spaces on the left.',
+           'elif not s[right].isalnum()': 'Skip them on the right too.',
+           'if s[left].lower() != s[right].lower()': 'Compare ignoring case; one mismatch ends it.',
+           'return True': 'Every pair matched, so it reads the same both ways.'}}
+
+VIDEO = 'jJXJ16kPFWg'

@@ -61,3 +61,25 @@ FLASHCARDS = [
 ]
 
 RELATED = ["combination-sum-iv", "climbing-stairs", "partition-equal-subset-sum"]
+
+WALK = {
+    "call": "coin_change([1, 2, 5], 7)",
+    "watch": [
+        "fewest",
+        "a",
+        "c"
+    ],
+    "pointers": {
+        "a": "fewest"
+    },
+    "notes": {
+        "INF = amount + 1": "A stand-in for impossible: more coins than any real answer could need.",
+        "fewest = [0] + [INF] * amount": "fewest[a] is the fewest coins to make a. Zero coins make 0.",
+        "for a in range(1, amount + 1)": "Build every amount from small to large.",
+        "if c <= a and fewest[a - c] + 1 < fewest[a]": "Using coin c leaves a - c to make; take it if that beats the current best.",
+        "fewest[a] = fewest[a - c] + 1": "One more coin on top of the best way to make the rest.",
+        "return fewest[amount] if fewest[amount] != INF else -1": "Still INF means no combination works."
+    }
+}
+
+VIDEO = "H9bfqozjoqs"

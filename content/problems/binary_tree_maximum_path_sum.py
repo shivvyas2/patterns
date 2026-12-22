@@ -76,3 +76,16 @@ FLASHCARDS = [
 ]
 
 RELATED = ["diameter-of-binary-tree", "maximum-depth-of-binary-tree", "validate-binary-search-tree"]
+
+
+WALK = {'call': 'max_path_sum(build_tree([-10, 9, 20, None, None, 15, 7]))',
+ 'watch': ['node', 'left', 'right', 'best'],
+ 'notes': {'best = root.val': 'Start with the root; a path needs at least one node.',
+           'if node is None:': 'No node adds nothing.',
+           'left = max(gain(node.left), 0)': "If a side's best path is negative, skip that side.",
+           'best = max(best, node.val + left + right)': 'A path bending at this node can use both sides. Compare it to '
+                                                        'the best so far.',
+           'return node.val + max(left, right)': 'A parent can extend only one side, so pass up the better one.',
+           'return best': 'The best bend seen at any node.'}}
+
+VIDEO = 'Hr5cWUld4vU'

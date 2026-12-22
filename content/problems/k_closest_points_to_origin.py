@@ -73,3 +73,15 @@ FLASHCARDS = [
 ]
 
 RELATED = ["kth-largest-element-in-an-array", "find-median-from-data-stream", "implement-trie"]
+
+
+WALK = {'call': 'k_closest([[3, 3], [5, -1], [-2, 4], [1, 1]], 2)',
+ 'watch': ['points', 'x', 'y', 'dist', 'heap'],
+ 'notes': {'heap = []': 'A max-heap of the k closest. Python only has min-heaps, so distances are stored negated.',
+           'dist = x * x + y * y': 'Squared distance gives the same order, so skip the square root.',
+           'heapq.heappush(heap, (-dist, x, y))': 'Fewer than k points so far: keep it.',
+           'elif -dist > heap[0][0]:': 'heap[0] is the farthest point we keep. This one is closer than it.',
+           'heapq.heapreplace(heap, (-dist, x, y))': 'Swap the farthest out for the new point.',
+           'return [[x, y] for _, x, y in heap]': 'Whatever is left is the k closest.'}}
+
+VIDEO = 'rI2EBUEMfTk'

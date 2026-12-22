@@ -94,3 +94,20 @@ FLASHCARDS = [
 ]
 
 RELATED = ["word-search-ii", "number-of-islands", "subsets"]
+
+VIDEO = "pfiQ_PS1g8E"
+
+WALK = {
+    "call": "exist([[\"A\", \"B\", \"C\"], [\"D\", \"E\", \"F\"]], \"ABE\")",
+    "watch": ["board", "r", "c", "k", "saved"],
+    "pointers": {"r,c": "board"},
+    "notes": {
+        "if board[r][c] != word[k]": "This cell must match the k-th letter of the word, or the path dies here.",
+        "if k == len(word) - 1": "Every letter matched: the word exists.",
+        "board[r][c] = \"#\"": "Mark the cell used on this path so we can't step on it twice.",
+        "for dr, dc in": "Try down, up, right, left.",
+        "dfs(nr, nc, k + 1)": "Go to the neighbour and look for the next letter.",
+        "board[r][c] = saved  # put it back": "Backtrack: restore the letter so other paths can use this cell.",
+        "return any(dfs(r, c, 0)": "The word can start at any cell."
+    },
+}

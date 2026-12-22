@@ -58,3 +58,14 @@ FLASHCARDS = [
 ]
 
 RELATED = ["two-sum", "valid-anagram", "longest-consecutive-sequence"]
+
+WALK = {'call': 'contains_duplicate([4, 1, 7, 1])',
+ 'watch': ['nums', 'n', 'seen'],
+ 'notes': {'seen = set()': 'An empty set: every number we pass gets remembered here.',
+           'for n in nums': 'Look at each number once, left to right.',
+           'if n in seen': 'A set lookup is instant, so no second loop is needed.',
+           'return True': 'We have met this number before, so there is a duplicate.',
+           'seen.add(n)': 'Not seen yet, so remember it for later numbers.',
+           'return False': 'We got through every number without a repeat.'}}
+
+VIDEO = '3OamzN90kPg'

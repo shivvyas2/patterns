@@ -65,3 +65,29 @@ FLASHCARDS = [
 ]
 
 RELATED = ["edit-distance", "longest-increasing-subsequence", "unique-paths"]
+
+WALK = {
+    "call": "longest_common_subsequence(\"abcde\", \"ace\")",
+    "watch": [
+        "prev",
+        "cur",
+        "x",
+        "y",
+        "j"
+    ],
+    "pointers": {
+        "j": "prev"
+    },
+    "notes": {
+        "prev = [0] * (len(b) + 1)": "A row of zeros: an empty piece of a has nothing in common with b.",
+        "for x in a": "One row per letter of a.",
+        "cur = [0]": "An empty piece of b matches nothing.",
+        "for j, y in enumerate(b, start=1)": "Compare x with each letter of b.",
+        "cur.append(prev[j - 1] + 1)": "The letters match, so extend the best answer from before both letters.",
+        "cur.append(max(prev[j], cur[j - 1]))": "No match: drop a letter from a or from b and keep the better result.",
+        "prev = cur": "The finished row becomes the previous row.",
+        "return prev[-1]": "The last cell covers all of a and all of b."
+    }
+}
+
+VIDEO = "Ua0GhsJSlWM"

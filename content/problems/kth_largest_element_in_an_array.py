@@ -68,3 +68,14 @@ FLASHCARDS = [
 ]
 
 RELATED = ["k-closest-points-to-origin", "find-median-from-data-stream", "kth-smallest-element-in-a-bst"]
+
+
+WALK = {'call': 'find_kth_largest([3, 2, 1, 5, 6, 4], 2)',
+ 'watch': ['nums', 'n', 'heap'],
+ 'notes': {'heap = []': 'A min-heap whose size is capped at k.',
+           'heapq.heappush(heap, n)': 'Add the number; the smallest is always at the front.',
+           'if len(heap) > k:': 'Too many: one number must go.',
+           'heapq.heappop(heap)': 'Remove the smallest, so only the k largest stay.',
+           'return heap[0]': 'The smallest of the k largest is the kth largest.'}}
+
+VIDEO = 'XEmy13g1Qxc'

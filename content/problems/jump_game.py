@@ -61,3 +61,27 @@ FLASHCARDS = [
 ]
 
 RELATED = ["maximum-subarray", "climbing-stairs", "house-robber"]
+
+WALK = {
+    "call": "can_jump([3, 2, 1, 0, 4])",
+    "watch": [
+        "nums",
+        "i",
+        "step",
+        "reach"
+    ],
+    "pointers": {
+        "i": "nums",
+        "reach": "nums"
+    },
+    "notes": {
+        "reach = 0": "The farthest index we know we can get to.",
+        "for i, step in enumerate(nums)": "Visit each index in order.",
+        "if i > reach": "We can't even land on this index, so everything past it is out of range.",
+        "return False": "Stuck behind a gap.",
+        "reach = max(reach, i + step)": "Jumping from i can carry us as far as i + step.",
+        "return True": "We never got stuck, so the end is reachable."
+    }
+}
+
+VIDEO = "Yan0cv2cLy8"

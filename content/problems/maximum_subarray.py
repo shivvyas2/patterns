@@ -58,3 +58,22 @@ FLASHCARDS = [
 ]
 
 RELATED = ["maximum-product-subarray", "house-robber", "jump-game"]
+
+WALK = {
+    "call": "max_sub_array([-2, 1, -3, 4, -1, 2, 1, -5, 4])",
+    "watch": [
+        "nums",
+        "x",
+        "best_here",
+        "best"
+    ],
+    "notes": {
+        "best_here = best = nums[0]": "Best run ending at this element, and the best run overall.",
+        "for x in nums[1:]": "The first element is already counted.",
+        "best_here = max(x, best_here + x)": "A run that has gone negative only hurts, so start over at x instead.",
+        "best = max(best, best_here)": "Remember the best run seen at any point.",
+        "return best": "The largest sum of any contiguous run."
+    }
+}
+
+VIDEO = "5WZl3MMT0Eg"

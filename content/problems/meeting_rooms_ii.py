@@ -67,3 +67,18 @@ FLASHCARDS = [
 ]
 
 RELATED = ["meeting-rooms", "merge-intervals", "non-overlapping-intervals"]
+
+VIDEO = "FdzJmTCVyJU"
+
+WALK = {
+    "call": "min_meeting_rooms([[0, 30], [5, 10], [15, 20]])",
+    "watch": ["start", "end", "ends", "rooms"],
+    "notes": {
+        "ends = []": "A min-heap of end times: the root is the room that frees up first.",
+        "for start, end in sorted(intervals)": "Handle meetings in order of start time.",
+        "if ends and ends[0] <= start": "The earliest room is free by the time this meeting starts.",
+        "heapq.heapreplace(ends, end)": "Reuse that room: swap its old end time for the new one.",
+        "heapq.heappush(ends, end)": "Every room is busy, so open another.",
+        "rooms = max(rooms, len(ends))": "The heap size is how many rooms are in use. Keep the peak."
+    },
+}

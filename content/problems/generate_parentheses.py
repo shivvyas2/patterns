@@ -89,3 +89,25 @@ FLASHCARDS = [
 ]
 
 RELATED = ["valid-parentheses", "evaluate-reverse-polish-notation", "daily-temperatures"]
+
+VIDEO = "s9fokUqJ76A"
+
+WALK = {
+    "call": "generate_parenthesis(2)",
+    "watch": [
+        "opens",
+        "closes",
+        "path",
+        "result"
+    ],
+    "notes": {
+        "if len(path) == 2 * n": "The string is complete once it has n pairs.",
+        "result.append(\"\".join(path))": "Save a finished string.",
+        "if opens < n": "We may add an opener while we have fewer than n.",
+        "path.append(\"(\")": "Try an opener.",
+        "build(opens + 1, closes)": "Go deeper with one more open bracket.",
+        "if closes < opens": "A closer is only legal if some opener is still unclosed.",
+        "path.append(\")\")": "Try a closer.",
+        "build(opens, closes + 1)": "Go deeper with one more closed bracket."
+    }
+}

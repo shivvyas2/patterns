@@ -66,3 +66,26 @@ FLASHCARDS = [
 ]
 
 RELATED = ["longest-common-subsequence", "maximum-subarray", "house-robber"]
+
+WALK = {
+    "call": "length_of_lis([10, 9, 2, 5, 3, 7])",
+    "watch": [
+        "tails",
+        "x",
+        "k"
+    ],
+    "pointers": {
+        "k": "tails"
+    },
+    "notes": {
+        "tails = []": "tails[k] is the smallest possible last value of an increasing run of length k + 1.",
+        "for x in nums": "Place each number into tails.",
+        "k = bisect_left(tails, x)": "Binary search for the first tail that is at least x.",
+        "if k == len(tails)": "x is bigger than every tail, so it extends the longest run.",
+        "tails.append(x)": "A new longest length.",
+        "tails[k] = x": "A smaller tail for that length keeps more room to grow later.",
+        "return len(tails)": "Only the length matters, not the contents of tails."
+    }
+}
+
+VIDEO = "cjWnW0hdF1Y"
