@@ -107,3 +107,13 @@
 **Alternatives.** Port Sheetcode to Next.js and Tailwind to share SATistics' components. That would mean one codebase style, but it would rewrite seven working static pages for a look CSS can match. Store the plan in the database and let people edit days: more control, but it needs a re-plan step and conflict rules.
 
 **Tradeoffs.** The time estimates are rough, the same for every problem of a difficulty. The sidebar is stamped into each page by the build from `tools/shell.html` (no framework), so changing it means rebuilding.
+
+## 2026-12-22: Sign-out clears the browser; forgot password
+
+**What changed.** Signing out now saves one last time, then removes your progress, code, goal and test cases from the browser. If that last save fails, sign-out stops and offers "Log out anyway", which clears without saving. There's a "Forgot password?" link on Log in that goes to reset.html: Neon Auth emails a link back to that page with a token, and the page sets the new password with it.
+
+**Why.** Sync merges the browser's progress into the account on sign-in, so that practising before signing up isn't lost. On a shared computer, the same merge would hand the last person's progress to the next person who signs in. Clearing on sign-out closes that. Saving first means clearing only throws away what the account already has.
+
+**Alternatives.** Keep a separate local store per account. That's more complex, and the logged-out practice would still need an owner. Skip the merge entirely on sign-in. Simpler, but anyone who practised before signing up would lose that work.
+
+**Tradeoffs.** Signing out on your own computer also clears it, so the next sign-in pulls everything back from the server. The reset page shows the same message whether or not the email has an account, so it can't be used to find out who's signed up.

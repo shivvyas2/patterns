@@ -34,6 +34,7 @@
       <form class="field-set" id="form" novalidate>
         <label>Email<input class="field" type="email" id="email" autocomplete="email" required></label>
         <label>Password<input class="field" type="password" id="password" autocomplete="current-password" required minlength="8"></label>
+        <a class="small" href="reset.html" style="justify-self:end;margin-top:-6px">Forgot password?</a>
         <p class="form-error" id="err" role="alert"></p>
         <button type="submit" class="btn primary" id="go">Log in <span class="arrow" aria-hidden="true">↗</span></button>
       </form>
@@ -41,13 +42,14 @@
     </div>
   </section>
 </main>
-<script src="site.js?v=ee8e5e7c"></script>
-<script src="sync.js?v=25f9e127" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="site.js?v=eb827de6"></script>
+<script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script>
 (function () {
   const { $ } = window.Site;
   window.Site.look(null);
   if (window.Sync.state().signedIn) location.replace("home.html");
+  if (new URLSearchParams(location.search).get("reset")) $("form").insertAdjacentHTML("afterbegin", '<p class="panel lime" style="padding:10px 14px">Password changed. Log in with the new one.</p>');
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();
     $("err").textContent = "";

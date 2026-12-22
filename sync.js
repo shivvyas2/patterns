@@ -90,17 +90,40 @@
     return syncNow();
   }
 
-  async function signOut() {
+  /* Sign out, and take this person's progress off the browser, so the next person to sign in here doesn't get it
+     merged into their account. Save first: clear only what the account already has. If that last save fails
+     (offline, say), stop and return "unsaved"; calling again with { force: true } signs out and clears anyway. */
+  async function signOut({ force = false } = {}) {
+    clearTimeout(timer);
+    if (state().signedIn) {
+      const saved = await syncNow();
+      if (saved !== "synced" && saved !== "signed-out" && !force) return "unsaved";
+    }
     const c = await auth();
     await c.signOut().catch(() => {});
     localStorage.removeItem(TOKEN_KEY);
+    merging = true; // clearing isn't new progress: don't schedule a sync
+    try { window.Site.clearProgress(); } finally { merging = false; }
     write(STATE_KEY, { signedIn: false });
     tell();
+    return "signed-out";
+  }
+
+  // Forgot password: Neon Auth emails a link back to `back` with ?token=…, which resetPassword spends.
+  async function requestReset(email, back) {
+    const c = await auth();
+    const res = await c.requestPasswordReset({ email, redirectTo: back });
+    if (res && res.error) throw new Error(res.error.message || "Couldn't send the email. Try again.");
+  }
+  async function resetPassword(token, newPassword) {
+    const c = await auth();
+    const res = await c.resetPassword({ token, newPassword });
+    if (res && res.error) throw new Error(res.error.message || "Couldn't change the password.");
   }
 
   window.addEventListener("sheetcode:changed", soon);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && state().signedIn) syncNow(); });
   if (state().signedIn) syncNow();
 
-  window.Sync = { state, syncNow, signIn, signOut, onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); } };
+  window.Sync = { state, syncNow, signIn, signOut, requestReset, resetPassword, onChange: (fn) => { listeners.add(fn); return () => listeners.delete(fn); } };
 })();

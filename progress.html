@@ -108,10 +108,10 @@
 </div>
 
 <script src="problems-data.js?v=649c9281"></script>
-<script src="site.js?v=ee8e5e7c"></script>
-<script src="sync.js?v=25f9e127" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="site.js?v=eb827de6"></script>
+<script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script src="plan.js?v=edc89556"></script>
-<script src="shell.js?v=a8c6b98a"></script>
+<script src="shell.js?v=90bca284"></script>
 <script>
 (function () {
   const { $, el, look, PATTERN_NAME, solved, activity, perDay, streaks, dayKey, exportProgress, importProgress, read } = window.Site;
@@ -218,7 +218,13 @@
   $("sync-in").addEventListener("submit", (e) => { e.preventDefault(); enter("in"); });
   $("sign-up").addEventListener("click", () => enter("up"));
   $("sync-now").addEventListener("click", async () => { $("sync-status").textContent = "Syncing…"; await Sync.syncNow(); });
-  $("sign-out").addEventListener("click", async () => { await Sync.signOut(); drawSync(); });
+  $("sign-out").addEventListener("click", async () => {
+    const force = $("sign-out").dataset.force === "1";
+    const r = await Sync.signOut({ force });
+    if (r === "unsaved") { $("sign-out").dataset.force = "1"; $("sign-out").textContent = "Sign out anyway"; $("sync-status").textContent = "Couldn't save your latest progress. Signing out now clears it from this browser."; return; }
+    delete $("sign-out").dataset.force; $("sign-out").textContent = "Sign out";
+    render(); drawSync();
+  });
   Sync.onChange(drawSync);
   drawSync();
 })();

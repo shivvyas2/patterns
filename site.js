@@ -148,6 +148,12 @@
   const saveProfile = (patch) => { const p = { ...(profile() || {}), ...patch, updated: Date.now() }; write(PROFILE_KEY, p); return p; };
 
   const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY, PROFILE_KEY];
+  // Signing out on a shared browser: forget this person's progress here (it's safe in their account).
+  function clearProgress() {
+    for (const k of [...KEYS, "patterns-cases.v1"]) { try { localStorage.removeItem(k); } catch (_) { /* storage may be off */ } }
+    window.dispatchEvent(new Event("sheetcode:changed"));
+  }
+
   // Everything worth keeping, as one object: the export file and the synced copy have this shape.
   function snapshot() {
     const data = { app: "sheetcode", version: 1, exported: new Date().toISOString() };
@@ -194,5 +200,5 @@
   document.addEventListener("DOMContentLoaded", badge);
 
   window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, walkMine, python,
-    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress, profile, saveProfile };
+    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress, profile, saveProfile, clearProgress };
 })();

@@ -46,7 +46,14 @@
     card.append(link);
 
     const auth = $("auth-link");
-    if (sync.signedIn) { auth.textContent = "Log out"; auth.href = "#"; auth.onclick = async (e) => { e.preventDefault(); await window.Sync.signOut(); location.href = "index.html"; }; }
+    if (sync.signedIn) { auth.textContent = "Log out"; auth.href = "#"; auth.onclick = async (e) => {
+      e.preventDefault();
+      const force = auth.dataset.force === "1";
+      auth.textContent = "Saving…";
+      const r = await window.Sync.signOut({ force });
+      if (r === "unsaved") { auth.dataset.force = "1"; auth.textContent = "Couldn't save. Log out anyway?"; return; }
+      location.href = "index.html";
+    }; }
     else { auth.textContent = "Log in"; auth.href = "login.html"; auth.onclick = null; }
   }
 
