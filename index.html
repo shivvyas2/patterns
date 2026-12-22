@@ -3,168 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheetcode: learn LeetCode by pattern</title>
-<meta name="description" content="100 common LeetCode problems grouped by the pattern that solves them, with the cue to listen for, a solution you can run in your browser, follow-up questions and flashcards. Free.">
+<title>Sheetcode: LeetCode by pattern</title>
+<meta name="description" content="Learn LeetCode by pattern: a course, 100 problems you can run in the browser, and a day-by-day plan to your interview.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=608fe8f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=7e885016">
 </head>
 <body>
-<div class="wrap">
-  <header class="land-head">
+<main class="sheet">
+  <header class="sheet-top">
     <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
-    <nav class="land-nav" aria-label="Pages">
-      <a href="problems.html">Problems</a>
-      <a href="patterns.html">Pattern lab</a>
-      <a href="drills.html">Drills</a>
-      <a href="flashcards.html">Flashcards</a>
-    </nav>
-    <div class="land-actions">
-      <button type="button" class="btn" id="look">Switch to dark</button>
-      <a class="text-link" id="login-link" href="login.html">Log in</a>
-      <a class="btn ink" id="start-link" href="signup.html">Start free <span class="arrow" aria-hidden="true">↗</span></a>
-    </div>
+    <div><span class="lab">Subject</span><span class="val">LeetCode, by pattern</span></div>
+    <div><span class="lab">Made by</span><span class="val"><a href="about.html">Shiv Vyas</a></span></div>
   </header>
-  <section class="hero-land">
+  <section class="sheet-row" aria-label="What it is">
+    <div><span class="lab">Course</span><span class="val">Basics, then 18 patterns</span></div>
+    <div><span class="lab">Practice</span><span class="val">100 problems</span></div>
+    <div><span class="lab">Method</span><span class="val">Watch . Solve . Trace</span></div>
+  </section>
+  <section class="sheet-main">
     <div>
-      <h1>Learn LeetCode by pattern.<span class="serif">Walk into the interview ready.</span></h1>
-      <p class="lede">100 common interview problems, grouped by the pattern that solves them. Run your code in the browser against LeetCode-style tests, watch it step through in 3D, and follow a day-by-day plan up to your interview date.</p>
-      <div class="row">
-        <a class="btn lime" href="signup.html">Make my plan <span class="arrow" aria-hidden="true">↗</span></a>
-        <a class="btn" href="problems.html">Browse the 100 problems</a>
-      </div>
-      <p class="small" id="counts"></p>
+      <span class="lab">Today</span>
+      <svg class="trace" viewBox="0 0 320 300" role="img" aria-label="Two Sum, traced: walking 3, 5, 2, 7 with target 9, remembering each number's position, until 7 finds the 2 it needs.">
+  <style>
+    .trace .ptr-g { animation: walk 8s steps(1) infinite; }
+    @keyframes walk { 0% { transform: translateX(0) } 25% { transform: translateX(70px) } 50% { transform: translateX(140px) } 75% { transform: translateX(210px) } }
+    .trace .need, .trace .map text, .trace .found, .trace .done { opacity: 0; animation: 8s steps(1) infinite; }
+    .trace .n0 { animation-name: n0 } .trace .n1 { animation-name: n1 } .trace .n2 { animation-name: n2 } .trace .n3 { animation-name: n3 }
+    @keyframes n0 { 0% { opacity: 1 } 25% { opacity: 0 } }
+    @keyframes n1 { 0% { opacity: 0 } 25% { opacity: 1 } 50% { opacity: 0 } }
+    @keyframes n2 { 0% { opacity: 0 } 50% { opacity: 1 } 75% { opacity: 0 } }
+    @keyframes n3 { 0% { opacity: 0 } 75% { opacity: 1 } }
+    .trace .m0 { animation-name: m0 } .trace .m1 { animation-name: m1 } .trace .m2 { animation-name: m2 }
+    @keyframes m0 { 0% { opacity: 0 } 12% { opacity: 1 } }
+    @keyframes m1 { 0% { opacity: 0 } 37% { opacity: 1 } }
+    @keyframes m2 { 0% { opacity: 0 } 62% { opacity: 1 } }
+    .trace .found, .trace .done { animation-name: fd }
+    @keyframes fd { 0% { opacity: 0 } 82% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .trace .need, .trace .map text, .trace .found, .trace .done { opacity: 1; animation: none } .trace .need:not(.n3) { opacity: 0 } .trace .ptr-g { transform: translateX(210px); animation: none } }
+  </style>
+  <text class="hand" x="20" y="24">target 9</text>
+  <rect class="found" x="160" y="40" width="62" height="62"/><rect class="found" x="230" y="40" width="62" height="62"/>
+  <rect class="cellbox" x="20" y="40" width="62" height="62"/><text class="num" x="51" y="81" text-anchor="middle">3</text><text class="idx" x="51" y="124" text-anchor="middle">0</text><rect class="cellbox" x="90" y="40" width="62" height="62"/><text class="num" x="121" y="81" text-anchor="middle">5</text><text class="idx" x="121" y="124" text-anchor="middle">1</text><rect class="cellbox" x="160" y="40" width="62" height="62"/><text class="num" x="191" y="81" text-anchor="middle">2</text><text class="idx" x="191" y="124" text-anchor="middle">2</text><rect class="cellbox" x="230" y="40" width="62" height="62"/><text class="num" x="261" y="81" text-anchor="middle">7</text><text class="idx" x="261" y="124" text-anchor="middle">3</text>
+  <g class="ptr-g"><path class="ptr" d="M51 134 l-10 14 h20 z"/></g>
+  <text class="hand need n0" x="20" y="176">need 6?</text><text class="hand need n1" x="20" y="176">need 4?</text><text class="hand need n2" x="20" y="176">need 7?</text><text class="hand need n3" x="20" y="176">need 2?</text>
+  <text class="hand done" x="150" y="176">found: [2, 3]</text>
+  <path d="M20 206 H300" stroke="var(--accent)" stroke-width="2"/>
+  <text class="idx" x="20" y="226">seen</text>
+  <g class="map"><text class="m0" x="40" y="258">3 → 0</text><text class="m1" x="120" y="258">5 → 1</text><text class="m2" x="200" y="258">2 → 2</text></g>
+</svg>
     </div>
-    <div class="hero-card" aria-hidden="true">
-      <h3>Today's plan</h3>
-      <span class="muted-on">23 days until your interview · Blind 75</span>
-      <ol>
-        <li class="done">Two Sum <span class="tag">Easy</span></li>
-        <li>Group Anagrams <span class="tag">Medium</span></li>
-        <li>Top K Frequent Elements <span class="tag">Medium</span></li>
-      </ol>
-      <div class="meter"><span style="width:34%"></span></div>
-      <span class="muted-on">26 of 75 solved</span>
+    <div>
+      <div class="stat" aria-label="100 problems"><span>100</span><span class="unit">problems</span><small></small></div>
+      <h1 class="shout">Spot it.<br>Solve it.</h1>
     </div>
   </section>
-  <section class="steps-land" aria-label="How it works">
-    <div class="panel"><span class="num">1</span><h3>Set your goal</h3><p>Your interview date, a list (Blind 75, NeetCode 150 or all 100) and how long you can practise a day.</p></div>
-    <div class="panel"><span class="num">2</span><h3>Follow the plan</h3><p>Each day gets the next problems in pattern order, easiest first, with a review day every week. Miss a day and it re-plans.</p></div>
-    <div class="panel"><span class="num">3</span><h3>Solve like it's real</h3><p>LeetCode's own function setup, Run and Submit, and a 3D walk through your own code when it goes wrong.</p></div>
-  </section>
-
-  <section class="stack" id="map" aria-labelledby="h-map">
-    <div class="section-head">
-      <div>
-        <h2 id="h-map">Every pattern on <em>one screen</em></h2>
-        <p class="lede">Read the cue, say the pattern. If a cue doesn't ring a bell, open its lesson and watch the code run.</p>
-      </div>
-      <a class="btn primary" href="patterns.html#quiz">Quiz me on these</a>
+  <footer class="sheet-foot">
+    <div><span class="lab">Free</span><a class="tiny" href="try.html" data-out>Try two problems first</a></div>
+    <div class="steps-line" aria-hidden="true">Watch<i></i>Solve<i></i>Trace<i></i></div>
+    <div>
+      <a class="tiny" href="login.html" data-out>Log in</a>
+      <a class="pill-link fill" href="signup.html" data-in="Open Sheetcode">Sign up</a>
     </div>
-    <ul class="concepts" id="concepts"></ul>
-  </section>
-
-  <div class="cols">
-    <section class="panel lime" aria-labelledby="h-rules">
-      <h3 id="h-rules">How to practise</h3>
-      <ol>
-        <li>Time yourself and talk out loud the whole time, as you would in the interview.</li>
-        <li>No code until you have asked three questions and said the simple approach with its cost.</li>
-        <li>Before you run anything, trace one example by hand.</li>
-        <li>No solution, no hint and no AI until the timer ends.</li>
-        <li>When you get one wrong, add its flashcards and come back in a day.</li>
-      </ol>
-    </section>
-    <section class="panel" aria-labelledby="h-shape">
-      <h3 id="h-shape">A 45-minute coding interview</h3>
-      <div class="shape" aria-label="Minutes for each part of a coding interview">
-        <span style="flex-grow:5"><b>5</b>Clarify</span>
-        <span style="flex-grow:7"><b>7</b>Approach</span>
-        <span style="flex-grow:18"><b>18</b>Code</span>
-        <span style="flex-grow:8"><b>8</b>Trace by hand</span>
-        <span style="flex-grow:7"><b>7</b>Cost and tests</span>
-      </div>
-      <p class="small">Many interviews have no compiler, so tracing by hand is your only test run. Protect those minutes.</p>
-    </section>
-  </div>
-
-  <section class="cta-band">
-    <h2>Your interview, <span class="serif">planned day by day.</span></h2>
-    <a class="btn lime" href="signup.html">Start free <span class="arrow" aria-hidden="true">↗</span></a>
-  </section>
-  <footer class="family">
-    <a class="sister" href="https://www.satistic.tech"><svg class="bubble" viewBox="0 0 22 22" aria-hidden="true"><circle class="on" cx="11" cy="5" r="3.4"/><circle cx="5" cy="11" r="3.4"/><circle cx="17" cy="11" r="3.4"/><circle cx="11" cy="17" r="3.4"/></svg>SATistics <small>SAT practice, a sister site</small></a>
-    <p class="small">Made by <a href="https://www.shivvyas.com">Shiv Vyas</a> · <a href="https://www.linkedin.com/in/shivvyas/">LinkedIn</a> · <a href="https://github.com/shivvyas2/patterns">Source on GitHub</a><br>Problem statements belong to LeetCode, and every problem links there. The explanations, solutions and checks here are original.</p>
   </footer>
-</div>
-
-<script src="patterns-data.js?v=39dfa18e"></script>
-<script src="problems-data.js?v=649c9281"></script>
-<script>
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-
-  function counts() {
-    const P = window.PROBLEMS;
-    if (!P) return;
-    const by = (d) => P.problems.filter((p) => p.difficulty === d).length;
-    const blind = P.problems.filter((p) => p.lists.includes("b75")).length;
-    $("counts").textContent = `${P.problems.length} problems: ${by("Easy")} easy, ${by("Medium")} medium, ${by("Hard")} hard. Includes all ${blind} of the Blind 75, across ${P.patterns.length} patterns.`;
-  }
-
-  function patternMap() {
-    const lab = window.PATTERN_LAB;
-    if (!lab || !lab.quiz) { $("map").hidden = true; return; }
-    const q = lab.quiz, titles = {};
-    let learnedSet = new Set();
-    try { learnedSet = new Set(JSON.parse(localStorage.getItem("round1-learned") || "[]")); } catch (_) { /* storage may be off */ }
-    for (const p of lab.patterns) titles[p.id] = p.title;
-    const withLesson = Object.keys(q.names).filter((k) => q.lessons[k]);
-    const without = Object.keys(q.names).filter((k) => !q.lessons[k]);
-    for (const k of withLesson.concat(without)) {
-      const li = el("li"), card = el("div", "concept");
-      card.appendChild(el("h3", "", q.names[k]));
-      card.appendChild(el("p", "cue", q.tells[k]));
-      const sample = q.cards.find((c) => c.answer === k);
-      if (sample) card.appendChild(el("p", "", "Sounds like: “" + sample.prompt + "”"));
-      const foot = el("div", "foot");
-      if (q.lessons[k] && learnedSet.has(q.lessons[k])) foot.appendChild(el("span", "", "Learned"));
-      if (q.lessons[k]) { const a = el("a", "", "Open the lesson"); a.href = "patterns.html#" + q.lessons[k]; a.setAttribute("aria-label", "Open the lesson: " + q.names[k]); foot.appendChild(a); }
-      else foot.appendChild(el("span", "", "Quiz only, no lesson yet"));
-      card.appendChild(foot); li.appendChild(card); $("concepts").appendChild(li);
-    }
-  }
-
-  // ---------- look ----------
-  let look = "light";
-  try { look = localStorage.getItem("round1-look") === "dark" ? "dark" : "light"; } catch (_) { /* storage may be off */ }
-  function applyLook() {
-    document.documentElement.setAttribute("data-look", look);
-    $("look").textContent = look === "dark" ? "Switch to light" : "Switch to dark";
-  }
-  $("look").addEventListener("click", () => {
-    look = look === "dark" ? "light" : "dark";
-    try { localStorage.setItem("round1-look", look); } catch (_) { /* storage may be off */ }
-    applyLook();
-  });
-
-  applyLook();
-  counts();
-  patternMap();
-})();
-</script>
+</main>
 <script src="site.js?v=eb827de6"></script>
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script>
 (function () {
-  // Signed in, or practising with a goal already: the header goes straight to Home.
-  const known = (window.Sync && window.Sync.state().signedIn) || (window.Site && window.Site.profile());
-  if (!known) return;
-  document.getElementById("login-link").hidden = true;
-  const start = document.getElementById("start-link");
-  start.href = "home.html";
-  start.firstChild.textContent = "Open Sheetcode ";
+  window.Site.look(null);
+  // Signed in already: the buttons go straight in.
+  if (!(window.Sync && window.Sync.state().signedIn)) return;
+  document.querySelectorAll("[data-in]").forEach((a) => { a.href = "home.html"; a.textContent = a.dataset.in; });
+  document.querySelectorAll("[data-out]").forEach((a) => { a.hidden = true; });
 })();
 </script>
 </body>

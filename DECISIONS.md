@@ -117,3 +117,15 @@
 **Alternatives.** Keep a separate local store per account. That's more complex, and the logged-out practice would still need an owner. Skip the merge entirely on sign-in. Simpler, but anyone who practised before signing up would lose that work.
 
 **Tradeoffs.** Signing out on your own computer also clears it, so the next sign-in pulls everything back from the server. The reset page shows the same message whether or not the email has an account, so it can't be used to find out who's signed up.
+
+## 2026-12-22: Poster-grid front door, About page, sign up to practise
+
+**What changed.** The landing page is now one screen in a poster grid: blue rules, coral labels, a huge condensed headline, and a looping line-art trace of Two Sum in place of an illustration. There's an About page in the same grid with a cobalt duotone portrait, and try.html offers two free problems (Two Sum, Number of Islands). Every other page needs an account: gate.js sits in the `<head>` and sends signed-out visitors to sign-up, keeping where they were headed in `?next=`. Sign-up no longer offers "continue without an account".
+
+**Why.** A landing page full of text explains the site but doesn't get people in. Two real problems show the value, and an account means progress and plans follow you between devices.
+
+**How the portrait was made.** macOS Vision's subject mask (VNGenerateForegroundInstanceMaskRequest) cut out the photo. It was converted to grayscale, contrast boosted, and mapped onto dark-cobalt → cobalt → paper. 45 KB as WebP.
+
+**Alternatives.** Gate on the server. It's a static site, so all problem data ships to the browser anyway, and real protection would mean serving content through an API. That's not worth it for a free learning site. The gate is a nudge, and the server still checks the token on everything it stores.
+
+**Tradeoffs.** Anyone who practised logged out before now has to sign up to see that progress. Signing up merges it in, so nothing is lost. `?next=` only accepts a bare page name, so a crafted link can't send people to another site after sign-in (an open redirect).

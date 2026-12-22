@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=608fe8f3">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=7e885016">
 </head>
 <body>
 <main class="auth">
@@ -38,7 +38,7 @@
         <p class="form-error" id="err" role="alert"></p>
         <button type="submit" class="btn primary" id="go">Log in <span class="arrow" aria-hidden="true">↗</span></button>
       </form>
-      <p>New here? <a href="signup.html">Create an account</a>, or <a href="home.html">keep practising without one</a>.</p>
+      <p>New here? <a href="signup.html">Create an account</a>. It's free.</p>
     </div>
   </section>
 </main>
@@ -58,7 +58,8 @@
     try {
       const r = await window.Sync.signIn("in", $("email").value.trim(), $("password").value);
       if (r === "error") throw new Error(window.Sync.state().error || "Signed in, but the first sync failed. Try Sync now on your profile.");
-      location.href = "home.html";
+      const n = new URLSearchParams(location.search).get("next") || "";
+      location.href = /^[\w.-]+\.html([?#].*)?$/.test(n) ? n : "home.html";
     } catch (err) {
       $("err").textContent = /invalid|incorrect|credential/i.test(err.message) ? "That email and password don't match an account." : err.message;
       $("go").disabled = false; $("go").firstChild.textContent = "Log in ";

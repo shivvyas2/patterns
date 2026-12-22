@@ -7,8 +7,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=608fe8f3">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=7e885016">
 </head>
 <body>
 <main class="auth">
@@ -40,7 +40,7 @@
         <label>Confirm password<input class="field" type="password" id="confirm" autocomplete="new-password" minlength="8" required></label>
         <p class="form-error" id="err1" role="alert"></p>
         <button type="submit" class="btn primary">Next <span class="arrow" aria-hidden="true">↗</span></button>
-        <p class="small">Your account syncs your progress across devices. <a href="#" id="local">Continue without an account</a>: everything stays in this browser.</p>
+        <p class="small">Free. Your account keeps your progress and plan on every device. Want a feel first? <a href="try.html">Try two problems</a>.</p>
         <p class="small">Already have one? <a href="login.html">Log in</a></p>
       </form>
 
@@ -71,7 +71,7 @@
 (function () {
   const { $ } = window.Site;
   window.Site.look(null);
-  let local = false;
+  const next = (() => { const n = new URLSearchParams(location.search).get("next") || ""; return /^[\w.-]+\.html([?#].*)?$/.test(n) ? n : "home.html"; })();
   const names = ["Account", "Profile", "Goal"];
   function step(n) {
     [1, 2, 3].forEach((i) => { $("f" + i).hidden = i !== n; $("s" + i).classList.toggle("on", i <= n); });
@@ -80,24 +80,22 @@
   }
   window.ProfileFields.fill({ colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") }, window.Site.profile());
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.back))));
-  $("local").addEventListener("click", (e) => { e.preventDefault(); local = true; step(2); });
   $("f1").addEventListener("submit", (e) => {
     e.preventDefault(); $("err1").textContent = "";
     if (!$("f1").reportValidity()) return;
     if ($("password").value !== $("confirm").value) { $("err1").textContent = "The two passwords don't match."; return; }
-    local = false; step(2);
+    step(2);
   });
   $("f2").addEventListener("submit", (e) => { e.preventDefault(); if ($("f2").reportValidity()) step(3); });
   $("f3").addEventListener("submit", async (e) => {
     e.preventDefault(); $("err3").textContent = "";
     const goal = window.ProfileFields.read({ colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") });
     window.Site.saveProfile({ name: $("name").value.trim(), ...goal });
-    if (local) { location.href = "home.html"; return; }
     $("finish").disabled = true; $("finish").firstChild.textContent = "Creating your account… ";
     try {
       const r = await window.Sync.signIn("up", $("email").value.trim(), $("password").value, $("name").value.trim());
       if (r === "error") throw new Error(window.Sync.state().error || "Your account was made, but the first sync failed.");
-      location.href = "home.html";
+      location.href = next;
     } catch (err) {
       $("finish").disabled = false; $("finish").firstChild.textContent = "Make my plan ";
       step(1);
