@@ -811,3 +811,32 @@ body.app .top-row { display: none; }
 .avatar-picks input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 5px; }
 .portrait.drawn { aspect-ratio: 1; border: 3px solid var(--edge); line-height: 0; margin: auto 0 0; }
 .portrait.drawn svg { width: 100%; height: auto; }
+
+/* Collapsible sidebar (desktop) */
+.side { position: sticky; }
+.side-min { position: absolute; top: 20px; right: 14px; width: 34px; height: 34px; display: grid; place-items: center; border: 2px solid var(--edge); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.side-min:hover { background: var(--accent-soft); }
+.side-min:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.side-min svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+body.app.side-collapsed { grid-template-columns: 78px minmax(0, 1fr); }
+body.app.side-collapsed > .wrap { max-width: 1360px; }
+.side-collapsed .side { padding: 14px 10px; justify-items: center; }
+.side-collapsed .side .brand { font-size: 0; gap: 0; padding: 2px; }
+.side-collapsed .side-min { position: static; }
+.side-collapsed .side-min svg { transform: scaleX(-1); }
+.side-collapsed .who > span:last-child, .side-collapsed .side-nav a span, .side-collapsed .goal-card, .side-collapsed .side-foot { display: none; }
+.side-collapsed .who { padding: 4px; }
+.side-collapsed .side-nav a { padding: 10px; justify-content: center; }
+@media (max-width: 900px) { .side-min { display: none; } body.app.side-collapsed { grid-template-columns: 1fr; } }
+
+/* Watch and try: video or walkthrough beside a scratch pad */
+.watch-try { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr); gap: 22px; align-items: start; width: 100%; justify-self: stretch; box-sizing: border-box; }
+.watch-try-main { display: grid; gap: 12px; min-width: 0; }
+.study-tabs { display: flex; gap: 8px; }
+.study-tabs[hidden] { display: none; }
+.study-tabs button { font: inherit; font-weight: 700; padding: 8px 16px; border: 2px solid var(--edge); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.study-tabs button[aria-selected="true"] { background: var(--ink); color: var(--mist); box-shadow: 3px 3px 0 var(--accent); }
+.study-tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.scratch { position: sticky; top: 18px; display: grid; gap: 10px; }
+.scratch .code-editor, .scratch textarea { min-height: 320px; }
+@media (max-width: 1100px) { .watch-try { grid-template-columns: 1fr; } .scratch { position: static; } }

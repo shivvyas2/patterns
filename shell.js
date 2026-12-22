@@ -80,6 +80,22 @@
   });
   new MutationObserver(lookLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["data-look"] });
 
+  // Desktop: collapse the sidebar to an icon rail, remembered in this browser.
+  const MIN_KEY = "sheetcode-side-min";
+  const setMin = (on) => {
+    document.body.classList.toggle("side-collapsed", on);
+    $("side-min").setAttribute("aria-pressed", String(on));
+    const label = on ? "Expand the menu" : "Collapse the menu";
+    $("side-min").setAttribute("aria-label", label); $("side-min").title = label;
+    for (const a of document.querySelectorAll(".side-nav a")) a.title = on ? a.textContent.trim() : "";
+  };
+  setMin(localStorage.getItem(MIN_KEY) === "1");
+  $("side-min").addEventListener("click", () => {
+    const on = !document.body.classList.contains("side-collapsed");
+    try { localStorage.setItem(MIN_KEY, on ? "1" : "0"); } catch (_) { /* storage off */ }
+    setMin(on);
+  });
+
   $("side-toggle").addEventListener("click", () => {
     const open = $("side").classList.toggle("open");
     $("side-toggle").setAttribute("aria-expanded", String(open));

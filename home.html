@@ -9,23 +9,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=501387af">
+<link rel="stylesheet" href="theme.css?v=cd6557ab">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
 <aside class="side" id="side" aria-label="Sheetcode">
-  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg><span>Sheetcode</span></a>
+  <button type="button" class="side-min" id="side-min" aria-pressed="false" aria-label="Collapse the menu" title="Collapse the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
   <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
   <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
   <nav class="side-nav" aria-label="Pages">
-    <a href="home.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-    <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Course</a>
-    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
-    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Pattern lab</a>
-    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Drills</a>
-    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
-    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
-    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile and plan</a>
+    <a href="home.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Course</span></a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pattern lab</span></a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Drills</span></a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Flashcards</span></a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile and plan</span></a>
   </nav>
   <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
   <div class="side-foot">
@@ -85,7 +86,7 @@
 <script src="course-data.js?v=59361d5a"></script>
 <script src="plan.js?v=64e50427"></script>
 <script src="avatars.js?v=49db6df9"></script>
-<script src="shell.js?v=fc9c3ed2"></script>
+<script src="shell.js?v=9286ed85"></script>
 <script>
 (function () {
   const { $, el, profile, solved, activity, streaks, dayKey, read } = window.Site;

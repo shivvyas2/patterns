@@ -7,23 +7,24 @@
 <title>Problem · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=501387af">
+<link rel="stylesheet" href="theme.css?v=cd6557ab">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
 <aside class="side" id="side" aria-label="Sheetcode">
-  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg>Sheetcode</a>
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg><span>Sheetcode</span></a>
+  <button type="button" class="side-min" id="side-min" aria-pressed="false" aria-label="Collapse the menu" title="Collapse the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
   <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
   <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
   <nav class="side-nav" aria-label="Pages">
-    <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-    <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg>Course</a>
-    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Problems</a>
-    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Pattern lab</a>
-    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Drills</a>
-    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Flashcards</a>
-    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</a>
-    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile and plan</a>
+    <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Course</span></a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pattern lab</span></a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Drills</span></a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Flashcards</span></a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile and plan</span></a>
   </nav>
   <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
   <div class="side-foot">
@@ -64,12 +65,26 @@
     </section>
   </div>
 
-  <section class="panel" id="watch" aria-labelledby="h-watch" hidden>
-    <div class="section-head"><h2 id="h-watch">Watch it explained</h2><span class="small" id="video-credit"></span></div>
-    <div class="player" id="video"></div>
-  </section>
-
-  <section class="panel walk" id="walk" hidden></section>
+  <!-- Watch and try: the video or the walkthrough on the left, a scratch pad beside it. -->
+  <div class="watch-try" id="study">
+    <div class="watch-try-main">
+      <div class="study-tabs" role="tablist" aria-label="Learn it" id="study-tabs" hidden>
+        <button type="button" role="tab" id="tab-watch" aria-selected="true" aria-controls="watch">Video</button>
+        <button type="button" role="tab" id="tab-walk" aria-selected="false" aria-controls="walk">Walkthrough</button>
+      </div>
+      <section class="panel" id="watch" aria-labelledby="h-watch" hidden>
+        <div class="section-head"><h2 id="h-watch">Watch it explained</h2><span class="small" id="video-credit"></span></div>
+        <div class="player" id="video"></div>
+      </section>
+      <section class="panel walk" id="walk" hidden></section>
+    </div>
+    <section class="panel scratch" aria-labelledby="h-scratch">
+      <div class="section-head"><h2 id="h-scratch">Scratch pad</h2>
+        <span class="row"><button type="button" class="btn" id="scratch-copy">Copy</button><button type="button" class="btn" id="scratch-clear">Clear</button></span></div>
+      <p class="small">Try ideas while you watch. Nothing here is run or checked; it's kept in this browser for this problem.</p>
+      <textarea id="scratch" spellcheck="false" aria-label="Scratch pad" rows="14"></textarea>
+    </section>
+  </div>
 
   <section class="panel solve" aria-labelledby="h-solve">
     <div class="section-head">
@@ -137,7 +152,7 @@
 <script src="course-data.js?v=59361d5a"></script>
 <script src="plan.js?v=64e50427"></script>
 <script src="avatars.js?v=49db6df9"></script>
-<script src="shell.js?v=fc9c3ed2"></script>
+<script src="shell.js?v=9286ed85"></script>
 <script src="player.js?v=eae2ccaf"></script>
 <script src="js-runner.js?v=b9b51f6d"></script>
 <script src="java-runner.js?v=294c0753"></script>
@@ -200,12 +215,40 @@
     $("related").appendChild(li);
   }
 
+  // Video and walkthrough share the left column. With both, tabs pick one; the walkthrough is built the first
+  // time it's shown, so its 3D view measures a visible box.
+  let walkMounted = false;
+  function showStudy(which) {
+    $("watch").hidden = which !== "watch";
+    $("walk").hidden = which !== "walk";
+    $("tab-watch").setAttribute("aria-selected", String(which === "watch"));
+    $("tab-walk").setAttribute("aria-selected", String(which === "walk"));
+    if (which === "walk" && !walkMounted) { walkMounted = true; mountWalk($("walk"), p.slug); }
+  }
   if (p.video) {
-    $("watch").hidden = false;
     mountPlayer($("video"), { id: p.video, title: `${p.title} explained` });
     $("video-credit").textContent = "Video on YouTube by its creator";
   }
-  if (p.walk) mountWalk($("walk"), p.slug);
+  if (p.video && p.walk) {
+    $("study-tabs").hidden = false;
+    $("tab-watch").addEventListener("click", () => showStudy("watch"));
+    $("tab-walk").addEventListener("click", () => showStudy("walk"));
+  }
+  if (p.video) showStudy("watch"); else if (p.walk) showStudy("walk");
+
+  // Scratch pad: per problem, coloured like the main editor and in the same language.
+  const SCRATCH_KEY = "patterns-scratch.v1";
+  const scratchAll = read(SCRATCH_KEY, {});
+  const scratch = $("scratch");
+  scratch.value = scratchAll[p.slug] || "";
+  if (window.CodeEditor) CodeEditor.upgrade(scratch);
+  scratch.addEventListener("input", () => { scratchAll[p.slug] = scratch.value; if (!scratch.value) delete scratchAll[p.slug]; write(SCRATCH_KEY, scratchAll); });
+  $("scratch-clear").addEventListener("click", () => { scratch.value = ""; delete scratchAll[p.slug]; write(SCRATCH_KEY, scratchAll); });
+  $("scratch-copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(scratch.value); $("scratch-copy").textContent = "Copied"; }
+    catch (_) { $("scratch-copy").textContent = "Couldn't copy"; }
+    setTimeout(() => { $("scratch-copy").textContent = "Copy"; }, 1500);
+  });
 
   // Your code is kept in this browser per problem. LeetCode-style code has its own store.
   const lcSetup = p.leetcode;
@@ -226,7 +269,7 @@
   function applyLang() {
     $("lang").value = lang;
     editor.value = saved[codeKey()] || (lang === "python" && lcSetup && read("patterns-code.v1", {})[p.slug]) || starterFor();
-    if (window.CodeEditor && CodeEditor.setLanguage) CodeEditor.setLanguage(editor, lang);
+    if (window.CodeEditor && CodeEditor.setLanguage) { CodeEditor.setLanguage(editor, lang); CodeEditor.setLanguage($("scratch"), lang); }
     $("walk-mine").hidden = lang !== "python" || !lcSetup;
     $("show").textContent = lang === "python" ? "Show the solution" : "Show the Python solution";
     $("show").dataset.shown = "0"; $("other-solution").hidden = true;

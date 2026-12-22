@@ -173,3 +173,11 @@
 **Why code, not image files.** Nine avatars plus the portrait are about 9 KB of JavaScript, sharp at any size, and new ones are a few lines of recipe. Generated pictures would have needed my photo sent to an outside service, and would be harder to keep in one style.
 
 **Tradeoffs.** Drawing by hand in path coordinates is slow to tune (the hair took three tries), and likeness is limited to big features: hair shape, brows, moustache, hoodie.
+
+## 2026-12-22: Watch and try, and a sidebar that folds away
+
+**What changed.** On a problem page, the video and the walkthrough share the left column (Video | Walkthrough tabs), with a scratch pad beside them, so you can try ideas while the explanation plays. The pad has the same colours and indentation as the main editor, follows the language picker, and is kept per problem in this browser (`patterns-scratch.v1`, not synced: it's rough notes). On narrow screens the two stack. The sidebar can fold into an icon rail, which the browser remembers, and that gives the split more room.
+
+**Why a separate pad and not the main editor beside the video.** The main editor sits with Run, Submit and the test-case console, which would be cramped in half a screen. A pad with nothing to run keeps "trying an idea" apart from "submitting an answer"; Copy carries code down when it's ready.
+
+**A detail.** The walkthrough is now built the first time its tab opens, because its 3D view measures its box, and a hidden box measures zero.
