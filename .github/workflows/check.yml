@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"  # traces differ slightly between Python versions; build locally with 3.11 too
       - name: Every solution passes its checks, and the data file is current
         run: |
           python tools/build_problems.py

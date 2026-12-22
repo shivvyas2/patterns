@@ -29,6 +29,8 @@ python3 tools/build_problems.py two-sum   # check one
 python3 tools/build_problems.py           # check all 100 and rebuild problems-data.js
 ```
 
+Use Python 3.11: the walkthroughs are recorded by tracing each solution, and newer versions report a few lines differently, which CI would flag as an out-of-date build.
+
 The build runs every solution against its checks with the same harness the browser uses, and refuses to write the data file if anything fails. CI runs the same build on every push.
 
 ## License
