@@ -119,3 +119,22 @@ FLASHCARDS = [
 ]
 
 RELATED = ["min-stack", "implement-trie", "find-median-from-data-stream"]
+
+VIDEO = "7ABFKPK2hD4"
+
+WALK = {
+    "call": "c = LRUCache(2)\nc.put(1, 1)\nc.put(2, 2)\nc.get(1)\nc.put(3, 3)\nc.get(2)",
+    "view": "def newest_first(cache):\n    out, node = [], cache.head.next\n    while node is not cache.tail:\n        out.append(node.key)\n        node = node.next\n    return out\n",
+    "watch": ["key", "recent = newest_first(self)", "stored = sorted(self.nodes)"],
+    "notes": {
+        "self.nodes = {}": "Key to list node: finds any entry in O(1).",
+        "self.head, self.tail = _Node(), _Node()": "Two dummy nodes, so adding and removing never needs a special case.",
+        "node.prev.next, node.next.prev": "Unlink: the neighbours point at each other.",
+        "node.prev, node.next = self.head, self.head.next": "Insert right after head: this is now the newest.",
+        "return -1": "Not in the cache.",
+        "return node.val": "A read counts as a use, so the node moved to the front first.",
+        "if len(self.nodes) > self.capacity": "Over capacity: something has to go.",
+        "oldest = self.tail.prev": "The node just before tail is the least recently used.",
+        "del self.nodes[oldest.key]": "Remove it from the dictionary too; that's why nodes store their key.",
+    },
+}

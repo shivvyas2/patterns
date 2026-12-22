@@ -70,3 +70,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["reorder-list", "merge-two-sorted-lists", "linked-list-cycle"]
+
+VIDEO = "G0_I-ZF0S38"
+
+WALK = {
+    "call": "to_list(reverse_list(build_list([1, 2, 3, 4])))",
+    "watch": ["prev", "curr", "nxt"],
+    "notes": {
+        "prev = None": "The reversed part starts empty.",
+        "nxt = curr.next": "Save the rest of the list before cutting the link.",
+        "curr.next = prev": "Point this node backwards, onto the reversed part.",
+        "prev, curr = curr, nxt": "Step forward: the reversed part grew by one node.",
+        "return prev": "When curr runs off the end, prev is the new head.",
+    },
+}

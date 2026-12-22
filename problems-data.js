@@ -155,7 +155,9 @@ window.PROBLEMS = {
     "two-sum",
     "valid-anagram",
     "longest-consecutive-sequence"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "valid-anagram",
@@ -230,7 +232,9 @@ window.PROBLEMS = {
     "group-anagrams",
     "permutation-in-string",
     "contains-duplicate"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "two-sum",
@@ -304,7 +308,9 @@ window.PROBLEMS = {
     "two-sum-ii",
     "3sum",
     "contains-duplicate"
-   ]
+   ],
+   "video": "KLlXCFG5TnA",
+   "walk": true
   },
   {
    "slug": "group-anagrams",
@@ -385,7 +391,9 @@ window.PROBLEMS = {
     "valid-anagram",
     "top-k-frequent-elements",
     "contains-duplicate"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "top-k-frequent-elements",
@@ -466,7 +474,9 @@ window.PROBLEMS = {
     "group-anagrams",
     "contains-duplicate",
     "sliding-window-maximum"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "encode-and-decode-strings",
@@ -542,7 +552,9 @@ window.PROBLEMS = {
     "group-anagrams",
     "valid-anagram",
     "valid-palindrome"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "product-of-array-except-self",
@@ -617,7 +629,9 @@ window.PROBLEMS = {
     "trapping-rain-water",
     "best-time-to-buy-and-sell-stock",
     "two-sum"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "longest-consecutive-sequence",
@@ -692,7 +706,9 @@ window.PROBLEMS = {
     "contains-duplicate",
     "two-sum",
     "top-k-frequent-elements"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "valid-palindrome",
@@ -767,7 +783,9 @@ window.PROBLEMS = {
     "two-sum-ii",
     "container-with-most-water",
     "valid-anagram"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "two-sum-ii",
@@ -841,7 +859,9 @@ window.PROBLEMS = {
     "two-sum",
     "3sum",
     "container-with-most-water"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "3sum",
@@ -916,7 +936,9 @@ window.PROBLEMS = {
     "two-sum-ii",
     "two-sum",
     "container-with-most-water"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "container-with-most-water",
@@ -991,7 +1013,9 @@ window.PROBLEMS = {
     "trapping-rain-water",
     "two-sum-ii",
     "3sum"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "trapping-rain-water",
@@ -1065,7 +1089,9 @@ window.PROBLEMS = {
     "container-with-most-water",
     "product-of-array-except-self",
     "two-sum-ii"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "best-time-to-buy-and-sell-stock",
@@ -1140,7 +1166,9 @@ window.PROBLEMS = {
     "longest-substring-without-repeating-characters",
     "container-with-most-water",
     "trapping-rain-water"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "longest-substring-without-repeating-characters",
@@ -1215,7 +1243,9 @@ window.PROBLEMS = {
     "longest-repeating-character-replacement",
     "minimum-window-substring",
     "permutation-in-string"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "longest-repeating-character-replacement",
@@ -1290,7 +1320,9 @@ window.PROBLEMS = {
     "longest-substring-without-repeating-characters",
     "permutation-in-string",
     "minimum-window-substring"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "permutation-in-string",
@@ -1364,7 +1396,9 @@ window.PROBLEMS = {
     "valid-anagram",
     "minimum-window-substring",
     "longest-repeating-character-replacement"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "minimum-window-substring",
@@ -1440,7 +1474,9 @@ window.PROBLEMS = {
     "permutation-in-string",
     "longest-substring-without-repeating-characters",
     "sliding-window-maximum"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "sliding-window-maximum",
@@ -1514,7 +1550,9 @@ window.PROBLEMS = {
     "minimum-window-substring",
     "top-k-frequent-elements",
     "best-time-to-buy-and-sell-stock"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "valid-parentheses",
@@ -1593,7 +1631,9 @@ window.PROBLEMS = {
     "min-stack",
     "generate-parentheses",
     "daily-temperatures"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "min-stack",
@@ -1667,7 +1707,9 @@ window.PROBLEMS = {
     "valid-parentheses",
     "daily-temperatures",
     "evaluate-reverse-polish-notation"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "evaluate-reverse-polish-notation",
@@ -1745,7 +1787,9 @@ window.PROBLEMS = {
     "valid-parentheses",
     "min-stack",
     "daily-temperatures"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "generate-parentheses",
@@ -1823,7 +1867,9 @@ window.PROBLEMS = {
     "valid-parentheses",
     "evaluate-reverse-polish-notation",
     "daily-temperatures"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "daily-temperatures",
@@ -1901,7 +1947,9 @@ window.PROBLEMS = {
     "largest-rectangle-in-histogram",
     "min-stack",
     "valid-parentheses"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "largest-rectangle-in-histogram",
@@ -1979,7 +2027,9 @@ window.PROBLEMS = {
     "daily-temperatures",
     "min-stack",
     "valid-parentheses"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "binary-search",
@@ -2057,7 +2107,9 @@ window.PROBLEMS = {
     "search-a-2d-matrix",
     "find-minimum-in-rotated-sorted-array",
     "koko-eating-bananas"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "search-a-2d-matrix",
@@ -2131,7 +2183,9 @@ window.PROBLEMS = {
     "binary-search",
     "find-minimum-in-rotated-sorted-array",
     "koko-eating-bananas"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "koko-eating-bananas",
@@ -2209,7 +2263,9 @@ window.PROBLEMS = {
     "binary-search",
     "search-a-2d-matrix",
     "median-of-two-sorted-arrays"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "find-minimum-in-rotated-sorted-array",
@@ -2288,7 +2344,9 @@ window.PROBLEMS = {
     "search-in-rotated-sorted-array",
     "binary-search",
     "median-of-two-sorted-arrays"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "search-in-rotated-sorted-array",
@@ -2363,7 +2421,9 @@ window.PROBLEMS = {
     "find-minimum-in-rotated-sorted-array",
     "binary-search",
     "search-a-2d-matrix"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "median-of-two-sorted-arrays",
@@ -2441,7 +2501,9 @@ window.PROBLEMS = {
     "binary-search",
     "find-minimum-in-rotated-sorted-array",
     "find-median-from-data-stream"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "reverse-linked-list",
@@ -2516,7 +2578,9 @@ window.PROBLEMS = {
     "reorder-list",
     "merge-two-sorted-lists",
     "linked-list-cycle"
-   ]
+   ],
+   "video": "G0_I-ZF0S38",
+   "walk": true
   },
   {
    "slug": "merge-two-sorted-lists",
@@ -2591,7 +2655,9 @@ window.PROBLEMS = {
     "merge-k-sorted-lists",
     "reverse-linked-list",
     "add-two-numbers"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "linked-list-cycle",
@@ -2670,7 +2736,9 @@ window.PROBLEMS = {
     "reverse-linked-list",
     "reorder-list",
     "remove-nth-node-from-end-of-list"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "reorder-list",
@@ -2745,7 +2813,9 @@ window.PROBLEMS = {
     "reverse-linked-list",
     "linked-list-cycle",
     "merge-two-sorted-lists"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "remove-nth-node-from-end-of-list",
@@ -2824,7 +2894,9 @@ window.PROBLEMS = {
     "linked-list-cycle",
     "reorder-list",
     "reverse-linked-list"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "add-two-numbers",
@@ -2898,7 +2970,9 @@ window.PROBLEMS = {
     "merge-two-sorted-lists",
     "reverse-linked-list",
     "remove-nth-node-from-end-of-list"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "lru-cache",
@@ -2972,7 +3046,9 @@ window.PROBLEMS = {
     "min-stack",
     "implement-trie",
     "find-median-from-data-stream"
-   ]
+   ],
+   "video": "7ABFKPK2hD4",
+   "walk": true
   },
   {
    "slug": "merge-k-sorted-lists",
@@ -3057,7 +3133,9 @@ window.PROBLEMS = {
     "merge-two-sorted-lists",
     "median-of-two-sorted-arrays",
     "find-median-from-data-stream"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "invert-binary-tree",
@@ -3130,7 +3208,9 @@ window.PROBLEMS = {
     "maximum-depth-of-binary-tree",
     "same-tree",
     "subtree-of-another-tree"
-   ]
+   ],
+   "video": "OnSn2XEQ4MY",
+   "walk": true
   },
   {
    "slug": "maximum-depth-of-binary-tree",
@@ -3205,7 +3285,9 @@ window.PROBLEMS = {
     "diameter-of-binary-tree",
     "same-tree",
     "binary-tree-level-order-traversal"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "diameter-of-binary-tree",
@@ -3279,7 +3361,9 @@ window.PROBLEMS = {
     "maximum-depth-of-binary-tree",
     "binary-tree-maximum-path-sum",
     "same-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "same-tree",
@@ -3354,7 +3438,9 @@ window.PROBLEMS = {
     "subtree-of-another-tree",
     "maximum-depth-of-binary-tree",
     "validate-binary-search-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "subtree-of-another-tree",
@@ -3429,7 +3515,9 @@ window.PROBLEMS = {
     "same-tree",
     "maximum-depth-of-binary-tree",
     "binary-tree-level-order-traversal"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "lowest-common-ancestor-of-a-bst",
@@ -3504,7 +3592,9 @@ window.PROBLEMS = {
     "validate-binary-search-tree",
     "kth-smallest-element-in-a-bst",
     "same-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "binary-tree-level-order-traversal",
@@ -3579,7 +3669,9 @@ window.PROBLEMS = {
     "binary-tree-right-side-view",
     "maximum-depth-of-binary-tree",
     "serialize-and-deserialize-binary-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "binary-tree-right-side-view",
@@ -3653,7 +3745,9 @@ window.PROBLEMS = {
     "binary-tree-level-order-traversal",
     "maximum-depth-of-binary-tree",
     "diameter-of-binary-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "validate-binary-search-tree",
@@ -3728,7 +3822,9 @@ window.PROBLEMS = {
     "kth-smallest-element-in-a-bst",
     "lowest-common-ancestor-of-a-bst",
     "same-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "kth-smallest-element-in-a-bst",
@@ -3803,7 +3899,9 @@ window.PROBLEMS = {
     "validate-binary-search-tree",
     "lowest-common-ancestor-of-a-bst",
     "kth-largest-element-in-an-array"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "construct-binary-tree-from-preorder-and-inorder",
@@ -3882,7 +3980,9 @@ window.PROBLEMS = {
     "serialize-and-deserialize-binary-tree",
     "validate-binary-search-tree",
     "same-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "binary-tree-maximum-path-sum",
@@ -3957,7 +4057,9 @@ window.PROBLEMS = {
     "diameter-of-binary-tree",
     "maximum-depth-of-binary-tree",
     "validate-binary-search-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "serialize-and-deserialize-binary-tree",
@@ -4032,7 +4134,9 @@ window.PROBLEMS = {
     "construct-binary-tree-from-preorder-and-inorder",
     "binary-tree-level-order-traversal",
     "same-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "implement-trie",
@@ -4111,7 +4215,9 @@ window.PROBLEMS = {
     "design-add-and-search-words",
     "word-search-ii",
     "find-median-from-data-stream"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "design-add-and-search-words",
@@ -4186,7 +4292,9 @@ window.PROBLEMS = {
     "implement-trie",
     "word-search-ii",
     "find-median-from-data-stream"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "word-search-ii",
@@ -4265,7 +4373,9 @@ window.PROBLEMS = {
     "implement-trie",
     "design-add-and-search-words",
     "find-median-from-data-stream"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "kth-largest-element-in-an-array",
@@ -4345,7 +4455,9 @@ window.PROBLEMS = {
     "k-closest-points-to-origin",
     "find-median-from-data-stream",
     "kth-smallest-element-in-a-bst"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "k-closest-points-to-origin",
@@ -4419,7 +4531,9 @@ window.PROBLEMS = {
     "kth-largest-element-in-an-array",
     "find-median-from-data-stream",
     "implement-trie"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "find-median-from-data-stream",
@@ -4498,7 +4612,9 @@ window.PROBLEMS = {
     "kth-largest-element-in-an-array",
     "k-closest-points-to-origin",
     "implement-trie"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "subsets",
@@ -4576,7 +4692,9 @@ window.PROBLEMS = {
     "permutations",
     "word-search",
     "generate-parentheses"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "permutations",
@@ -4654,7 +4772,9 @@ window.PROBLEMS = {
     "subsets",
     "word-search",
     "generate-parentheses"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "word-search",
@@ -4733,7 +4853,9 @@ window.PROBLEMS = {
     "word-search-ii",
     "number-of-islands",
     "subsets"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "number-of-islands",
@@ -4818,7 +4940,9 @@ window.PROBLEMS = {
     "rotting-oranges",
     "pacific-atlantic-water-flow",
     "number-of-connected-components"
-   ]
+   ],
+   "video": "pV2kpPD66nE",
+   "walk": true
   },
   {
    "slug": "clone-graph",
@@ -4893,7 +5017,9 @@ window.PROBLEMS = {
     "number-of-islands",
     "course-schedule",
     "graph-valid-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "pacific-atlantic-water-flow",
@@ -4972,7 +5098,9 @@ window.PROBLEMS = {
     "number-of-islands",
     "rotting-oranges",
     "word-search"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "rotting-oranges",
@@ -5050,7 +5178,9 @@ window.PROBLEMS = {
     "number-of-islands",
     "pacific-atlantic-water-flow",
     "course-schedule"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "course-schedule",
@@ -5129,7 +5259,9 @@ window.PROBLEMS = {
     "alien-dictionary",
     "graph-valid-tree",
     "number-of-connected-components"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "graph-valid-tree",
@@ -5208,7 +5340,9 @@ window.PROBLEMS = {
     "number-of-connected-components",
     "course-schedule",
     "number-of-islands"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "number-of-connected-components",
@@ -5287,7 +5421,9 @@ window.PROBLEMS = {
     "graph-valid-tree",
     "number-of-islands",
     "course-schedule"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "network-delay-time",
@@ -5365,7 +5501,9 @@ window.PROBLEMS = {
     "course-schedule",
     "rotting-oranges",
     "alien-dictionary"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "alien-dictionary",
@@ -5444,7 +5582,9 @@ window.PROBLEMS = {
     "course-schedule",
     "network-delay-time",
     "graph-valid-tree"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "climbing-stairs",
@@ -5529,7 +5669,9 @@ window.PROBLEMS = {
     "house-robber",
     "coin-change",
     "decode-ways"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "house-robber",
@@ -5614,7 +5756,9 @@ window.PROBLEMS = {
     "house-robber-ii",
     "climbing-stairs",
     "maximum-subarray"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "house-robber-ii",
@@ -5689,7 +5833,9 @@ window.PROBLEMS = {
     "house-robber",
     "climbing-stairs",
     "maximum-subarray"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "longest-palindromic-substring",
@@ -5774,7 +5920,9 @@ window.PROBLEMS = {
     "palindromic-substrings",
     "valid-palindrome",
     "longest-common-subsequence"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "palindromic-substrings",
@@ -5855,7 +6003,9 @@ window.PROBLEMS = {
     "longest-palindromic-substring",
     "valid-palindrome",
     "decode-ways"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "decode-ways",
@@ -5940,7 +6090,9 @@ window.PROBLEMS = {
     "climbing-stairs",
     "word-break",
     "house-robber"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "coin-change",
@@ -6019,7 +6171,9 @@ window.PROBLEMS = {
     "combination-sum-iv",
     "climbing-stairs",
     "partition-equal-subset-sum"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "maximum-product-subarray",
@@ -6094,7 +6248,9 @@ window.PROBLEMS = {
     "maximum-subarray",
     "house-robber",
     "longest-increasing-subsequence"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "word-break",
@@ -6173,7 +6329,9 @@ window.PROBLEMS = {
     "decode-ways",
     "coin-change",
     "longest-increasing-subsequence"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "longest-increasing-subsequence",
@@ -6258,7 +6416,9 @@ window.PROBLEMS = {
     "longest-common-subsequence",
     "maximum-subarray",
     "house-robber"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "partition-equal-subset-sum",
@@ -6342,7 +6502,9 @@ window.PROBLEMS = {
     "coin-change",
     "combination-sum-iv",
     "house-robber"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "combination-sum-iv",
@@ -6420,7 +6582,9 @@ window.PROBLEMS = {
     "coin-change",
     "climbing-stairs",
     "partition-equal-subset-sum"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "unique-paths",
@@ -6505,7 +6669,9 @@ window.PROBLEMS = {
     "climbing-stairs",
     "longest-common-subsequence",
     "edit-distance"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "longest-common-subsequence",
@@ -6590,7 +6756,9 @@ window.PROBLEMS = {
     "edit-distance",
     "longest-increasing-subsequence",
     "unique-paths"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "edit-distance",
@@ -6674,7 +6842,9 @@ window.PROBLEMS = {
     "longest-common-subsequence",
     "unique-paths",
     "word-break"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "maximum-subarray",
@@ -6753,7 +6923,9 @@ window.PROBLEMS = {
     "maximum-product-subarray",
     "house-robber",
     "jump-game"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "jump-game",
@@ -6838,7 +7010,9 @@ window.PROBLEMS = {
     "maximum-subarray",
     "climbing-stairs",
     "house-robber"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "meeting-rooms",
@@ -6913,7 +7087,9 @@ window.PROBLEMS = {
     "meeting-rooms-ii",
     "merge-intervals",
     "non-overlapping-intervals"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "insert-interval",
@@ -6992,7 +7168,9 @@ window.PROBLEMS = {
     "merge-intervals",
     "non-overlapping-intervals",
     "meeting-rooms"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "merge-intervals",
@@ -7071,7 +7249,9 @@ window.PROBLEMS = {
     "insert-interval",
     "meeting-rooms",
     "non-overlapping-intervals"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "non-overlapping-intervals",
@@ -7150,7 +7330,9 @@ window.PROBLEMS = {
     "merge-intervals",
     "meeting-rooms",
     "meeting-rooms-ii"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "meeting-rooms-ii",
@@ -7235,7 +7417,9 @@ window.PROBLEMS = {
     "meeting-rooms",
     "merge-intervals",
     "non-overlapping-intervals"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "rotate-image",
@@ -7314,7 +7498,9 @@ window.PROBLEMS = {
     "spiral-matrix",
     "set-matrix-zeroes",
     "search-a-2d-matrix"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "spiral-matrix",
@@ -7389,7 +7575,9 @@ window.PROBLEMS = {
     "rotate-image",
     "set-matrix-zeroes",
     "search-a-2d-matrix"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "set-matrix-zeroes",
@@ -7468,7 +7656,9 @@ window.PROBLEMS = {
     "rotate-image",
     "spiral-matrix",
     "number-of-islands"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "number-of-1-bits",
@@ -7543,7 +7733,9 @@ window.PROBLEMS = {
     "counting-bits",
     "reverse-bits",
     "missing-number"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "counting-bits",
@@ -7622,7 +7814,9 @@ window.PROBLEMS = {
     "number-of-1-bits",
     "climbing-stairs",
     "reverse-bits"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "reverse-bits",
@@ -7703,7 +7897,9 @@ window.PROBLEMS = {
     "number-of-1-bits",
     "counting-bits",
     "sum-of-two-integers"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "missing-number",
@@ -7788,7 +7984,9 @@ window.PROBLEMS = {
     "number-of-1-bits",
     "counting-bits",
     "sum-of-two-integers"
-   ]
+   ],
+   "video": "",
+   "walk": false
   },
   {
    "slug": "sum-of-two-integers",
@@ -7867,7 +8065,9 @@ window.PROBLEMS = {
     "number-of-1-bits",
     "reverse-bits",
     "missing-number"
-   ]
+   ],
+   "video": "",
+   "walk": false
   }
  ]
 };

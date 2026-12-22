@@ -82,3 +82,22 @@ FLASHCARDS = [
 ]
 
 RELATED = ["rotting-oranges", "pacific-atlantic-water-flow", "number-of-connected-components"]
+
+VIDEO = "pV2kpPD66nE"
+
+WALK = {
+    "call": "num_islands([['1', '1', '0', '0'], ['1', '0', '0', '1'], ['0', '0', '1', '1']])",
+    "watch": ["grid", "seen", "r", "c", "count", "queue"],
+    "pointers": {"r,c": "grid"},
+    "notes": {
+        "seen = [[False] * cols": "One flag per cell, so no cell is counted twice.",
+        "for r in range(rows)": "Scan every cell, row by row.",
+        'if grid[r][c] != "1" or seen[r][c]': "Skip water and land that already belongs to an island.",
+        "count += 1": "Unvisited land: this starts a new island.",
+        "queue = deque([(r, c)])": "Flood the island from here with a queue (BFS).",
+        "x, y = queue.popleft()": "Take the oldest cell waiting in the queue.",
+        "if 0 <= nx < rows": "A neighbour counts if it's on the grid, is land, and isn't seen yet.",
+        "queue.append((nx, ny))": "Mark it now and queue it, so it's never added twice.",
+        "return count": "Every island was flooded exactly once.",
+    },
+}

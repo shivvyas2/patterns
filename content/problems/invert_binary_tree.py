@@ -77,3 +77,17 @@ FLASHCARDS = [
 ]
 
 RELATED = ["maximum-depth-of-binary-tree", "same-tree", "subtree-of-another-tree"]
+
+VIDEO = "OnSn2XEQ4MY"
+
+WALK = {
+    "call": "to_level_list(invert_tree(build_tree([4, 2, 7, 1, 3, 6, 9])))",
+    "watch": ["root", "node", "queue"],
+    "notes": {
+        "queue = deque([root] if root else [])": "Visit the tree level by level with a queue.",
+        "node = queue.popleft()": "Take the next node waiting.",
+        "node.left, node.right = node.right, node.left": "Swap its two children. Doing this at every node mirrors the tree.",
+        "queue.append(node.left)": "Queue the children so they get swapped too.",
+        "return root": "The root is the same node; only the links moved.",
+    },
+}

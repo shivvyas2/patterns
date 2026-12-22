@@ -19,6 +19,7 @@ sys.path.insert(0, str(CONTENT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 import harness  # noqa: E402  the same runner the browser uses
+import walk  # noqa: E402  records the walkthrough steps
 from manifest import PATTERNS, PROBLEMS  # noqa: E402
 
 HELPERS = (CONTENT / "helpers.py").read_text()
@@ -82,14 +83,37 @@ def run_checks(module):
     return [f"{c['name']}: {c['why']}" for c in report["cases"] if not c["ok"]]
 
 
+def make_walk(module):
+    """The walkthrough for one problem, or an error sentence. WALK is optional until every file has one."""
+    spec = getattr(module, "WALK", None)
+    if spec is None:
+        return None, None
+    if not isinstance(spec, dict) or not {"call", "watch"} <= set(spec) or set(spec) - {"call", "watch", "pointers", "notes", "view"}:
+        return None, "WALK needs call and watch, and may have pointers and notes"
+    try:
+        steps, answer, notes = walk.record(module.SOLUTION, HELPERS, spec)
+    except Exception as exc:  # noqa: BLE001  any failure is reported against the file
+        return None, f"WALK: {exc}"
+    return {"call": spec["call"], "watch": [w.split(" = ", 1)[0] for w in spec["watch"]], "pointers": spec.get("pointers", {}),
+            "code": module.SOLUTION.rstrip("\n").split("\n"), "notes": notes, "steps": steps, "answer": answer}, None
+
+
 def main(only):
     rows = [p for p in PROBLEMS if not only or p[0] in only]
-    out, failed = [], 0
+    out, walks, failed = [], {}, 0
     for slug, number, title, difficulty, pattern, lists, premium in rows:
         module, missing = load(slug)
         errors = [missing] if missing else problems_in(module)
         if not errors:
             errors = run_checks(module)
+        walk_data = None
+        if not errors:
+            walk_data, walk_error = make_walk(module)
+            if walk_error:
+                errors = [walk_error]
+        video = getattr(module, "VIDEO", "") if not errors else ""
+        if video and not (isinstance(video, str) and len(video) == 11):
+            errors = ["VIDEO must be an 11-character YouTube id"]
         if errors:
             failed += 1
             print(f"FAIL {slug}")
@@ -105,8 +129,10 @@ def main(only):
             "approaches": module.APPROACHES, "starter": module.STARTER,
             "solution": module.SOLUTION, "tests": module.TESTS, "traps": module.TRAPS,
             "followups": module.FOLLOWUPS, "flashcards": module.FLASHCARDS,
-            "related": module.RELATED,
+            "related": module.RELATED, "video": video, "walk": walk_data is not None,
         })
+        if walk_data:
+            walks[slug] = walk_data
     print(f"\n{len(out)} passed, {failed} failed, {len(rows)} checked")
     if failed:
         sys.exit(1)
@@ -117,7 +143,14 @@ def main(only):
         "// Built by tools/build_problems.py from content/. Do not edit by hand.\n"
         f"window.PROBLEMS = {json.dumps(data, ensure_ascii=False, indent=1)};\n"
     )
-    print("wrote problems-data.js")
+    folder = ROOT / "walks"
+    folder.mkdir(exist_ok=True)
+    for old in folder.glob("*.json"):
+        if old.stem not in walks:
+            old.unlink()
+    for slug, data in walks.items():
+        (folder / f"{slug}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    print(f"wrote problems-data.js and {len(walks)} walkthroughs")
 
 
 def slug_on_leetcode(slug, title):

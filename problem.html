@@ -41,6 +41,13 @@
     </section>
   </div>
 
+  <section class="panel" id="watch" aria-labelledby="h-watch" hidden>
+    <div class="section-head"><h2 id="h-watch">Watch it explained</h2><span class="small" id="video-credit"></span></div>
+    <div class="player" id="video"></div>
+  </section>
+
+  <section class="panel walk" id="walk" hidden></section>
+
   <section class="panel solve" aria-labelledby="h-solve">
     <div class="section-head">
       <h2 id="h-solve">Solve it</h2>
@@ -86,6 +93,8 @@
 
 <script src="problems-data.js"></script>
 <script src="site.js"></script>
+<script src="player.js"></script>
+<script src="walk.js"></script>
 <script>
 (function () {
   const { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run } = window.Site;
@@ -143,6 +152,13 @@
     li.appendChild(a);
     $("related").appendChild(li);
   }
+
+  if (p.video) {
+    $("watch").hidden = false;
+    mountPlayer($("video"), { id: p.video, title: `${p.title} explained` });
+    $("video-credit").textContent = "Video on YouTube by its creator";
+  }
+  if (p.walk) mountWalk($("walk"), p.slug);
 
   // Your code is kept in this browser per problem.
   const KEY = "patterns-code.v1";

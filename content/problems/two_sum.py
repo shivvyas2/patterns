@@ -57,3 +57,19 @@ FLASHCARDS = [
 ]
 
 RELATED = ["two-sum-ii", "3sum", "contains-duplicate"]
+
+VIDEO = "KLlXCFG5TnA"
+
+WALK = {
+    "call": "two_sum([2, 7, 11, 15], 9)",
+    "watch": ["nums", "i", "n", "partner", "seen"],
+    "pointers": {"i": "nums"},
+    "notes": {
+        "seen = {}": "An empty dictionary: every number we pass goes in here with its index.",
+        "for i, n in enumerate(nums)": "Walk the list once, keeping each number's position.",
+        "partner = target - n": "The number that would complete the pair with n.",
+        "if partner in seen": "One dictionary lookup instead of a second loop.",
+        "return [seen[partner], i]": "Found it: the partner's index, then ours.",
+        "seen[n] = i": "Store n only after checking, so a number can't pair with itself.",
+    },
+}
