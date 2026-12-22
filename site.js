@@ -63,7 +63,7 @@
     worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
     worker.onmessage = (e) => { const done = waiting.get(e.data.id); if (done) { waiting.delete(e.data.id); done(e.data); } };
     const send = (msg) => new Promise((resolve) => { const id = nextId++; waiting.set(id, resolve); worker.postMessage({ ...msg, id }); });
-    ready = fetch("tools/harness.py").then((r) => r.text()).then((harness) => send({ type: "init", harness })).then(() => send);
+    ready = send({ type: "init", harness: window.PROBLEMS.harness }).then(() => send);
     return ready;
   }
 
