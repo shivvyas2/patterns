@@ -1,8 +1,10 @@
 {
   "name": "sheetcode-editor",
   "private": true,
-  "description": "Builds vendor/editor.js: CodeMirror 6 with Python, as one file the static site loads.",
-  "scripts": { "build": "esbuild entry.js --bundle --minify --format=iife --target=es2019 --outfile=../../vendor/editor.js" },
+  "description": "Builds the site's vendor files: vendor/editor.js (CodeMirror 6 with Python) and vendor/auth.js (Neon Auth client).",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --minify --format=iife --target=es2019 --outfile=../../vendor/editor.js && esbuild auth-entry.js --bundle --minify --format=iife --target=es2020 --outfile=../../vendor/auth.js"
+  },
   "devDependencies": {
     "@codemirror/autocomplete": "^6.18.0",
     "@codemirror/commands": "^6.7.0",
@@ -12,6 +14,7 @@
     "@codemirror/state": "^6.4.0",
     "@codemirror/view": "^6.34.0",
     "@lezer/highlight": "^1.2.0",
+    "@neondatabase/auth": "^0.6.0-beta",
     "esbuild": "^0.24.0"
   }
 }

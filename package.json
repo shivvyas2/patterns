@@ -1,0 +1,11 @@
+{
+  "name": "sheetcode",
+  "private": true,
+  "type": "module",
+  "description": "The static site needs no build. This file is only for the sync function in api/.",
+  "engines": { "node": "24.x" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "jose": "^6.0.0"
+  }
+}

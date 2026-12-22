@@ -6,7 +6,7 @@
 <title>Your progress · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=dcce3b6b">
+<link rel="stylesheet" href="theme.css?v=23669c94">
 </head>
 <body>
 <div class="wrap">
@@ -50,9 +50,31 @@
     </section>
   </div>
 
+  <section class="panel" aria-labelledby="h-sync" id="sync">
+    <h3 id="h-sync">Sync across devices</h3>
+    <div id="sync-out" hidden>
+      <p>Your progress is saved in this browser and to your account, and merges with your other devices.</p>
+      <p class="small" id="sync-status" aria-live="polite"></p>
+      <div class="row">
+        <button type="button" class="btn primary" id="sync-now">Sync now</button>
+        <button type="button" class="btn" id="sign-out">Sign out</button>
+      </div>
+    </div>
+    <form id="sync-in" class="sync-form">
+      <p>Sign in to keep your solved problems, streak, flashcards and code on every device. Without an account everything still works, in this browser.</p>
+      <label class="case-field"><span class="small">Email</span><input type="email" id="sync-email" autocomplete="email" required></label>
+      <label class="case-field"><span class="small">Password (8 characters or more)</span><input type="password" id="sync-password" autocomplete="current-password" minlength="8" required></label>
+      <div class="row">
+        <button type="submit" class="btn primary" id="sign-in">Sign in</button>
+        <button type="button" class="btn" id="sign-up">Create account</button>
+      </div>
+      <p class="small" id="sync-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
   <section class="panel soft" aria-labelledby="h-save">
     <h3 id="h-save">Keep your progress</h3>
-    <p>Your progress lives in this browser only. Clearing site data erases it. Export a file to back it up or to carry it to another device, then import it there. Importing merges; it never deletes.</p>
+    <p>Without an account, your progress lives in this browser only, and clearing site data erases it. Export a file to back it up or to carry it to another device, then import it there. Importing merges; it never deletes.</p>
     <div class="row">
       <button type="button" class="btn primary" id="export">Export progress</button>
       <label class="btn" for="import">Import progress</label>
@@ -65,7 +87,8 @@
 </div>
 
 <script src="problems-data.js?v=649c9281"></script>
-<script src="site.js?v=0b9963c2"></script>
+<script src="site.js?v=dd1ccbe6"></script>
+<script src="sync.js?v=c90522c5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script>
 (function () {
   const { $, el, look, PATTERN_NAME, solved, activity, perDay, streaks, dayKey, exportProgress, importProgress, read } = window.Site;
@@ -148,6 +171,33 @@
     e.target.value = "";
   });
   render();
+
+  // Sync panel: sign in, see when it last synced, sign out.
+  const ago = (t) => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : new Date(t).toLocaleString(); };
+  function drawSync(st = Sync.state()) {
+    $("sync-out").hidden = !st.signedIn;
+    $("sync-in").hidden = !!st.signedIn;
+    if (st.signedIn) {
+      $("sync-status").textContent = (st.email ? `Signed in as ${st.email}. ` : "") +
+        (st.error ? `Last sync failed: ${st.error}` : st.at ? `Last synced ${ago(st.at)}.` : "Syncing…");
+    }
+    render();
+  }
+  async function enter(mode) {
+    const email = $("sync-email").value.trim(), password = $("sync-password").value;
+    if (!$("sync-in").reportValidity()) return;
+    $("sync-msg").textContent = mode === "up" ? "Creating your account…" : "Signing in…";
+    $("sign-in").disabled = $("sign-up").disabled = true;
+    try { await Sync.signIn(mode, email, password); $("sync-msg").textContent = ""; $("sync-password").value = ""; }
+    catch (err) { $("sync-msg").textContent = err.message; }
+    finally { $("sign-in").disabled = $("sign-up").disabled = false; drawSync(); }
+  }
+  $("sync-in").addEventListener("submit", (e) => { e.preventDefault(); enter("in"); });
+  $("sign-up").addEventListener("click", () => enter("up"));
+  $("sync-now").addEventListener("click", async () => { $("sync-status").textContent = "Syncing…"; await Sync.syncNow(); });
+  $("sign-out").addEventListener("click", async () => { await Sync.signOut(); drawSync(); });
+  Sync.onChange(drawSync);
+  drawSync();
 })();
 </script>
 </body>

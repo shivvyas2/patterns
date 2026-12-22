@@ -83,3 +83,15 @@
 **Alternatives.** A coloured copy of the code drawn under a transparent textarea: no dependency, but the cursor, scrolling and wrapping drift out of line, and indentation would still have to be written by hand. Or loading CodeMirror from a CDN at runtime: no file in the repo, but the editor would break whenever the CDN did.
 
 **Tradeoffs.** 138 KB gzipped (small next to Python itself, which the page already loads). The textarea stand-in only covers the properties the pages use; a page that used something else would need it added to `upgrade`.
+
+## 2026-12-22: Accounts and sync across devices (Neon)
+
+**What changed.** You can create an account on the Progress page. Signed in, your solved problems, activity log (streaks), flashcard boxes and code sync across devices. Without an account everything works as before, in the browser.
+
+**How.** Neon was added through the Vercel Marketplace: a free Postgres database plus Neon Auth (built on Better Auth) for email and password sign-in. The database has one table, `progress(user_id, data jsonb, version)`, with one row per user holding the same JSON as an export file (`tools/db/schema.sql`). One Vercel Function, `api/progress.js`, answers GET (your copy) and PUT (save it). It reads who you are only from your Neon Auth JWT, checked against Neon Auth's public keys, so you can only reach your own row. `sync.js` pulls, merges with the same rule as Import (nothing in the browser is ever lost), and saves. It runs on page load, when the tab comes back into view, and 4 seconds after progress changes. The sign-in client (`vendor/auth.js`, 130 KB gzipped) loads only for people who sign in.
+
+**Two devices at once.** Saves use optimistic concurrency. A save names the version it read, and `UPDATE … WHERE version = $base` only succeeds if nobody saved in between. Otherwise the server answers 409, and the browser pulls, merges and tries again. A version number rather than `updated_at`, because Postgres keeps microseconds and JavaScript dates only milliseconds, so the timestamps would never match.
+
+**Why Neon over Supabase.** Supabase would have let the browser query the database directly, using row-level security, but free Supabase projects pause after a week of no activity and both free slots on the main accounts are taken. Neon sleeps when idle and wakes on the next request. The cost is one small API function, which also keeps the security rule as one readable `WHERE user_id = $1` instead of SQL policies.
+
+**Tradeoffs.** Sessions use bearer tokens kept in localStorage instead of Neon's cookies, because those cookies are third-party on this domain and Safari blocks them. A script injected into the page could read the token, which matters less on a site that renders no user-written HTML. Sync only merges, so something deleted on one device (code cleared with Start over) can come back from another. The site is no longer purely static: it now has a root `package.json` and an `api/` folder.

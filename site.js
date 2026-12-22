@@ -10,8 +10,10 @@
   const read = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; }
   };
+  const SYNCED = new Set(["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", "patterns-log.v1"]);
   const write = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* storage may be off */ }
+    if (SYNCED.has(key)) window.dispatchEvent(new Event("sheetcode:changed")); // sync.js saves it soon after
   };
 
   // The same light/dark switch as the other pages, sharing their saved choice.
@@ -140,10 +142,15 @@
   }
 
   // Everything this site saves, for moving progress to another browser.
-  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-cards.v1", LOG_KEY];
-  function exportProgress() {
+  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY];
+  // Everything worth keeping, as one object: the export file and the synced copy have this shape.
+  function snapshot() {
     const data = { app: "sheetcode", version: 1, exported: new Date().toISOString() };
     for (const k of KEYS) data[k] = read(k, null);
+    return data;
+  }
+  function exportProgress() {
+    const data = snapshot();
     const a = el("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
     a.download = `sheetcode-progress-${dayKey()}.json`;
@@ -151,8 +158,12 @@
   }
   // Merges an export into this browser: solved sets and logs are combined, cards keep the later review.
   async function importProgress(file) {
-    const data = JSON.parse(await file.text());
-    if (data.app !== "sheetcode" && data.app !== "seetcode") throw new Error("This file is not a Sheetcode export.");
+    mergeProgress(JSON.parse(await file.text()));
+  }
+  // The merge rule, shared by import and sync: nothing in this browser is ever lost.
+  function mergeProgress(data) {
+    if (!data || (data.app !== "sheetcode" && data.app !== "seetcode")) throw new Error("This is not Sheetcode progress.");
+    write("patterns-code.v2", { ...(data["patterns-code.v2"] || {}), ...read("patterns-code.v2", {}) });
     write("patterns-solved.v1", [...new Set([...read("patterns-solved.v1", []), ...(data["patterns-solved.v1"] || [])])]);
     write("patterns-code.v1", { ...(data["patterns-code.v1"] || {}), ...read("patterns-code.v1", {}) });
     const cards = read("patterns-cards.v1", {});
@@ -176,5 +187,5 @@
   document.addEventListener("DOMContentLoaded", badge);
 
   window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, runCases, walkMine, python,
-    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress };
+    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress, snapshot, mergeProgress };
 })();
