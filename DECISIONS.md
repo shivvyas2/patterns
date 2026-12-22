@@ -165,3 +165,11 @@
 **Alternatives.** Host Java on another site, so the browser gives it its own process: depends on the browser (Safari doesn't isolate), and needs a second deployment. Bytecode instrumentation: needs ASM, more moving parts. Compile on a server: costs money and needs a sandbox for untrusted code.
 
 **Tradeoffs.** The check runs every 1024 loop passes, so a long stretch of work without loops (none in practice) isn't covered. Exceptions under CheerpJ come without messages or line numbers ("java.lang.NullPointerException"). The CheerpJ community licence asks for the "Built with CheerpJ" credit, which sits under the editor when Java is picked.
+
+## 2026-12-22: Drawn avatars, and a drawing instead of my photo
+
+**What changed.** Avatars are flat, thick-outlined cartoon coders drawn as SVG from parts (`avatars.js`): skin, hair (short, curly, bun, long, buzz), top (tee or hoodie), and extras (glasses, headphones, beanie, a `{}` cap). Sign-up and Profile let you pick one of nine, and the sidebar shows it (it used to show initials on a colour). The About page shows a drawing of me made with the same parts instead of my photo, and the photo files are gone from the site.
+
+**Why code, not image files.** Nine avatars plus the portrait are about 9 KB of JavaScript, sharp at any size, and new ones are a few lines of recipe. Generated pictures would have needed my photo sent to an outside service, and would be harder to keep in one style.
+
+**Tradeoffs.** Drawing by hand in path coordinates is slow to tune (the hair took three tries), and likeness is limited to big features: hair shape, brows, moustache, hoodie.

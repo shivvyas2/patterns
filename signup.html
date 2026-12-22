@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=3ea05be9">
+<link rel="stylesheet" href="theme.css?v=501387af">
 </head>
 <body>
 <main class="auth">
@@ -47,8 +47,8 @@
       <form class="field-set" id="f2" novalidate hidden>
         <h2>What should we call you?</h2>
         <label>Name<input class="field" id="name" autocomplete="given-name" maxlength="40" required></label>
-        <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Avatar colour</legend>
-          <div class="swatches" id="colors"></div>
+        <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Pick your avatar</legend>
+          <div class="avatar-picks" id="avatars"></div>
         </fieldset>
         <div class="row"><button type="button" class="btn" data-back="1">Back</button><button type="submit" class="btn primary">Next <span class="arrow" aria-hidden="true">↗</span></button></div>
       </form>
@@ -66,7 +66,8 @@
 </main>
 <script src="site.js?v=9add3d31"></script>
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
-<script src="profile-fields.js?v=26de83d0"></script>
+<script src="avatars.js?v=49db6df9"></script>
+<script src="profile-fields.js?v=aa06425c"></script>
 <script>
 (function () {
   const { $ } = window.Site;
@@ -78,7 +79,7 @@
     $("step-name").textContent = `Step ${n} of 3: ${names[n - 1]}`;
     const first = $("f" + n).querySelector("input"); if (first) first.focus();
   }
-  window.ProfileFields.fill({ colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") }, window.Site.profile());
+  window.ProfileFields.fill({ avatars: $("avatars"), lists: $("lists"), minutes: $("minutes"), date: $("date") }, window.Site.profile());
   document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.back))));
   $("f1").addEventListener("submit", (e) => {
     e.preventDefault(); $("err1").textContent = "";
@@ -89,7 +90,7 @@
   $("f2").addEventListener("submit", (e) => { e.preventDefault(); if ($("f2").reportValidity()) step(3); });
   $("f3").addEventListener("submit", async (e) => {
     e.preventDefault(); $("err3").textContent = "";
-    const goal = window.ProfileFields.read({ colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") });
+    const goal = window.ProfileFields.read({ avatars: $("avatars"), lists: $("lists"), minutes: $("minutes"), date: $("date") });
     window.Site.saveProfile({ name: $("name").value.trim(), ...goal });
     $("finish").disabled = true; $("finish").firstChild.textContent = "Creating your account… ";
     try {

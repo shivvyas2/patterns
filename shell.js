@@ -21,8 +21,15 @@
     const sync = window.Sync ? window.Sync.state() : {};
     $("who-name").textContent = (profile && profile.name) || (sync.email ? sync.email.split("@")[0] : "Guest");
     $("who-sub").textContent = sync.signedIn ? (sync.email || "Signed in") : "Practising in this browser";
-    $("who-avatar").textContent = initials($("who-name").textContent);
-    $("who-avatar").style.background = (profile && profile.color) || "var(--lime)";
+    const face = $("who-avatar");
+    if (profile && profile.avatar && window.Avatars) {
+      face.innerHTML = window.Avatars.svg(profile.avatar, { size: 38 });
+      face.classList.add("drawn");
+    } else {
+      face.classList.remove("drawn");
+      face.textContent = initials($("who-name").textContent);
+      face.style.background = (profile && profile.color) || "var(--lime)";
+    }
 
     const card = $("goal-card");
     card.textContent = "";

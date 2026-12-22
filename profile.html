@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=3ea05be9">
+<link rel="stylesheet" href="theme.css?v=501387af">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
@@ -43,7 +43,7 @@
     <form class="panel field-set" id="me" novalidate aria-labelledby="h-me">
       <h3 id="h-me">You</h3>
       <label>Name<input class="field" id="name" maxlength="40" autocomplete="given-name"></label>
-      <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Avatar colour</legend><div class="swatches" id="colors"></div></fieldset>
+      <fieldset class="field-set" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:700">Pick your avatar</legend><div class="avatar-picks" id="avatars"></div></fieldset>
       <p class="small" id="account"></p>
     </form>
     <form class="panel lime field-set" id="goal" novalidate aria-labelledby="h-goal">
@@ -60,13 +60,14 @@
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script src="course-data.js?v=59361d5a"></script>
 <script src="plan.js?v=64e50427"></script>
-<script src="profile-fields.js?v=26de83d0"></script>
-<script src="shell.js?v=82588822"></script>
+<script src="avatars.js?v=49db6df9"></script>
+<script src="profile-fields.js?v=aa06425c"></script>
+<script src="shell.js?v=fc9c3ed2"></script>
 <script>
 (function () {
   const { $ } = window.Site;
   window.Site.look(null);
-  const fields = { colors: $("colors"), lists: $("lists"), minutes: $("minutes"), date: $("date") };
+  const fields = { avatars: $("avatars"), lists: $("lists"), minutes: $("minutes"), date: $("date") };
   function fill() {
     const me = window.Site.profile() || {};
     $("name").value = me.name || "";
