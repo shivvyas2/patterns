@@ -18,6 +18,7 @@
         <a href="patterns.html">Pattern lab</a>
         <a href="drills.html">Drills</a>
         <a href="flashcards.html">Flashcards</a>
+        <a href="progress.html">Progress</a>
       </nav>
       <span class="bar"><button type="button" class="btn" id="look">Switch to dark</button></span>
     </div>
@@ -185,7 +186,7 @@
     for (const c of report.cases) ul.appendChild(el("li", c.ok ? "ok" : "bad", (c.ok ? "Pass: " : "Fail: ") + c.name + (c.ok ? "" : ". " + c.why)));
     out.appendChild(ul);
     if (report.stdout) { const pre = el("pre", "", report.stdout); out.appendChild(pre); }
-    if (all && $("show").dataset.shown !== "1") markSolved(p.slug);
+    if (all && $("show").dataset.shown !== "1") { markSolved(p.slug); window.Site.logActivity("solve", p.slug); }
   }
   $("run").addEventListener("click", check);
 })();

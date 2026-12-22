@@ -29,3 +29,15 @@
 **Alternatives:** SM-2 or FSRS (per-card ease factors; better scheduling, harder to explain), or server sync (needs sign-in).
 
 **Tradeoffs:** Progress doesn't follow you between devices, and clearing site data loses it.
+
+## 2026-12-21: Progress page with an activity log, streaks and export
+
+**What changed:** Every passed problem and every flashcard review is logged with its local calendar day. A Progress page shows totals, a 26-week activity grid, solved counts by pattern and difficulty, and the current and longest streak. A streak badge sits in every page header. Export downloads all saved progress as one JSON file; Import merges it into another browser.
+
+**Why:** People asked to keep and see their progress. Keeping it in the browser ships today with no sign-in and no personal data on a server.
+
+**Alternatives:** Accounts with Supabase now (syncs across devices, but needs auth, a privacy policy and a database).
+
+**Tradeoffs:** Progress doesn't sync on its own; Export/Import is the manual bridge. The log has a date on every entry, so adding accounts later only needs an upload of the same data.
+
+**Streak rule:** Count consecutive active days back from today, or from yesterday if today has nothing yet, so a streak doesn't read 0 every morning before you practise. Days are local dates, not UTC, so a late-evening session counts for that evening.

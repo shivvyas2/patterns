@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your progress · Seetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Seetcode</a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="problems.html">Problems</a>
+        <a href="patterns.html">Pattern lab</a>
+        <a href="drills.html">Drills</a>
+        <a href="flashcards.html">Flashcards</a>
+        <a href="progress.html" aria-current="page">Progress</a>
+      </nav>
+      <span class="bar"><button type="button" class="btn" id="look">Switch to dark</button></span>
+    </div>
+    <h1>Your <em>progress</em></h1>
+    <p class="lede">A day counts when you pass a problem's checks or review a flashcard. Everything is saved in this browser; export it to move it to another one.</p>
+  </header>
+
+  <section class="tiles" id="tiles" aria-label="Totals"></section>
+
+  <section class="panel" aria-labelledby="h-graph">
+    <div class="section-head">
+      <h2 id="h-graph">Last 26 weeks</h2>
+      <span class="small" id="graph-total"></span>
+    </div>
+    <div class="heat-wrap"><div class="heat" id="heat" role="img"></div></div>
+    <p class="small heat-key">Less <span class="cell l0"></span><span class="cell l1"></span><span class="cell l2"></span><span class="cell l3"></span><span class="cell l4"></span> More</p>
+  </section>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="h-pat">
+      <h3 id="h-pat">By pattern</h3>
+      <div class="bars" id="by-pattern"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-diff">
+      <h3 id="h-diff">By difficulty</h3>
+      <div class="bars" id="by-diff"></div>
+      <h3>Recently solved</h3>
+      <ul class="recent" id="recent"></ul>
+    </section>
+  </div>
+
+  <section class="panel soft" aria-labelledby="h-save">
+    <h3 id="h-save">Keep your progress</h3>
+    <p>Your progress lives in this browser only. Clearing site data erases it. Export a file to back it up or to carry it to another device, then import it there. Importing merges; it never deletes.</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="export">Export progress</button>
+      <label class="btn" for="import">Import progress</label>
+      <input type="file" id="import" accept="application/json" hidden>
+    </div>
+    <p class="small" id="import-msg" aria-live="polite"></p>
+  </section>
+
+  <footer class="small foot-note">Problem statements belong to LeetCode. Seetcode is not affiliated with LeetCode.</footer>
+</div>
+
+<script src="problems-data.js"></script>
+<script src="site.js"></script>
+<script>
+(function () {
+  const { $, el, look, PATTERN_NAME, solved, activity, perDay, streaks, dayKey, exportProgress, importProgress, read } = window.Site;
+  look($("look"));
+  const P = window.PROBLEMS, names = PATTERN_NAME();
+
+  function render() {
+    const done = solved(), log = activity(), counts = perDay(log), s = streaks(log);
+    const cards = read("patterns-cards.v1", {});
+    const known = Object.values(cards).filter((c) => c.box >= 2).length;
+    const totalCards = P.problems.reduce((n, p) => n + p.flashcards.length, 0);
+
+    const tiles = $("tiles"); tiles.textContent = "";
+    for (const [big, small] of [
+      [`${done.size}`, `of ${P.problems.length} solved`],
+      [`${s.current}`, s.activeToday || !s.current ? "day streak" : "day streak, practise today to keep it"],
+      [`${s.longest}`, "longest streak"],
+      [`${known}`, `of ${totalCards} cards known`],
+    ]) {
+      const t = el("div", "stat");
+      t.append(el("strong", "", big), el("span", "small", small));
+      tiles.appendChild(t);
+    }
+
+    // Activity grid: 26 columns of weeks, Sunday on top, ending this week.
+    const heat = $("heat"); heat.textContent = "";
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const start = new Date(today); start.setDate(start.getDate() - today.getDay() - 7 * 25);
+    let total = 0;
+    for (let d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
+      const n = counts[dayKey(d)] || 0;
+      total += n;
+      const level = n === 0 ? 0 : n < 2 ? 1 : n < 5 ? 2 : n < 10 ? 3 : 4;
+      const c = el("span", "cell l" + level);
+      c.title = `${d.toLocaleDateString(undefined, { month: "short", day: "numeric" })}: ${n} ${n === 1 ? "activity" : "activities"}`;
+      heat.appendChild(c);
+    }
+    heat.setAttribute("aria-label", `${total} activities in the last 26 weeks`);
+    $("graph-total").textContent = `${total} in 26 weeks`;
+
+    const bar = (box, label, have, of) => {
+      const row = el("div", "bar-row");
+      const track = el("span", "bar-track"), fill = el("span", "bar-fill");
+      fill.style.width = of ? `${(100 * have) / of}%` : "0";
+      track.appendChild(fill);
+      row.append(el("span", "", label), track, el("span", "small mono", `${have}/${of}`));
+      box.appendChild(row);
+    };
+    $("by-pattern").textContent = "";
+    for (const pat of P.patterns) {
+      const all = P.problems.filter((p) => p.pattern === pat.id);
+      bar($("by-pattern"), pat.name, all.filter((p) => done.has(p.slug)).length, all.length);
+    }
+    $("by-diff").textContent = "";
+    for (const d of ["Easy", "Medium", "Hard"]) {
+      const all = P.problems.filter((p) => p.difficulty === d);
+      bar($("by-diff"), d, all.filter((p) => done.has(p.slug)).length, all.length);
+    }
+    const bySlug = Object.fromEntries(P.problems.map((p) => [p.slug, p]));
+    const recent = $("recent"); recent.textContent = "";
+    const seen = new Set();
+    for (const e of [...log].reverse()) {
+      if (e.type !== "solve" || seen.has(e.slug) || !bySlug[e.slug]) continue;
+      seen.add(e.slug);
+      const li = el("li"), a = el("a", "", bySlug[e.slug].title);
+      a.href = "problem.html?p=" + e.slug;
+      li.append(a, el("span", "small", " · " + e.day));
+      recent.appendChild(li);
+      if (seen.size === 6) break;
+    }
+    if (!seen.size) recent.appendChild(el("li", "small", "Nothing yet. Pass a problem's checks and it shows up here."));
+  }
+
+  $("export").addEventListener("click", exportProgress);
+  $("import").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try { await importProgress(f); $("import-msg").textContent = "Imported and merged."; render(); }
+    catch (err) { $("import-msg").textContent = err.message || "That file could not be read."; }
+    e.target.value = "";
+  });
+  render();
+})();
+</script>
+</body>
+</html>

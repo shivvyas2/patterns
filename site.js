@@ -82,5 +82,77 @@
     return JSON.parse(result.report);
   }
 
-  window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, python };
+  // Activity log: one entry per solve or card review, keyed by the local calendar day.
+  const LOG_KEY = "patterns-log.v1";
+  const dayKey = (d = new Date()) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const activity = () => read(LOG_KEY, []);
+  function logActivity(type, slug) {
+    const log = activity();
+    log.push({ type, slug, day: dayKey(), t: Date.now() });
+    write(LOG_KEY, log.slice(-5000));
+  }
+  function perDay(log = activity()) {
+    const counts = {};
+    for (const e of log) counts[e.day] = (counts[e.day] || 0) + 1;
+    return counts;
+  }
+  // Current streak: consecutive active days ending today, or ending yesterday if today is still empty.
+  // Longest streak: the longest run of consecutive active days ever.
+  function streaks(log = activity(), today = new Date()) {
+    const days = new Set(log.map((e) => e.day));
+    const back = (d, n) => { const x = new Date(d); x.setDate(x.getDate() - n); return x; };
+    let start = days.has(dayKey(today)) ? today : back(today, 1);
+    let current = 0;
+    while (days.has(dayKey(back(start, current)))) current++;
+    let longest = 0;
+    for (const day of days) {
+      const [y, m, dd] = day.split("-").map(Number);
+      const d = new Date(y, m - 1, dd);
+      if (days.has(dayKey(back(d, 1)))) continue; // not the start of a run
+      let n = 1;
+      while (days.has(dayKey(back(d, -n)))) n++;
+      longest = Math.max(longest, n);
+    }
+    return { current, longest, activeToday: days.has(dayKey(today)) };
+  }
+
+  // Everything this site saves, for moving progress to another browser.
+  const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-cards.v1", LOG_KEY];
+  function exportProgress() {
+    const data = { app: "seetcode", version: 1, exported: new Date().toISOString() };
+    for (const k of KEYS) data[k] = read(k, null);
+    const a = el("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+    a.download = `seetcode-progress-${dayKey()}.json`;
+    a.click();
+  }
+  // Merges an export into this browser: solved sets and logs are combined, cards keep the later review.
+  async function importProgress(file) {
+    const data = JSON.parse(await file.text());
+    if (data.app !== "seetcode") throw new Error("This file is not a Seetcode export.");
+    write("patterns-solved.v1", [...new Set([...read("patterns-solved.v1", []), ...(data["patterns-solved.v1"] || [])])]);
+    write("patterns-code.v1", { ...(data["patterns-code.v1"] || {}), ...read("patterns-code.v1", {}) });
+    const cards = read("patterns-cards.v1", {});
+    for (const [id, c] of Object.entries(data["patterns-cards.v1"] || {})) if (!cards[id] || c.due > cards[id].due) cards[id] = c;
+    write("patterns-cards.v1", cards);
+    const seen = new Set(activity().map((e) => e.t + e.slug));
+    const log = [...activity(), ...(data[LOG_KEY] || []).filter((e) => !seen.has(e.t + e.slug))].sort((a, b) => a.t - b.t);
+    write(LOG_KEY, log);
+  }
+
+  // A small streak badge in every page header.
+  function badge() {
+    const bar = document.querySelector(".top-row .bar, .top-row .row");
+    if (!bar) return;
+    const s = streaks();
+    const a = el("a", "pill streak" + (s.activeToday ? " on" : ""), s.current ? `${s.current}-day streak` : "Start a streak");
+    a.href = "progress.html";
+    a.title = s.activeToday ? "You practised today." : "Solve a problem or review cards today to keep it going.";
+    bar.prepend(a);
+  }
+  document.addEventListener("DOMContentLoaded", badge);
+
+  window.Site = { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run, python,
+    dayKey, activity, logActivity, perDay, streaks, exportProgress, importProgress };
 })();
