@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Problem · Patterns</title>
+<title>Problem · Seetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
@@ -12,7 +12,7 @@
 <div class="wrap">
   <header class="top">
     <div class="top-row">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Patterns</a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Seetcode</a>
       <nav class="site-nav" aria-label="Pages">
         <a href="problems.html">Problems</a>
         <a href="patterns.html">Pattern lab</a>
@@ -95,7 +95,7 @@
   if (!p) { $("title").textContent = "Problem not found"; $("summary").innerHTML = '<a href="problems.html">See all 100 problems</a>'; return; }
   const bySlug = Object.fromEntries(P.problems.map((x) => [x.slug, x]));
 
-  document.title = `${p.number}. ${p.title} · Patterns`;
+  document.title = `${p.number}. ${p.title} · Seetcode`;
   $("title").textContent = `${p.number}. ${p.title}`;
   $("pattern-name").textContent = PATTERN_NAME()[p.pattern];
   $("back").href = "problems.html?pattern=" + p.pattern;
