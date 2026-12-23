@@ -146,7 +146,7 @@ textarea#editor {
   textarea#editor { min-height: 340px; }
 }
 </style>
-<link rel="stylesheet" href="theme.css?v=1370eadc">
+<link rel="stylesheet" href="theme.css?v=a75af3c0">
 <script src="vendor/editor.js?v=eb698044"></script>
 <script src="player.js?v=eae2ccaf"></script>
 </head>
@@ -163,6 +163,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
   <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span class="who-text"><b id="who-name">Guest</b><small id="who-sub">Not signed in</small></span></a>
   <nav class="side-nav" aria-label="Pages">
     <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="prep.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><span>Interview prep</span></a>
     <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Course</span></a>
     <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
     <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pattern lab</span></a>
@@ -203,7 +204,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
       <li>Talk out loud the whole time.</li>
       <li>Ask three questions and say the simple approach before any code.</li>
       <li>At the trace mark, stop typing and trace an example by hand.</li>
-      <li>No Run, no hints and no Claude until the timer ends.</li>
+      <li>No Run, no hints and no AI until the timer ends.</li>
       <li>When the checks pass, answer the follow-up out loud.</li>
     </ol>
   </header>
@@ -214,7 +215,6 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
     <main class="drill">
       <div class="drill-head">
         <h2 id="d-title"></h2>
-        <p class="source" id="d-source"></p>
       </div>
 
       <section class="step" aria-labelledby="s1">
@@ -1296,8 +1296,7 @@ def run_cases(user_code, cases_json, setup=""):
 
   const DRILLS = [
     {
-      id: "11", lab: "flood", when: "3:30 PM", title: "Islands, then lakes", minutes: 30,
-      source: "Reported by an L4 candidate in Oct 2026 who had your format: one coding interview and one behavioral.",
+      id: "11", lab: "flood", when: "Grid search", title: "Islands, then lakes", minutes: 30,
       video: { title: "Number of Islands, breadth-first search, LeetCode 200 (Python)", url: "https://www.youtube.com/watch?v=81qgDPMgxpo", more: yt("number of islands leetcode 200 python bfs") },
       note: "This video solves part 1 on a sibling problem. Part 2 is yours.",
       watch: ["The moment a cell is marked as visited", "Where the island count goes up"],
@@ -1305,8 +1304,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "Say the time and space cost of both parts. Then: what breaks first on a 10,000 x 10,000 map, and what would you change?"
     },
     {
-      id: "4", lab: "lastseen", when: "8:45 PM", title: "Log throttle", minutes: 30,
-      source: "Reported by two candidates in the December 2026 roundup, both with a memory follow-up.",
+      id: "4", lab: "lastseen", when: "Hash map", title: "Log throttle", minutes: 30,
       video: { title: "Contains Duplicate II, LeetCode 219 (Python)", url: "https://www.youtube.com/watch?v=ypn0aZ0nrL4", more: yt("contains duplicate ii leetcode 219 python") },
       note: "A sibling problem: has this value been seen within the last k positions?",
       watch: ["What the dictionary stores for each value", "What happens when the same value shows up again"],
@@ -1314,8 +1312,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "Millions of different messages arrive. How do you stop memory growing forever?"
     },
     {
-      id: "5", lab: "dijkstra", when: "4:35 PM", title: "Earliest train", minutes: 30,
-      source: "From a US L4 candidate who got an offer: a train schedule solved with Dijkstra.",
+      id: "5", lab: "dijkstra", when: "Shortest path", title: "Earliest train", minutes: 30,
       video: { title: "Network Delay Time and Path with Maximum Probability using Dijkstra, LeetCode 743 and 1514", url: "https://www.youtube.com/watch?v=OHJpOGa_L34", more: yt("network delay time leetcode 743 python dijkstra") },
       note: "Dijkstra on a sibling problem. Write the template from memory first, then watch.",
       watch: ["What goes on the heap", "The moment a node's answer is final"],
@@ -1323,8 +1320,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "Return the list of trains you took, not only the arrival time."
     },
     {
-      id: "6", lab: "topo", when: "If time", title: "Deletion order", minutes: 30,
-      source: "Reported more than once, with a batches follow-up. A US L4 report from 2026 also describes a task-dependency graph with follow-ups on cycles.",
+      id: "6", lab: "topo", when: "Topological sort", title: "Deletion order", minutes: 30,
       video: { title: "Course Schedule, topological sorting with Kahn's algorithm, LeetCode 207", url: "https://www.youtube.com/watch?v=AzA6gS67ijg", more: yt("course schedule ii leetcode 210 python topological sort") },
       note: "Topological sort on a sibling problem.",
       watch: ["What the in-degree count means", "How a cycle shows up at the end"],
@@ -1332,8 +1328,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "Now delete in batches. Everything that can be deleted at the same moment goes in one batch. Return the list of batches."
     },
     {
-      id: "10", when: "7:45 PM, mock", title: "Tic-Tac-Toe", minutes: 45,
-      source: "Reported for Software Engineer III in Pittsburgh and twice in Singapore in 2026. This is your 5:00 PM mock.",
+      id: "10", when: "Matrix", title: "Tic-Tac-Toe", minutes: 45,
       video: { title: "Valid Sudoku, LeetCode 36 (Python), by NeetCode", url: "https://www.youtube.com/watch?v=TjFXEUCMqI8", more: yt("valid sudoku leetcode 36 python") },
       note: "This is the mock, so do it unseen. Skip the video until you have finished, then watch it as review.",
       watch: ["What is stored for each row, column and box", "How that avoids scanning the board again"],
@@ -1341,8 +1336,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "Make move() O(1), with no scanning of the board. If yours already is, say why and how much memory it uses."
     },
     {
-      id: "12", lab: "partition", when: "If time", title: "Valid strings first", minutes: 20,
-      source: "Reported by an L4 candidate in Mar 2026, also with one coding and one behavioral interview.",
+      id: "12", lab: "partition", when: "Partition", title: "Valid strings first", minutes: 20,
       video: { title: "Sort Colors, LeetCode 75, visually explained (Python)", url: "https://www.youtube.com/watch?v=ArrzN7ZJlWQ", more: yt("sort colors leetcode 75 python two pointers") },
       note: "In-place partitioning with pointers, on a sibling problem.",
       watch: ["What each pointer's region means", "Exactly when a swap happens"],
@@ -1350,8 +1344,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "What is the largest number of writes your version can make for n words? Can you get that down?"
     },
     {
-      id: "9", extra: true, when: "Extra", title: "Meeting rooms", minutes: 25,
-      source: "Scheduling questions were the most reported topic in the candidate reports.",
+      id: "9", extra: true, when: "Intervals", title: "Meeting rooms", minutes: 25,
       video: { title: "Merge Intervals, sorting, LeetCode 56, by NeetCode", url: "https://www.youtube.com/watch?v=44H3cEC2fFM", more: yt("merge intervals leetcode 56 python") },
       note: "A sibling problem: intervals handled in order of start time.",
       watch: ["Why the intervals are sorted first", "What is compared when the next interval arrives"],
@@ -1359,8 +1352,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "Also return which room each meeting gets."
     },
     {
-      id: "7", extra: true, lab: "flood", when: "Extra", title: "Word grid", minutes: 30,
-      source: "Reported by an L4 candidate in Nov 2026.",
+      id: "7", extra: true, lab: "flood", when: "Grid search", title: "Word grid", minutes: 30,
       video: { title: "Number of Islands, breadth-first search, LeetCode 200 (Python)", url: "https://www.youtube.com/watch?v=81qgDPMgxpo", more: yt("breadth first search grid python interview") },
       note: "A sibling problem: breadth-first search over the cells of a grid.",
       watch: ["What goes into the queue", "How a cell is kept from being visited twice"],
@@ -1368,8 +1360,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "What does your version cost per cell? How could you avoid scanning whole rows and columns again and again?"
     },
     {
-      id: "1", extra: true, lab: "brackets", when: "Extra", title: "Decompress", minutes: 30,
-      source: "A Google sample question.",
+      id: "1", extra: true, lab: "brackets", when: "Stack", title: "Decompress", minutes: 30,
       video: { title: "Valid Parentheses, stack, LeetCode 20 (Python), by NeetCode", url: "https://www.youtube.com/watch?v=WTzjTskDFMg", more: yt("stack nested brackets python interview") },
       note: "A sibling problem: the stack remembers what is still open.",
       watch: ["What gets pushed, and when", "What the top of the stack means at any moment"],
@@ -1377,8 +1368,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "How do you avoid copying the same substrings again and again?"
     },
     {
-      id: "8", extra: true, lab: "stock", when: "Extra", title: "Best trade", minutes: 20,
-      source: "Reported by an L4 candidate in Nov 2026.",
+      id: "8", extra: true, lab: "stock", when: "One pass", title: "Best trade", minutes: 20,
       video: { title: "Best Time to Buy and Sell Stock, LeetCode 121 (Python), by NeetCode", url: "https://www.youtube.com/watch?v=1pkOgXD63yU", more: yt("best time to buy and sell stock leetcode 121 python") },
       note: "A sibling problem that returns the profit only.",
       watch: ["What is remembered from the days already seen", "When that memory is updated"],
@@ -1386,8 +1376,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "What changes if you may buy and sell as many times as you like?"
     },
     {
-      id: "3", extra: true, lab: "pairsorted", when: "Extra", title: "Longest word", minutes: 20,
-      source: "A Google sample question.",
+      id: "3", extra: true, lab: "pairsorted", when: "Two pointers", title: "Longest word", minutes: 20,
       video: { title: "Is Subsequence, LeetCode 392, by NeetCode", url: "https://www.youtube.com/watch?v=99RVfqklbCE", more: yt("is subsequence leetcode 392 python") },
       note: "A sibling problem: checking one word against one string.",
       watch: ["Which pointer moves on every step, and which only sometimes", "The condition that means the whole word was found"],
@@ -1395,8 +1384,7 @@ def run_cases(user_code, cases_json, setup=""):
       follow: "s is huge and there are many short words. How do you beat checking every word against all of s?"
     },
     {
-      id: "2", extra: true, lab: "flood", when: "Extra", title: "Minesweeper", minutes: 45,
-      source: "A Google sample question, in two parts.",
+      id: "2", extra: true, lab: "flood", when: "Grid search", title: "Minesweeper", minutes: 45,
       video: { title: "Number of Islands, breadth-first search, LeetCode 200 (Python)", url: "https://www.youtube.com/watch?v=81qgDPMgxpo", more: yt("flood fill grid python interview") },
       note: "A sibling problem: spreading out from one cell on a grid.",
       watch: ["How the neighbours of a cell are listed", "When a cell is marked, so it is never opened twice"],
@@ -1891,7 +1879,7 @@ def run_cases(user_code, cases_json, setup=""):
       if (g !== group) { group = g; const h = document.createElement("p"); h.className = "nav-group"; h.textContent = g; nav.append(h); }
       const b = document.createElement("button");
       b.type = "button"; b.className = "tab"; b.setAttribute("aria-pressed", String(d.id === state.sel));
-      const when = document.createElement("span"); when.className = "when"; when.textContent = d.when + " · drill " + d.id;
+      const when = document.createElement("span"); when.className = "when"; when.textContent = d.when + ", " + d.minutes + " min";
       const name = document.createElement("span"); name.className = "name"; name.textContent = d.title;
       const [label, kind] = statusOf(d);
       const pill = document.createElement("span"); pill.className = "pill " + kind; pill.textContent = label;
@@ -1906,7 +1894,6 @@ def run_cases(user_code, cases_json, setup=""):
   function showDrill() {
     const d = cur();
     $("d-title").textContent = "Drill " + d.id + ": " + d.title;
-    $("d-source").textContent = d.source;
     $("v-note").textContent = d.note;
     $("v-link").textContent = d.video.title;
     $("v-link").href = d.video.url;
@@ -2525,10 +2512,10 @@ Tour.attach(document.getElementById("tour"), [
 ]);
 </script>
 <script src="problems-data.js?v=96b20bcb"></script>
-<script src="site.js?v=9add3d31"></script>
+<script src="site.js?v=f8f4d2d7"></script>
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script src="course-data.js?v=59361d5a"></script>
-<script src="plan.js?v=64e50427"></script>
+<script src="plan.js?v=1d6d98b0"></script>
 <script src="avatars.js?v=49db6df9"></script>
 <script src="shell.js?v=a2c3b0f7"></script>
 </body>

@@ -927,3 +927,41 @@ body.app.work > .wrap { max-width: none; min-height: 0; padding: 0; gap: 12px; b
   .work .console-tabs { flex: 1 0 100%; }
   .console-bar > .btn { flex: 1; }
 }
+
+/* Interview prep */
+.prep-goal { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: start; }
+.prep-goal fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.prep-goal legend { padding: 0 0 6px; font-weight: 700; font-size: 0.92rem; }
+.up-next .today-list li > div { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 12px 14px; border: 2px solid var(--edge); border-radius: 16px; background: var(--surface); font-weight: 700; }
+.why summary { cursor: pointer; font-weight: 700; }
+.why ul { margin: 10px 0; padding-left: 20px; display: grid; gap: 6px; }
+[hidden].choices, .why[hidden] { display: none; }
+.prep-days { display: grid; }
+.prep-days > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1.5px solid var(--line); }
+.prep-days > div:first-child { border-top: 0; }
+.prep-days > div > div { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.prep-days .practice { font-weight: 800; }
+.plan-day .what a.practice { background: var(--accent-soft); }
+.stages { list-style: none; counter-reset: stage; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.stages li { counter-increment: stage; display: grid; gap: 8px; align-content: start; padding: 18px; border: 2px solid var(--edge); border-radius: 20px; background: var(--surface); }
+.stages h3 { margin: 0; }
+.stages h3::before { content: counter(stage) ". "; }
+.stages p { margin: 0; }
+#story-list summary .pill { margin-left: auto; white-space: nowrap; }
+.story { padding: 4px 16px 18px; }
+.story textarea { resize: vertical; box-shadow: none; line-height: 1.45; }
+.stages li > a { align-self: end; }
+#round-list { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); } /* all five in a row */
+#round-list h3::before { content: none; } /* no fixed order */
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start; }
+.task h3, .task p { margin: 0; }
+.task pre { margin: 0; padding: 14px; overflow-x: auto; border: 2px solid var(--line); border-radius: 14px; background: var(--mist); font-size: 0.82rem; line-height: 1.5; }
+.task li code { font-size: 0.88em; }
+
+/* A mock interview running on the problem page (mock.js) */
+.mock-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 14px; border: 2px solid var(--edge); border-radius: 16px; background: var(--accent-soft); font-weight: 700; }
+.mock-clock { font-size: 1.3rem; font-variant-numeric: tabular-nums; min-width: 4.2ch; }
+.mock-clock.over { padding: 0 8px; border-radius: 8px; background: var(--coral); color: #17171C; }
+.mock-bar .btn.primary { margin-left: auto; }
+.mock #t-learn, .mock #t-hints, .mock #show, .mock #walk-mine, .mock #back, .mock #lc-open, .mock #p-problem > section:not(#examples), .mock #h-cards, .mock #cards, .mock #study-cards { display: none; }
+@media (min-width: 1061px) { .work.mock > .wrap { grid-template-rows: auto auto minmax(0, 1fr); } }

@@ -193,3 +193,19 @@
 **Alternatives.** Keep one page and move the editor up: quick, but you still scroll between question and code. Panels you can drag and dock anywhere, like LeetCode: flexible, but a lot more code and awkward on a phone.
 
 **Tradeoffs.** The video is narrower than before (drag the divider to widen it). The scratch pad moved to Notes, so it no longer sits beside the video; the real editor does. The walkthrough has to be told when its side changes width, because it only measures itself on a window resize, so `work.js` sends one.
+
+## 2026-12-23: Interview prep by company
+
+**What changed.** A new Interview prep page. You pick a company (Google, Amazon, Apple or any other) and a role (general software, iOS, Android, front end or back end), and get what to expect, a mock interview, your next 7 days and a place to write behavioural stories. A mock runs on the normal problem page with a clock, and the hints, videos and solution put away until you finish. The plan on Home gains a weekly mock and time to write stories.
+
+**The main choice.** Mocks are picked by rules from the 100 problems already here. AI could write endless new questions, but it needs a server, costs money for each use, and can get a question or its answer wrong. Every problem here already has a solution the build has checked.
+
+**How a set is picked.** Each problem gets a score from how much the company's mix leans on its pattern, how much of that pattern you haven't solved, and how recently you solved it. The best ones that fit the time go in, never two from one pattern, with at least one Medium or Hard. The picker takes everything as arguments and has no page or storage in it, so it's tested without a browser.
+
+**What the page claims.** Facts about a company link to that company's own pages, with the date they were read. Google doesn't publish a list of coding topics, so the page says the mix is ours. I also took the "reported by a candidate" lines and my own practice times off Drills, because nobody else could check them or use them.
+
+**Company and role are kept apart.** A role brings its usual rounds, basics with free links, and two tasks for your own editor: some broken code to fix and a small app to build, like an Xcode round. A company brings its own steps and advice, and can have different steps for a role: Amazon's front-end path has a phone screen that its SDE II guide doesn't. Writing a page for every pair would mean 20 to keep correct, mostly repeating each other. Apple doesn't publish its steps, so its page says so and shows only the role's usual rounds.
+
+**A bug the new tests found.** The plan could leave problems out. It checked that the total minutes fit, but two 35-minute problems don't share a 60-minute day, so the last ones fell past the date. Now it fills the days one by one first, and spreads the problems evenly when they don't pack.
+
+**Tradeoffs.** An evenly spread day can run over your pace, by 40 minutes on the worst day across the 1,050 goals I tried. Stories stay in one browser and don't sync, because they're personal. A company has to be read up on by hand before it's added. The site can't run Swift or Kotlin, so you mark the hands-on tasks yourself against a list.

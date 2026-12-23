@@ -12,3 +12,5 @@ jobs:
         run: |
           python tools/build_problems.py
           git add -N walks cases && git diff --exit-code problems-data.js course-data.js walks cases *.html
+      - name: Interview prep picks sensible sets and keeps the plan intact
+        run: node --test tools/prep.test.mjs

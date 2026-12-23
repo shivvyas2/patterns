@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="gate.js?v=730a777f"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview prep · Sheetcode</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css?v=a75af3c0">
+</head>
+<body class="app">
+<!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
+<script>/* before the first paint, so the page doesn't jump: folded sidebar and dark mode */
+try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem starts folded, for room, until you choose
+  if (fold === "1" || (fold === null && document.body.classList.contains("work"))) document.body.classList.add("side-collapsed");
+  if (localStorage.getItem("round1-look") === "dark") document.documentElement.setAttribute("data-look", "dark"); } catch (_) { /* storage off */ }</script>
+<aside class="side" id="side" aria-label="Sheetcode">
+  <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg><span>Sheetcode</span></a>
+  <button type="button" class="side-min" id="side-min" aria-pressed="false" aria-label="Collapse the menu" title="Collapse the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
+  <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
+  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span class="who-text"><b id="who-name">Guest</b><small id="who-sub">Not signed in</small></span></a>
+  <nav class="side-nav" aria-label="Pages">
+    <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="prep.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><span>Interview prep</span></a>
+    <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Course</span></a>
+    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
+    <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pattern lab</span></a>
+    <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Drills</span></a>
+    <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Flashcards</span></a>
+    <a href="progress.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Progress</span></a>
+    <a href="profile.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile and plan</span></a>
+  </nav>
+  <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
+  <div class="side-foot">
+    <button type="button" class="btn" id="look-side" title="Switch to dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Dark</span></button>
+    <a class="btn" id="auth-link" href="login.html" title="Log in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M4 12h11M11 8l4 4-4 4"/></svg><span>Log in</span></a>
+  </div>
+</aside>
+<!-- /shell -->
+<div class="wrap">
+  <header class="greet">
+    <h1>Interview <span class="serif">prep</span></h1>
+    <p id="lead"></p>
+  </header>
+
+  <form class="panel field-set prep-goal" id="goal" aria-label="Your interview">
+    <fieldset><legend>Who are you interviewing with?</legend><div class="choices" id="companies"></div></fieldset>
+    <fieldset><legend>What's the role?</legend><div class="choices" id="roles"></div></fieldset>
+    <label>Interview date<input class="field" type="date" id="date"></label>
+    <fieldset><legend>Practice a day</legend><div class="choices" id="minutes"></div></fieldset>
+  </form>
+
+  <div id="picked" class="stack" hidden>
+    <div class="dash">
+      <div class="stack">
+      <section class="up-next" id="mock" aria-labelledby="h-mock">
+        <h2 id="h-mock">Mock interview</h2>
+        <p class="small" id="mock-note"></p>
+        <div class="choices" id="lengths" role="radiogroup" aria-label="Length"></div>
+        <ol class="today-list" id="set"></ol>
+        <details class="why"><summary>Why these? (gives away the patterns)</summary><ul id="why"></ul><p class="small" id="focus-note"></p></details>
+        <div class="row"><button type="button" class="btn primary" id="start">Start the clock</button><button type="button" class="btn" id="another">Another set</button></div>
+      </section>
+      <section class="panel" id="last" aria-labelledby="h-last" hidden>
+        <h3 id="h-last">Your last mock</h3>
+        <p id="last-line"></p>
+        <ul id="last-set"></ul>
+        <p class="small">Ask yourself: did you ask a question before coding, say the simple approach first, test an example by hand, and give the time and space cost?</p>
+      </section>
+      </div>
+      <div class="stack">
+        <section class="panel" aria-labelledby="h-days">
+          <h3 id="h-days">Your next 7 days</h3>
+          <p class="small" id="tight" hidden></p>
+          <div class="prep-days" id="days"></div>
+          <a href="home.html#plan">See the whole plan</a>
+        </section>
+      </div>
+    </div>
+
+    <section class="stack" id="expect" aria-labelledby="h-expect">
+      <div class="section-head"><h2 id="h-expect">What to <span class="serif">expect</span></h2><span class="small" id="checked"></span></div>
+      <p id="company-note" hidden></p>
+      <ol class="stages" id="stages"></ol>
+      <div class="cols">
+        <section class="panel" aria-labelledby="h-tips"><h3 id="h-tips">In the room</h3><ul id="tips"></ul></section>
+        <section class="panel" aria-labelledby="h-videos"><h3 id="h-videos">From the company</h3><ul id="videos"></ul></section>
+      </div>
+    </section>
+
+    <section class="stack" id="rounds" aria-labelledby="h-rounds">
+      <div class="section-head"><h2 id="h-rounds">Rounds you might <span class="serif">get</span></h2></div>
+      <p class="small">What's common for this role. Companies differ, so ask your recruiter: which rounds will I have, whose computer and editor do I use, can I look things up, and is AI allowed?</p>
+      <ul class="stages" id="round-list"></ul>
+    </section>
+
+    <section class="stack" id="hands-on" aria-labelledby="h-hands">
+      <div class="section-head"><h2 id="h-hands">Try it <span class="serif">for real</span></h2></div>
+      <p class="small">Do these in your own editor, talking out loud. There's nothing to submit.</p>
+      <div class="tasks" id="tasks"></div>
+    </section>
+
+    <section class="panel" id="basics" aria-labelledby="h-basics">
+      <h3 id="h-basics">Know the basics</h3>
+      <ul id="basic-list"></ul>
+    </section>
+
+    <section class="stack" id="stories" aria-labelledby="h-stories">
+      <div class="section-head"><h2 id="h-stories">Your <span class="serif">stories</span></h2><button type="button" class="btn" id="copy">Copy them all</button></div>
+      <p class="small">Real examples for the behavioural questions. They're saved in this browser only, and stay here after you log out.</p>
+      <div class="plan-weeks" id="story-list"></div>
+    </section>
+  </div>
+</div>
+<script src="problems-data.js?v=96b20bcb"></script>
+<script src="site.js?v=f8f4d2d7"></script>
+<script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
+<script src="course-data.js?v=59361d5a"></script>
+<script src="plan.js?v=1d6d98b0"></script>
+<script src="prep-data.js?v=e1192449"></script>
+<script src="prep-roles.js?v=464d2d10"></script>
+<script src="prep.js?v=772cfb2f"></script>
+<script src="avatars.js?v=49db6df9"></script>
+<script src="profile-fields.js?v=aa06425c"></script>
+<script src="shell.js?v=a2c3b0f7"></script>
+<script>
+(function () {
+  const { $, el, read, write, profile, saveProfile, solved, activity, dayKey } = window.Site;
+  const P = window.PROBLEMS, Prep = window.Prep, names = window.Site.PATTERN_NAME();
+  window.Site.look(null);
+  const byslug = Object.fromEntries(P.problems.map((p) => [p.slug, p]));
+  const link = (text, url) => { const a = el("a", "", text); a.href = url; if (/^https/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } return a; };
+  const day = (key, opts) => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, opts); };
+  const left = (c) => Prep.storiesLeft(c, read(Prep.STORIES_KEY, {}));
+
+  // ---- The goal: saved as you pick, in the same profile the rest of the site plans from ----
+  function radios(box, name, items, current) {
+    box.textContent = "";
+    for (const [value, text] of items) {
+      const l = el("label"), input = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: String(value) === String(current) });
+      l.append(input, el("span", "", text)); box.append(l);
+    }
+  }
+  function drawGoal() {
+    const me = profile() || {};
+    radios($("companies"), "company", window.COMPANIES.list.map((c) => [c.id, c.name]), me.company);
+    radios($("roles"), "role", window.ROLES.map((r) => [r.id, r.name]), me.role || window.ROLES[0].id);
+    window.ProfileFields.fill({ minutes: $("minutes"), date: $("date") }, me);
+  }
+  $("goal").addEventListener("submit", (e) => e.preventDefault());
+  $("goal").addEventListener("change", (e) => {
+    const me = profile() || {}, patch = { list: me.list || "b75", daily_minutes: me.daily_minutes || 30 };
+    if (e.target.name === "company") patch.company = e.target.value;
+    else if (e.target.name === "role") patch.role = e.target.value;
+    else if (e.target.name === "minutes") patch.daily_minutes = Number(e.target.value);
+    else patch.interview_date = $("date").value;
+    saveProfile(patch);
+  });
+
+  // ---- The mock ----
+  let length = 45, seed = 0, skip = new Set(), set = [];
+  radios($("lengths"), "length", Prep.LENGTHS.map((m) => [m, `${m} min`]), length);
+  $("lengths").addEventListener("change", (e) => { length = Number(e.target.value); drawMock(); });
+  $("another").addEventListener("click", () => { seed++; skip = new Set(set.map((p) => p.slug)); drawMock(); });
+  $("start").addEventListener("click", () => {
+    const running = read(Prep.MOCK_KEY, null), now = Date.now();
+    if (!running) write(Prep.MOCK_KEY, { company: profile().company, minutes: length, startedAt: now, endAt: now + length * 60000, slugs: set.map((p) => p.slug) });
+    location.href = "problem.html?p=" + (running ? running.slugs[0] : set[0].slug);
+  });
+  function drawMock() {
+    const c = Prep.company(profile().company), running = read(Prep.MOCK_KEY, null);
+    set = running ? running.slugs.map((s) => ({ ...byslug[s], minutes: window.Plan.MINUTES[byslug[s].difficulty] }))
+      : Prep.pickSet({ company: c, problems: P.problems, solved: solved(), activity: activity(), minutes: length, seed: `${dayKey()}-${seed}-`, skip });
+    const list = $("set"); list.textContent = "";
+    for (const p of set) {
+      const li = el("li"), row = el("div");
+      row.append(el("span", "t", p.title), el("span", "pill diff-" + p.difficulty.toLowerCase(), p.difficulty), el("span", "mins", `~${p.minutes} min`));
+      li.append(row); list.append(li);
+    }
+    $("mock-note").textContent = running ? "You have one running. Pick it up where you left off." : "Talk out loud as you go. Hints, videos and the solution stay shut until you finish.";
+    $("start").textContent = running ? "Back to your mock" : "Start the clock";
+    $("another").hidden = $("lengths").hidden = document.querySelector(".why").hidden = !!running;
+    const why = $("why"); why.textContent = "";
+    if (!running) for (const p of set) {
+      const total = P.problems.filter((q) => q.pattern === p.pattern).length, done = total - Math.round(p.weak * total);
+      why.append(el("li", "", `${p.title}: ${names[p.pattern].toLowerCase()}. You've solved ${done} of ${total}${p.focus >= 0.7 ? `, and it's a focus in the ${c.name} mix` : ""}.`));
+    }
+    $("focus-note").textContent = c.focusNote;
+  }
+  function drawLast() {
+    const m = read(Prep.MOCKS_KEY, []).at(-1);
+    $("last").hidden = !m;
+    if (!m) return;
+    const used = Math.max(1, Math.round((m.finishedAt - m.startedAt) / 60000));
+    $("last-line").textContent = `Solved ${m.solved.length} of ${m.slugs.length} in ${used} of ${m.minutes} minutes.`;
+    $("last-set").textContent = "";
+    for (const s of m.slugs) { const li = el("li"); li.append(link(byslug[s].title, "problem.html?p=" + s), m.solved.includes(s) ? ", solved" : ", go back to this one"); $("last-set").append(li); }
+  }
+
+  // ---- The next 7 days ----
+  function drawDays(c) {
+    const today = dayKey(), solvedToday = new Set(activity().filter((e) => e.type === "solve" && e.day === today).map((e) => e.slug));
+    const done = solved(), units = (window.COURSE && window.COURSE.units) || [], progress = window.Site.courseProgress();
+    const plan = Prep.withPractice(window.Plan.buildPlan({ goal: profile(), problems: P.problems, patterns: P.patterns,
+      solved: new Set([...done].filter((s) => !solvedToday.has(s))), solvedToday, units,
+      unitsDone: new Set(units.filter((u) => window.Site.unitDone(progress[u.id])).map((u) => u.id)) }), { storiesLeft: left(c), roleId: profile().role });
+    const box = $("days"); box.textContent = "";
+    for (const d of plan.days.slice(0, 7)) {
+      const row = el("div"), what = el("div");
+      row.append(el("b", "", d.date === today ? "Today" : day(d.date, { weekday: "short", day: "numeric" })), what);
+      const some = d.problems.length > 3 ? d.problems.slice(0, 2) : d.problems; // the whole plan is on Home
+      for (const p of some) what.append(link(p.title, (p.unit ? "unit.html?u=" : "problem.html?p=") + p.slug));
+      if (some.length < d.problems.length) what.append(el("span", "small", `and ${d.problems.length - some.length} more`));
+      if (d.practice) { const a = link(`${d.practice.title}, ${d.practice.minutes} min`, d.practice.href); a.className = "practice"; what.append(a); }
+      box.append(row);
+    }
+    $("tight").hidden = plan.fits || !plan.needMinutes;
+    $("tight").textContent = `This needs about ${plan.needMinutes} minutes a day to finish before your interview. A later date or a shorter list on your profile makes it lighter.`;
+    const days = plan.daysLeft;
+    $("lead").textContent = days == null ? "Add your interview date and the plan works back from it."
+      : days < 0 ? "That date has passed. Set a new one below." : days === 0 ? "It's today. Read your stories and go well." : `${days} day${days === 1 ? "" : "s"} to go.`;
+  }
+
+  // ---- What to expect ----
+  function drawExpect(c) {
+    const { guide, stages } = Prep.stagesFor(c, profile().role);
+    $("expect").hidden = !c.tips.length;
+    if (!c.tips.length) return;
+    $("company-note").hidden = !c.note; $("company-note").textContent = c.note || "";
+    $("stages").hidden = !stages.length;
+    $("checked").textContent = `From ${c.name}'s own ${guide ? `${guide} guide` : "careers pages"}, read on ${day(c.checked, { day: "numeric", month: "long", year: "numeric" })}. Your recruiter knows your exact process.`;
+    $("stages").textContent = $("tips").textContent = $("videos").textContent = "";
+    for (const s of stages) { const li = el("li"); li.append(el("h3", "", s.title), el("p", "", s.text), link("Source", s.url)); $("stages").append(li); }
+    for (const t of c.tips) { const li = el("li", "", t.text + " "); li.append(link("Source", t.url)); $("tips").append(li); }
+    for (const v of c.videos) { const li = el("li"); li.append(link(v.title, v.url)); $("videos").append(li); }
+  }
+
+  // ---- The role: rounds, tasks and basics ----
+  function drawRole(r) {
+    $("round-list").textContent = $("tasks").textContent = $("basic-list").textContent = "";
+    for (const x of r.rounds) { const li = el("li"); li.append(el("h3", "", x.title), el("p", "", x.what), el("p", "small", "They look for: " + x.tests[0].toLowerCase() + x.tests.slice(1)), link(...x.go)); $("round-list").append(li); }
+    for (const [what, name, url] of r.basics) { const li = el("li", "", what + ": "); li.append(link(name, url)); $("basic-list").append(li); }
+    for (const t of r.tasks) {
+      const box = el("article", "panel task"), head = el("div", "section-head"), row = el("div", "row"), go = el("button", "btn"), clock = el("b", "mock-clock");
+      head.append(el("h3", "", t.title), el("span", "small", `${t.lang}, ${t.minutes} min`));
+      box.append(head, el("p", "", t.brief));
+      if (t.code) { const pre = el("pre", "code"); pre.tabIndex = 0; pre.append(el("code", "", t.code)); box.append(pre); }
+      go.type = "button"; go.dataset.task = t.id; clock.dataset.clock = t.id; clock.setAttribute("role", "timer");
+      go.addEventListener("click", () => {
+        const on = (read(Prep.TASK_KEY, null) || {}).id === t.id;
+        write(Prep.TASK_KEY, on ? null : { id: t.id, endAt: Date.now() + t.minutes * 60000 }); tick();
+      });
+      row.append(go, clock); box.append(row);
+      const d = el("details", "why"), ul = el("ul");
+      d.append(el("summary", "", t.answers ? "What's wrong with it" : "Mark your own work"), ul);
+      for (const a of t.answers || t.done) { const li = el("li"); a.split("`").forEach((part, i) => li.append(i % 2 ? el("code", "", part) : part)); ul.append(li); }
+      box.append(d); $("tasks").append(box);
+    }
+    tick();
+  }
+  // One task clock at a time. It keeps going if you leave the page.
+  function tick() {
+    const now = read(Prep.TASK_KEY, null);
+    for (const go of document.querySelectorAll("[data-task]")) go.textContent = now && now.id === go.dataset.task ? "Stop the clock" : "Start the clock";
+    for (const c of document.querySelectorAll("[data-clock]")) {
+      const on = now && now.id === c.dataset.clock, left = on ? Math.round((now.endAt - Date.now()) / 1000) : 0, t = Math.abs(left);
+      c.hidden = !on; c.classList.toggle("over", on && left < 0);
+      c.textContent = `${left < 0 ? "+" : ""}${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    }
+  }
+  setInterval(tick, 1000);
+
+  // ---- Stories ----
+  const PARTS = [["s", "Situation"], ["t", "Task"], ["a", "Activity: what you did"], ["r", "Result"]];
+  function drawStories(c) {
+    const box = $("story-list"), saved = read(Prep.STORIES_KEY, {}); box.textContent = "";
+    for (const p of c.prompts) {
+      const d = el("details"), sum = el("summary", "", p.title), state = el("span", "pill");
+      const mark = () => { const ok = Prep.written(read(Prep.STORIES_KEY, {})[p.id]); state.textContent = ok ? "Written" : "To write"; state.classList.toggle("solved", ok); };
+      sum.append(state); d.append(sum);
+      const form = el("div", "field-set story"); form.append(el("p", "small", (p.theme ? `Shows ${p.theme}. ` : "") + p.hint));
+      for (const [k, name] of PARTS) {
+        const l = el("label", "", name), t = el("textarea", "field"); t.rows = k === "a" ? 4 : 2; t.value = (saved[p.id] || {})[k] || "";
+        t.addEventListener("input", () => { const all = read(Prep.STORIES_KEY, {}); all[p.id] = { ...(all[p.id] || {}), [k]: t.value }; write(Prep.STORIES_KEY, all); mark(); });
+        t.addEventListener("change", () => drawDays(c));
+        l.append(t); form.append(l);
+      }
+      mark(); d.append(form); box.append(d);
+    }
+  }
+  $("copy").addEventListener("click", async () => {
+    const c = Prep.company(profile().company), all = read(Prep.STORIES_KEY, {});
+    const text = c.prompts.filter((p) => all[p.id]).map((p) => [p.title, ...PARTS.map(([k, n]) => `${n}: ${all[p.id][k] || ""}`)].join("\n")).join("\n\n");
+    let said = "Nothing written yet";
+    if (text) try { await navigator.clipboard.writeText(text); said = "Copied"; } catch (_) { said = "Couldn't copy"; }
+    $("copy").textContent = said; setTimeout(() => { $("copy").textContent = "Copy them all"; }, 2000);
+  });
+
+  let shown = null, shownRole = null;
+  function draw() {
+    const me = profile(), c = me && Prep.company(me.company);
+    $("picked").hidden = !c;
+    if (!c) { $("lead").textContent = "Pick a company to see its rounds, get a day-by-day plan and run mock interviews."; return; }
+    drawMock(); drawLast(); drawDays(c);
+    const r = Prep.role(me.role);
+    if (shown !== c.id || shownRole !== r.id) drawExpect(c);
+    if (shownRole !== r.id) { drawRole(r); shownRole = r.id; }
+    if (shown !== c.id) { drawStories(c); shown = c.id; } // not on every change: it would close what you're reading
+  }
+  window.addEventListener("sheetcode:changed", () => setTimeout(draw));
+  window.Sync.onChange(() => { if (!$("goal").contains(document.activeElement)) drawGoal(); draw(); });
+  drawGoal(); draw();
+  if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+})();
+</script>
+</body>
+</html>

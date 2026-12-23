@@ -75,12 +75,23 @@
       if (!fits) needMinutes = avail > 0 ? Math.ceil(needTotal / avail / 5) * 5 : null;
     }
 
-    // Too much for your pace: spread every problem evenly over the learning days you have (and say so), rather
+    // The minutes can fit in total and still not fit day by day: two 35-minute problems don't share a 60-minute day,
+    // so 25 minutes of it go unused. Fill the days one by one to find out.
+    const packs = () => {
+      let day = 1, used = 0;
+      for (const p of todo) {
+        if (used && used + cost(p) > pace) { day++; used = 0; }
+        used += cost(p);
+      }
+      return day <= learnDays(lastDay);
+    };
+
+    // Too much for your pace, or it won't pack into the days: spread every problem evenly over the learning days you have (and say so), rather
     // than drop the ones past the date. Problem k goes on the learning day where its running total of minutes
     // falls, so each day carries about the same load and the last problem lands on the last learning day.
     const perDay = fits ? pace : (needMinutes || pace);
     let spread = null;
-    if (!fits && lastDay != null && learnDays(lastDay) > 0) {
+    if (lastDay != null && learnDays(lastDay) > 0 && (!fits || !packs())) {
       const avail = learnDays(lastDay);
       spread = [];
       let before = 0;

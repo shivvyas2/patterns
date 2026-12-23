@@ -223,7 +223,7 @@ def make_course(problems):
 
 
 APP_PAGES = {"course.html", "unit.html", "home.html", "problems.html", "problem.html", "patterns.html", "drills.html", "flashcards.html",
-             "progress.html", "profile.html"}
+             "progress.html", "profile.html", "prep.html"}
 
 
 # Pages with no link of their own light up the page they belong to.

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=1370eadc">
+<link rel="stylesheet" href="theme.css?v=a75af3c0">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
@@ -24,6 +24,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
   <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span class="who-text"><b id="who-name">Guest</b><small id="who-sub">Not signed in</small></span></a>
   <nav class="side-nav" aria-label="Pages">
     <a href="home.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="prep.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg><span>Interview prep</span></a>
     <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Course</span></a>
     <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
     <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pattern lab</span></a>
@@ -85,10 +86,13 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
   </section>
 </div>
 <script src="problems-data.js?v=96b20bcb"></script>
-<script src="site.js?v=9add3d31"></script>
+<script src="site.js?v=f8f4d2d7"></script>
 <script src="sync.js?v=93d78be5" data-auth="vendor/auth.js?v=736a078b"></script>
 <script src="course-data.js?v=59361d5a"></script>
-<script src="plan.js?v=64e50427"></script>
+<script src="plan.js?v=1d6d98b0"></script>
+<script src="prep-data.js?v=e1192449"></script>
+<script src="prep-roles.js?v=464d2d10"></script>
+<script src="prep.js?v=772cfb2f"></script>
 <script src="avatars.js?v=49db6df9"></script>
 <script src="shell.js?v=a2c3b0f7"></script>
 <script>
@@ -114,7 +118,11 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
     const solvedToday = new Set(activity().filter((e) => e.type === "solve" && e.day === today).map((e) => e.slug));
     const done = solved();
     const before = new Set([...done].filter((s) => !solvedToday.has(s)));
-    const plan = window.Plan.buildPlan({ goal: me, problems: P.problems, patterns: P.patterns, solved: before, solvedToday, units: (window.COURSE && window.COURSE.units) || [], unitsDone: new Set(Object.entries(window.Site.courseProgress()).filter(([, u]) => window.Site.unitDone(u)).map(([k]) => k)) });
+    let plan = window.Plan.buildPlan({ goal: me, problems: P.problems, patterns: P.patterns, solved: before, solvedToday, units: (window.COURSE && window.COURSE.units) || [], unitsDone: new Set(Object.entries(window.Site.courseProgress()).filter(([, u]) => window.Site.unitDone(u)).map(([k]) => k)) });
+
+    // Preparing for a company adds mock interviews and stories to the days.
+    const company = window.Prep.company(me.company);
+    if (company) plan = window.Prep.withPractice(plan, { storiesLeft: window.Prep.storiesLeft(company, read(window.Prep.STORIES_KEY, {})), roleId: me.role });
 
     const days = plan.daysLeft;
     $("countdown").textContent = (days == null ? "No interview date set. " : days < 0 ? "Your interview date has passed. Set a new one in your goal. "
@@ -132,10 +140,12 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
       a.append(el("span", "tick", p.done ? "✓" : ""), el("span", "t", p.title), el("span", "pill " + (p.unit ? "draft" : "diff-" + p.difficulty.toLowerCase()), p.unit ? "Course" : p.difficulty), el("span", "mins", `~${p.minutes} min`));
       li.append(a); list.append(li);
     }
-    if (d0 && !d0.problems.length) list.append(el("li", "", d0.kind === "light" ? "No new problems today. Skim your flashcards and sleep well." : "Flashcards today, and nothing new."));
+    const extra = d0 && d0.practice;
+    if (extra) { const li = el("li"), a = el("a"); a.href = extra.href; a.append(el("span", "tick"), el("span", "t", extra.title), el("span", "mins", `~${extra.minutes} min`)); li.append(a); list.append(li); }
+    if (d0 && !d0.problems.length && !extra) list.append(el("li", "", d0.kind === "light" ? "No new problems today. Skim your flashcards and sleep well." : "Flashcards today, and nothing new."));
     const nextUp = d0 && d0.problems.find((p) => !p.done);
-    $("go").href = nextUp ? (nextUp.unit ? "unit.html?u=" : "problem.html?p=") + nextUp.slug : "flashcards.html";
-    $("go").textContent = nextUp ? `Start ${nextUp.title}` : "Review flashcards";
+    $("go").href = nextUp ? (nextUp.unit ? "unit.html?u=" : "problem.html?p=") + nextUp.slug : extra ? extra.href : "flashcards.html";
+    $("go").textContent = nextUp ? `Start ${nextUp.title}` : extra ? extra.title : "Review flashcards";
 
     // Tiles
     const inList = P.problems.filter((p) => me.list === "all" || (p.lists || []).includes(me.list));
@@ -174,7 +184,8 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
         row.append(el("span", "when", fmt(d.date, { weekday: "short", month: "short", day: "numeric" })));
         const what = el("span", "what");
         for (const p of d.problems) { const a = el("a", done.has(p.slug) ? "solved" : "", p.title); a.href = (p.unit ? "unit.html?u=" : "problem.html?p=") + p.slug; what.append(a); }
-        if (!d.problems.length) what.append(el("span", "small", d.kind === "light" ? "Rest. Skim your flashcards." : "Flashcards only."));
+        if (d.practice) { const a = el("a", "practice", d.practice.title); a.href = d.practice.href; what.append(a); }
+        else if (!d.problems.length) what.append(el("span", "small", d.kind === "light" ? "Rest. Skim your flashcards." : "Flashcards only."));
         row.append(what); box.append(row);
       }
       weeks.append(box);

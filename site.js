@@ -156,7 +156,7 @@
   const KEYS = ["patterns-solved.v1", "patterns-code.v1", "patterns-code.v2", "patterns-cards.v1", LOG_KEY, PROFILE_KEY, COURSE_KEY];
   // Signing out on a shared browser: forget this person's progress here (it's safe in their account).
   function clearProgress() {
-    for (const k of [...KEYS, "patterns-cases.v1"]) { try { localStorage.removeItem(k); } catch (_) { /* storage may be off */ } }
+    for (const k of [...KEYS, "patterns-cases.v1", "sheetcode-mock.v1", "sheetcode-mocks.v1", "sheetcode-task.v1"]) { try { localStorage.removeItem(k); } catch (_) { /* storage may be off */ } }
     window.dispatchEvent(new Event("sheetcode:changed"));
   }
 
