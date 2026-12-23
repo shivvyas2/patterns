@@ -7,8 +7,9 @@
   try { signedIn = !!(JSON.parse(localStorage.getItem("sheetcode-sync.v1") || "{}").signedIn); } catch (_) { /* storage off */ }
   if (signedIn) return;
   var page = location.pathname.split("/").pop() || "index.html";
+  if (page.indexOf(".") < 0) page += ".html"; // short addresses: /problems is problems.html (vercel.json)
   var slug = new URLSearchParams(location.search).get("p");
-  if (page.replace(".html", "") === "problem" && slug && TRIAL[slug]) return;
+  if (page === "problem.html" && slug && TRIAL[slug]) return;
   var next = page + location.search + location.hash;
   location.replace("signup.html?next=" + encodeURIComponent(next));
 })();
