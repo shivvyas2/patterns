@@ -7,19 +7,23 @@
 <title>Problem · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=cd6557ab">
+<link rel="stylesheet" href="theme.css?v=1370eadc">
 </head>
-<body class="app">
+<body class="app work">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
+<script>/* before the first paint, so the page doesn't jump: folded sidebar and dark mode */
+try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem starts folded, for room, until you choose
+  if (fold === "1" || (fold === null && document.body.classList.contains("work"))) document.body.classList.add("side-collapsed");
+  if (localStorage.getItem("round1-look") === "dark") document.documentElement.setAttribute("data-look", "dark"); } catch (_) { /* storage off */ }</script>
 <aside class="side" id="side" aria-label="Sheetcode">
   <a class="brand" href="home.html"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="cell on" x="11" y="2" width="8" height="8" rx="2.5"/><rect class="cell" x="2" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="20" y="11" width="8" height="8" rx="2.5"/><rect class="cell" x="11" y="20" width="8" height="8" rx="2.5"/></svg><span>Sheetcode</span></a>
   <button type="button" class="side-min" id="side-min" aria-pressed="false" aria-label="Collapse the menu" title="Collapse the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg></button>
   <button type="button" class="btn side-toggle" id="side-toggle" aria-expanded="false" aria-controls="side">Menu</button>
-  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span><b id="who-name">Guest</b><small id="who-sub">Practising in this browser</small></span></a>
+  <a class="who" id="who" href="profile.html"><span class="avatar" id="who-avatar">?</span><span class="who-text"><b id="who-name">Guest</b><small id="who-sub">Not signed in</small></span></a>
   <nav class="side-nav" aria-label="Pages">
     <a href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
     <a href="course.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/></svg><span>Course</span></a>
-    <a href="problems.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
+    <a href="problems.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span></a>
     <a href="patterns.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Pattern lab</span></a>
     <a href="drills.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Drills</span></a>
     <a href="flashcards.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Flashcards</span></a>
@@ -28,121 +32,111 @@
   </nav>
   <div class="goal-card" id="goal-card"><span>No interview date yet.</span><a href="profile.html">Set your goal</a></div>
   <div class="side-foot">
-    <button type="button" class="btn" id="look-side">Switch to dark</button>
-    <a class="btn" id="auth-link" href="login.html">Log in</a>
+    <button type="button" class="btn" id="look-side" title="Switch to dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/></svg><span>Dark</span></button>
+    <a class="btn" id="auth-link" href="login.html" title="Log in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M4 12h11M11 8l4 4-4 4"/></svg><span>Log in</span></a>
   </div>
 </aside>
 <!-- /shell -->
 <div class="wrap">
-  <header class="top">
-    <div class="top-row">
-      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sheetcode</a>
-      <nav class="site-nav" aria-label="Pages">
-        <a href="problems.html">Problems</a>
-        <a href="patterns.html">Pattern lab</a>
-        <a href="drills.html">Drills</a>
-        <a href="flashcards.html">Flashcards</a>
-        <a href="progress.html">Progress</a>
-      </nav>
-      <span class="bar"><button type="button" class="btn" id="look">Switch to dark</button></span>
-    </div>
-    <p class="small"><a id="back" href="problems.html">All problems</a> · <span id="pattern-name"></span></p>
+  <header class="work-head">
+    <a id="back" href="problems.html" title="All problems in this pattern">Problems</a>
     <h1 id="title"></h1>
     <div class="row" id="meta"></div>
-    <p class="lede" id="summary"></p>
+    <div class="side-switch" id="side-switch" role="group" aria-label="Show">
+      <button type="button" data-side="problem" aria-pressed="true">Problem</button>
+      <button type="button" data-side="code" aria-pressed="false">Code</button>
+    </div>
   </header>
 
-  <div class="cols">
-    <section class="panel lime" aria-labelledby="h-cue">
-      <h3 id="h-cue">Listen for</h3>
-      <ul class="chips" id="cues"></ul>
-      <h3>The idea</h3>
-      <p id="idea"></p>
-    </section>
-    <section class="panel" aria-labelledby="h-app">
-      <h3 id="h-app">Approaches</h3>
-      <ol class="approaches" id="approaches"></ol>
-    </section>
-  </div>
-
-  <!-- Watch and try: the video or the walkthrough on the left, a scratch pad beside it. -->
-  <div class="watch-try" id="study">
-    <div class="watch-try-main">
-      <div class="study-tabs" role="tablist" aria-label="Learn it" id="study-tabs" hidden>
-        <button type="button" role="tab" id="tab-watch" aria-selected="true" aria-controls="watch">Video</button>
-        <button type="button" role="tab" id="tab-walk" aria-selected="false" aria-controls="walk">Walkthrough</button>
+  <div class="split" id="split" data-show="problem">
+    <section class="pane pane-left" aria-label="The problem">
+      <div class="pane-tabs" id="work-tabs" role="tablist" aria-label="About this problem">
+        <button type="button" role="tab" id="t-problem" data-tab="problem" aria-selected="true" aria-controls="p-problem">Problem</button>
+        <button type="button" role="tab" id="t-learn" data-tab="learn" aria-selected="false" aria-controls="p-learn" tabindex="-1">Learn</button>
+        <button type="button" role="tab" id="t-hints" data-tab="hints" aria-selected="false" aria-controls="p-hints" tabindex="-1">Hints</button>
+        <button type="button" role="tab" id="t-notes" data-tab="notes" aria-selected="false" aria-controls="p-notes" tabindex="-1">Notes</button>
       </div>
-      <section class="panel" id="watch" aria-labelledby="h-watch" hidden>
-        <div class="section-head"><h2 id="h-watch">Watch it explained</h2><span class="small" id="video-credit"></span></div>
-        <div class="player" id="video"></div>
-      </section>
-      <section class="panel walk" id="walk" hidden></section>
-    </div>
-    <section class="panel scratch" aria-labelledby="h-scratch">
-      <div class="section-head"><h2 id="h-scratch">Scratch pad</h2>
-        <span class="row"><button type="button" class="btn" id="scratch-copy">Copy</button><button type="button" class="btn" id="scratch-clear">Clear</button></span></div>
-      <p class="small">Try ideas while you watch. Nothing here is run or checked; it's kept in this browser for this problem.</p>
-      <textarea id="scratch" spellcheck="false" aria-label="Scratch pad" rows="14"></textarea>
-    </section>
-  </div>
+      <div class="pane-body" id="pane-body">
+        <div class="pane-page" id="p-problem" role="tabpanel" aria-labelledby="t-problem">
+          <p class="statement" id="summary"></p>
+          <div class="row"><a class="btn" id="lc-open" target="_blank" rel="noopener">Read it on LeetCode</a></div>
+          <section id="examples" hidden><h2>Examples</h2></section>
+          <section><h2>Follow-up questions</h2><div class="folds" id="followups"></div></section>
+          <section><h2>Try next</h2><ul class="next-list" id="related"></ul></section>
+          <p class="small">The official problem statement is on LeetCode. The explanation, solution and checks here are original.</p>
+        </div>
 
-  <section class="panel solve" aria-labelledby="h-solve">
-    <div class="section-head">
-      <h2 id="h-solve">Solve it</h2>
-      <span class="row">
+        <div class="pane-page" id="p-learn" role="tabpanel" aria-labelledby="t-learn" hidden>
+          <div class="study-tabs" role="tablist" aria-label="Ways to learn it" id="study-tabs" hidden>
+            <button type="button" role="tab" id="tab-watch" data-tab="watch" aria-controls="watch">Video</button>
+            <button type="button" role="tab" id="tab-walk" data-tab="walk" aria-controls="walk">Walkthrough</button>
+            <button type="button" role="tab" id="tab-mine" data-tab="mine" aria-controls="my-walk" hidden>Your code</button>
+          </div>
+          <section id="watch" role="tabpanel" aria-labelledby="tab-watch" hidden>
+            <div class="player" id="video"></div>
+            <p class="small" id="video-credit"></p>
+          </section>
+          <section class="walk" id="walk" role="tabpanel" aria-labelledby="tab-walk" hidden></section>
+          <section class="walk" id="my-walk" role="tabpanel" aria-labelledby="tab-mine" hidden></section>
+          <p class="small" id="learn-none" hidden>There's no video or walkthrough for this one yet.</p>
+        </div>
+
+        <div class="pane-page" id="p-hints" role="tabpanel" aria-labelledby="t-hints" hidden>
+          <p class="small">Open these one at a time, and go back to your code after each.</p>
+          <div class="folds">
+            <details><summary>What to listen for</summary><ul class="chips" id="cues"></ul></details>
+            <details><summary>The idea</summary><p id="idea"></p></details>
+            <details><summary>Traps</summary><ul class="trap-list" id="traps"></ul></details>
+            <details><summary>Approaches, with their costs</summary><ol class="approaches" id="approaches"></ol></details>
+          </div>
+        </div>
+
+        <div class="pane-page" id="p-notes" role="tabpanel" aria-labelledby="t-notes" hidden>
+          <section aria-labelledby="h-scratch">
+            <div class="section-head"><h2 id="h-scratch">Scratch pad</h2>
+              <span class="row"><button type="button" class="quiet" id="scratch-copy">Copy</button><button type="button" class="quiet" id="scratch-clear">Clear</button></span></div>
+            <p class="small">Kept in this browser for this problem. Nothing here is run or checked.</p>
+            <textarea id="scratch" spellcheck="false" aria-label="Scratch pad" rows="12"></textarea>
+          </section>
+          <section aria-labelledby="h-cards">
+            <div class="section-head"><h2 id="h-cards">Flashcards</h2><a class="quiet" id="study-cards" href="flashcards.html">Review these</a></div>
+            <div class="cards" id="cards"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Resize the two sides" aria-valuemin="28" aria-valuemax="68" aria-valuenow="46" tabindex="0" title="Drag to resize, double-click to reset"></div>
+
+    <section class="pane solve" aria-label="Your code">
+      <div class="pane-bar">
         <label class="lang-pick"><span class="visually-hidden">Language</span><select id="lang"><option value="python">Python3</option><option value="javascript">JavaScript</option><option value="java">Java</option></select></label>
-        <a class="btn" id="lc-open" target="_blank" rel="noopener">Open on LeetCode</a>
-        <button type="button" class="btn" id="reset">Start over</button>
-        <button type="button" class="btn" id="show">Show the solution</button>
-        <button type="button" class="btn" id="walk-mine" title="Trace your code on the selected test case">Walk through my code</button>
-        <button type="button" class="btn" id="run" title="Ctrl or Cmd + '">Run</button>
-        <button type="button" class="btn primary" id="submit" title="Ctrl or Cmd + Enter">Submit</button>
-      </span>
-    </div>
-    <p class="small" id="solve-help">Set up as on LeetCode. Run tries your code on the test cases below, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python.</p>
-    <textarea id="editor" spellcheck="false" aria-label="Your code" rows="16"></textarea>
-    <pre class="code" id="other-solution" hidden></pre>
-    <div class="console">
-      <div class="console-tabs" role="tablist">
-        <button type="button" role="tab" id="tab-cases" aria-selected="true">Testcase</button>
-        <button type="button" role="tab" id="tab-result" aria-selected="false">Test result</button>
+        <button type="button" class="quiet" id="walk-mine" title="Trace your code on the selected test case">Walk through my code</button>
+        <button type="button" class="quiet" id="show">Show the solution</button>
+        <button type="button" class="quiet" id="reset">Start over</button>
       </div>
-      <div id="cases-pane" role="tabpanel">
-        <div class="case-tabs" id="case-tabs"></div>
-        <div id="case-fields"></div>
+      <textarea id="editor" spellcheck="false" aria-label="Your code" rows="16"></textarea>
+      <pre class="code" id="other-solution" hidden></pre>
+      <div class="console">
+        <div class="console-bar">
+          <div class="console-tabs" role="tablist" aria-label="Test cases and results">
+            <button type="button" role="tab" id="tab-cases" data-tab="cases" aria-selected="true" aria-controls="cases-pane">Testcase</button>
+            <button type="button" role="tab" id="tab-result" data-tab="result" aria-selected="false" aria-controls="result">Test result</button>
+          </div>
+          <button type="button" class="btn" id="run" title="Ctrl or Cmd + '">Run</button>
+          <button type="button" class="btn primary" id="submit" title="Ctrl or Cmd + Enter">Submit</button>
+        </div>
+        <div class="console-body">
+          <div id="cases-pane" role="tabpanel" aria-labelledby="tab-cases">
+            <div class="case-tabs" id="case-tabs"></div>
+            <div id="case-fields"></div>
+          </div>
+          <div id="result" role="tabpanel" aria-labelledby="tab-result" aria-live="polite" hidden></div>
+          <p class="small" id="solve-help"></p>
+        </div>
       </div>
-      <div id="result" role="tabpanel" aria-live="polite" hidden></div>
-    </div>
-    <div class="walk my-walk" id="my-walk" hidden></div>
-  </section>
-
-  <div class="cols">
-    <section class="panel coral-soft" aria-labelledby="h-traps">
-      <h3 id="h-traps">Traps</h3>
-      <ul class="trap-list" id="traps"></ul>
-    </section>
-    <section class="panel" aria-labelledby="h-follow">
-      <h3 id="h-follow">Follow-up questions</h3>
-      <div id="followups"></div>
     </section>
   </div>
-
-  <section class="panel" aria-labelledby="h-cards">
-    <div class="section-head">
-      <h3 id="h-cards">Flashcards</h3>
-      <a class="btn" id="study" href="flashcards.html">Review these</a>
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <section class="panel soft" aria-labelledby="h-rel">
-    <h3 id="h-rel">Try next</h3>
-    <ul class="row" id="related"></ul>
-  </section>
-
-  <footer class="small foot-note">
-    The official problem statement is on LeetCode. The explanation, solution and checks here are original.
-  </footer>
 </div>
 
 <script src="vendor/editor.js?v=eb698044"></script>
@@ -152,31 +146,29 @@
 <script src="course-data.js?v=59361d5a"></script>
 <script src="plan.js?v=64e50427"></script>
 <script src="avatars.js?v=49db6df9"></script>
-<script src="shell.js?v=9286ed85"></script>
+<script src="shell.js?v=a2c3b0f7"></script>
 <script src="player.js?v=eae2ccaf"></script>
 <script src="js-runner.js?v=b9b51f6d"></script>
 <script src="java-runner.js?v=294c0753"></script>
+<script src="work.js?v=0819089b"></script>
 <script src="walk.js?v=c9f54035"></script>
 <script>
 (function () {
   const { $, el, read, write, look, PATTERN_NAME, LIST_NAME, solved, markSolved, run } = window.Site;
-  look($("look"));
+  look(null);
   const P = window.PROBLEMS;
   const slug = new URLSearchParams(location.search).get("p");
   const p = P.problems.find((x) => x.slug === slug);
-  if (!p) { $("title").textContent = "Problem not found"; $("summary").innerHTML = '<a href="problems.html">See all 100 problems</a>'; return; }
+  if (!p) { $("title").textContent = "Problem not found"; $("split").hidden = $("side-switch").hidden = true; return; }
   const bySlug = Object.fromEntries(P.problems.map((x) => [x.slug, x]));
 
   document.title = `${p.number}. ${p.title} · Sheetcode`;
   $("title").textContent = `${p.number}. ${p.title}`;
-  $("pattern-name").textContent = PATTERN_NAME()[p.pattern];
+  $("back").textContent = PATTERN_NAME()[p.pattern];
   $("back").href = "problems.html?pattern=" + p.pattern;
   const meta = $("meta");
   meta.appendChild(el("span", "pill diff-" + p.difficulty.toLowerCase(), p.difficulty));
   for (const l of p.lists) meta.appendChild(el("span", "pill", LIST_NAME[l]));
-  const lc = el("a", "btn", p.premium ? "Read it on LeetCode (Premium)" : "Read it on LeetCode");
-  lc.href = p.url; lc.target = "_blank"; lc.rel = "noopener";
-  meta.appendChild(lc);
   if (solved().has(p.slug)) meta.appendChild(el("span", "pill solved", "Solved"));
   $("summary").textContent = p.summary;
   for (const c of p.cues) $("cues").appendChild(el("li", "chip", c));
@@ -190,7 +182,7 @@
   }
   for (const t of p.traps) $("traps").appendChild(el("li", "", t));
   for (const f of p.followups) {
-    const d = el("details", "follow");
+    const d = el("details");
     d.appendChild(el("summary", "", f.q));
     d.appendChild(el("p", "", f.a));
     $("followups").appendChild(d);
@@ -205,36 +197,34 @@
     card.addEventListener("click", () => { back.hidden = !back.hidden; });
     $("cards").appendChild(card);
   }
-  $("study").href = "flashcards.html?p=" + p.slug;
+  $("study-cards").href = "flashcards.html?p=" + p.slug;
   for (const r of p.related) {
     const q = bySlug[r];
     if (!q) continue;
-    const li = el("li"), a = el("a", "btn", q.title);
+    const li = el("li"), a = el("a", "", q.title);
     a.href = "problem.html?p=" + r;
     li.appendChild(a);
     $("related").appendChild(li);
   }
 
-  // Video and walkthrough share the left column. With both, tabs pick one; the walkthrough is built the first
-  // time it's shown, so its 3D view measures a visible box.
+  // Learn: the video, the walkthrough, and later a walkthrough of your own code. The walkthrough is built the first
+  // time it's in view, so its 3D view measures a visible box.
   let walkMounted = false;
-  function showStudy(which) {
-    $("watch").hidden = which !== "watch";
-    $("walk").hidden = which !== "walk";
-    $("tab-watch").setAttribute("aria-selected", String(which === "watch"));
-    $("tab-walk").setAttribute("aria-selected", String(which === "walk"));
-    if (which === "walk" && !walkMounted) { walkMounted = true; mountWalk($("walk"), p.slug); }
-  }
+  const mountStudy = () => {
+    if (walkMounted || $("walk").hidden || $("p-learn").hidden) return;
+    walkMounted = true; mountWalk($("walk"), p.slug, { level: "h2" });
+  };
+  const showStudy = window.Work.tabs($("study-tabs"), mountStudy);
+  $("t-learn").addEventListener("click", mountStudy);
+  $("work-tabs").addEventListener("keyup", mountStudy);
+  $("tab-watch").hidden = !p.video;
+  $("tab-walk").hidden = !p.walk;
+  $("study-tabs").hidden = !(p.video && p.walk);
   if (p.video) {
     mountPlayer($("video"), { id: p.video, title: `${p.title} explained` });
     $("video-credit").textContent = "Video on YouTube by its creator";
   }
-  if (p.video && p.walk) {
-    $("study-tabs").hidden = false;
-    $("tab-watch").addEventListener("click", () => showStudy("watch"));
-    $("tab-walk").addEventListener("click", () => showStudy("walk"));
-  }
-  if (p.video) showStudy("watch"); else if (p.walk) showStudy("walk");
+  if (p.video) showStudy("watch"); else if (p.walk) showStudy("walk"); else $("learn-none").hidden = false;
 
   // Scratch pad: per problem, coloured like the main editor and in the same language.
   const SCRATCH_KEY = "patterns-scratch.v1";
@@ -275,10 +265,10 @@
     $("show").dataset.shown = "0"; $("other-solution").hidden = true;
     const help = $("solve-help");
     help.textContent = lang === "python"
-      ? "Set up as on LeetCode. Run tries your code on the test cases below, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python."
+      ? "Set up as on LeetCode. Run tries your code on your test cases, which you can edit or add to. Submit runs every hidden check. It all runs in your browser; the first run takes a few seconds to start Python."
       : lang === "javascript"
-        ? "Set up as on LeetCode. Run tries your code on the test cases below; Submit runs every hidden check. Your JavaScript runs in your browser, and a loop that never ends is stopped after a few seconds."
-        : "Set up as on LeetCode, with java.util already imported. Run tries your code on the test cases below; Submit runs every hidden check. Java compiles and runs in your browser; the first run downloads Java, which takes a while, and later runs take about a second. ";
+        ? "Set up as on LeetCode. Run tries your code on your test cases; Submit runs every hidden check. Your JavaScript runs in your browser, and a loop that never ends is stopped after a few seconds."
+        : "Set up as on LeetCode, with java.util already imported. Run tries your code on your test cases; Submit runs every hidden check. Java compiles and runs in your browser; the first run downloads Java, which takes a while, and later runs take about a second. ";
     if (lang === "java") {
       const credit = el("a", "", "Built with CheerpJ"); credit.href = "https://cheerpj.com/"; credit.target = "_blank"; credit.rel = "noopener";
       help.append(credit, ".");
@@ -292,7 +282,7 @@
   });
   applyLang();
   $("lc-open").href = p.url;
-  if (p.premium) $("lc-open").textContent = "Open on LeetCode (Premium)";
+  if (p.premium) $("lc-open").textContent = "Read it on LeetCode (Premium)";
   editor.addEventListener("input", () => { if ($("show").dataset.shown === "1" && lang === "python") return; saved[codeKey()] = editor.value; write(KEY, saved); });
   editor.addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
@@ -322,14 +312,7 @@
   });
 
   // Console tabs, as on LeetCode.
-  function tab(which) {
-    $("tab-cases").setAttribute("aria-selected", String(which === "cases"));
-    $("tab-result").setAttribute("aria-selected", String(which === "result"));
-    $("cases-pane").hidden = which !== "cases";
-    $("result").hidden = which !== "result";
-  }
-  $("tab-cases").addEventListener("click", () => tab("cases"));
-  $("tab-result").addEventListener("click", () => tab("result"));
+  const tab = window.Work.tabs(document.querySelector(".console-tabs"));
 
   // Test cases: LeetCode's examples to start; edit them or add your own. Kept per problem.
   const CASE_KEY = "patterns-cases.v1";
@@ -351,11 +334,11 @@
     add.addEventListener("click", () => { if (cases.length < 10) { cases.push([...cases[pick]]); pick = cases.length - 1; saveCases(); drawCases(); } });
     tabs.appendChild(add);
     if (cases.length > 1) {
-      const del = el("button", "case-tab ghost", "Remove this case"); del.type = "button";
+      const del = el("button", "case-tab ghost", "Remove"); del.type = "button"; del.title = "Remove this case";
       del.addEventListener("click", () => { cases.splice(pick, 1); pick = Math.max(0, pick - 1); saveCases(); drawCases(); });
       tabs.appendChild(del);
     }
-    const back = el("button", "case-tab ghost", "Reset cases"); back.type = "button";
+    const back = el("button", "case-tab ghost", "Reset"); back.type = "button"; back.title = "Go back to the original cases";
     back.addEventListener("click", () => { cases = lcSetup.spec.examples.map((c) => [...c]); pick = 0; delete allCases[p.slug]; write(CASE_KEY, allCases); drawCases(); });
     tabs.appendChild(back);
     const box = $("case-fields"); box.textContent = "";
@@ -370,6 +353,16 @@
     });
   }
   if (lcSetup) drawCases();
+  // The first examples, with their answers where the build recorded them.
+  if (lcSetup) window.JSRunner.loadCases(p.slug).catch(() => null).then((port) => {
+    const answers = new Map(((port && port.cases) || []).map((c) => [JSON.stringify(c.args), c.expected]));
+    for (const lines of lcSetup.spec.examples.slice(0, 2)) {
+      let answer;
+      try { answer = answers.get(JSON.stringify(lines.map((t) => JSON.parse(t)))); } catch (_) { /* not plain JSON: show the input only */ }
+      $("examples").appendChild(el("pre", "example", labels.map((n, j) => `${n} = ${lines[j]}`).join("\n") + (answer === undefined ? "" : `\nAnswer: ${JSON.stringify(answer)}`)));
+    }
+    $("examples").hidden = false;
+  });
   else { $("run").hidden = true; $("walk-mine").hidden = true; $("tab-cases").hidden = true; tab("result"); }
 
   const busy = (on) => { $("run").disabled = on; $("submit").disabled = on; $("walk-mine").disabled = on; };
@@ -377,7 +370,9 @@
   // The same 3D walkthrough, traced from your code on the selected test case.
   async function walkMine() {
     const box = $("my-walk");
-    box.hidden = false; box.textContent = "";
+    $("study-tabs").hidden = $("tab-mine").hidden = false;
+    window.Work.show("problem"); window.Work.pickTab("learn"); showStudy("mine");
+    box.textContent = "";
     box.appendChild(el("p", "small", "Tracing your code…"));
     busy(true);
     const out = await window.Site.walkMine(editor.value, cases[pick], lcSetup);
@@ -390,8 +385,7 @@
     const data = out.walk;
     data.call = labels.map((n, j) => `${n} = ${cases[pick][j]}`).join(", ");
     await mountWalk(box, data, { title: `Your code on case ${pick + 1}`, level: "h3",
-      lead: "Every variable your code makes, step by step. Change the test case above and walk again." });
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
+      lead: "Every variable your code makes, step by step. Pick or change a test case and walk again." });
   }
   $("walk-mine").addEventListener("click", walkMine);
   function verdict(out, ok, title, detail) {

@@ -226,6 +226,10 @@ APP_PAGES = {"course.html", "unit.html", "home.html", "problems.html", "problem.
              "progress.html", "profile.html"}
 
 
+# Pages with no link of their own light up the page they belong to.
+PARENT = {"problem.html": "problems.html", "unit.html": "course.html"}
+
+
 def stamp_shell():
     """The sidebar on every app page, from tools/shell.html, with that page's own link marked as current."""
     import re
@@ -235,7 +239,8 @@ def stamp_shell():
         if not page.exists():
             continue
         text = page.read_text()
-        shell = template.replace(f'<a href="{name}">', f'<a href="{name}" aria-current="page">', 1)
+        link = PARENT.get(name, name)
+        shell = template.replace(f'<a href="{link}">', f'<a href="{link}" aria-current="page">', 1)
         if "<!-- shell" in text:
             new = re.sub(r"<!-- shell.*?<!-- /shell -->", lambda _: shell, text, count=1, flags=re.S)
         else:

@@ -181,3 +181,15 @@
 **Why a separate pad and not the main editor beside the video.** The main editor sits with Run, Submit and the test-case console, which would be cramped in half a screen. A pad with nothing to run keeps "trying an idea" apart from "submitting an answer"; Copy carries code down when it's ready.
 
 **A detail.** The walkthrough is now built the first time its tab opens, because its 3D view measures its box, and a hidden box measures zero.
+
+## 2026-12-23: A split workspace for problems, and one breakpoint for the sidebar
+
+**What changed.** A problem page is now two sides: the problem on the left (Problem, Learn, Hints and Notes tabs) and your code on the right, with the test cases, Run and Submit always in view. You can drag the divider, and the browser remembers where you left it. Hints start closed. Under 1060px wide there's one side at a time, with a Problem | Code switch. The sidebar fits short windows, works on phones and tablets, and keeps dark mode and log out when it's folded.
+
+**Why.** The page was one long column of about ten equal boxes, and the editor started 1,100px down, so you scrolled between the question and your answer. It also printed the idea and the approaches above the editor, which gave the answer away before you'd tried.
+
+**The sidebar bug worth telling.** The phone layout began at 1060px but the folded layout only ended at 900px, so between the two both applied and the menu was cut off. Folding now lives inside one `min-width: 1061px` block, so it can't reach the phone layout. The broken logo was the same kind of bug: the progress heatmap's `.cell` size also matched the logo's squares, because CSS width and height apply to SVG shapes too.
+
+**Alternatives.** Keep one page and move the editor up: quick, but you still scroll between question and code. Panels you can drag and dock anywhere, like LeetCode: flexible, but a lot more code and awkward on a phone.
+
+**Tradeoffs.** The video is narrower than before (drag the divider to widen it). The scratch pad moved to Notes, so it no longer sits beside the video; the real editor does. The walkthrough has to be told when its side changes width, because it only measures itself on a window resize, so `work.js` sends one.

@@ -16,11 +16,17 @@
     return window.Plan.buildPlan({ goal: profile, problems: P.problems, patterns: P.patterns, solved, solvedToday, units: (window.COURSE && window.COURSE.units) || [], unitsDone: new Set(Object.entries(window.Site.courseProgress()).filter(([, u]) => window.Site.unitDone(u)).map(([k]) => k)) });
   }
 
+  // The buttons keep their icon: only the words change, and the tooltip names them when the sidebar is folded.
+  const label = (button, text, full = text) => {
+    button.querySelector("span").textContent = text;
+    button.title = full; button.setAttribute("aria-label", full);
+  };
+
   function draw() {
     const profile = S.profile();
     const sync = window.Sync ? window.Sync.state() : {};
     $("who-name").textContent = (profile && profile.name) || (sync.email ? sync.email.split("@")[0] : "Guest");
-    $("who-sub").textContent = sync.signedIn ? (sync.email || "Signed in") : "Practising in this browser";
+    $("who-sub").textContent = sync.signedIn ? (sync.email || "Signed in") : "Not signed in";
     const face = $("who-avatar");
     if (profile && profile.avatar && window.Avatars) {
       face.innerHTML = window.Avatars.svg(profile.avatar, { size: 38 });
@@ -53,20 +59,21 @@
     card.append(link);
 
     const auth = $("auth-link");
-    if (sync.signedIn) { auth.textContent = "Log out"; auth.href = "#"; auth.onclick = async (e) => {
+    if (sync.signedIn) { label(auth, "Log out"); auth.href = "#"; auth.onclick = async (e) => {
       e.preventDefault();
       const force = auth.dataset.force === "1";
-      auth.textContent = "Saving…";
+      label(auth, "Saving…");
       const r = await window.Sync.signOut({ force });
-      if (r === "unsaved") { auth.dataset.force = "1"; auth.textContent = "Couldn't save. Log out anyway?"; return; }
+      if (r === "unsaved") { auth.dataset.force = "1"; label(auth, "Couldn't save. Log out anyway?"); return; }
       location.href = "index.html";
     }; }
-    else { auth.textContent = "Log in"; auth.href = "login.html"; auth.onclick = null; }
+    else { label(auth, "Log in"); auth.href = "login.html"; auth.onclick = null; }
   }
 
   // Light/dark: the same saved choice as the old header button (which is still on some pages, hidden).
   function lookLabel() {
-    $("look-side").textContent = document.documentElement.getAttribute("data-look") === "dark" ? "Switch to light" : "Switch to dark";
+    const dark = document.documentElement.getAttribute("data-look") === "dark";
+    label($("look-side"), dark ? "Light" : "Dark", dark ? "Switch to light" : "Switch to dark");
   }
   $("look-side").addEventListener("click", () => {
     const old = $("look");
@@ -85,20 +92,25 @@
   const setMin = (on) => {
     document.body.classList.toggle("side-collapsed", on);
     $("side-min").setAttribute("aria-pressed", String(on));
-    const label = on ? "Expand the menu" : "Collapse the menu";
-    $("side-min").setAttribute("aria-label", label); $("side-min").title = label;
+    const name = on ? "Expand the menu" : "Collapse the menu";
+    $("side-min").setAttribute("aria-label", name); $("side-min").title = name;
     for (const a of document.querySelectorAll(".side-nav a")) a.title = on ? a.textContent.trim() : "";
   };
-  setMin(localStorage.getItem(MIN_KEY) === "1");
+  setMin(document.body.classList.contains("side-collapsed")); // the script in shell.html read the saved choice
   $("side-min").addEventListener("click", () => {
     const on = !document.body.classList.contains("side-collapsed");
     try { localStorage.setItem(MIN_KEY, on ? "1" : "0"); } catch (_) { /* storage off */ }
     setMin(on);
   });
 
-  $("side-toggle").addEventListener("click", () => {
-    const open = $("side").classList.toggle("open");
+  const openMenu = (open) => {
+    $("side").classList.toggle("open", open);
     $("side-toggle").setAttribute("aria-expanded", String(open));
+    $("side-toggle").textContent = open ? "Close" : "Menu";
+  };
+  $("side-toggle").addEventListener("click", () => openMenu(!$("side").classList.contains("open")));
+  $("side").addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("side").classList.contains("open")) { openMenu(false); $("side-toggle").focus(); }
   });
 
   window.addEventListener("sheetcode:changed", draw);
