@@ -7,7 +7,7 @@
 <title>Your progress · Sheetcode</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=a2b31863">
+<link rel="stylesheet" href="theme.css?v=81b77c85">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
@@ -38,7 +38,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
   </div>
 </aside>
 <!-- /shell -->
-<div class="wrap">
+<div class="wrap wide">
   <header class="top">
     <div class="top-row">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sheetcode</a>
@@ -57,6 +57,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
 
   <section class="tiles" id="tiles" aria-label="Totals"></section>
 
+  <div class="board">
   <section class="panel" aria-labelledby="h-graph">
     <div class="section-head">
       <h2 id="h-graph">Last 26 weeks</h2>
@@ -111,6 +112,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
     </div>
     <p class="small" id="import-msg" aria-live="polite"></p>
   </section>
+  </div>
 
   <footer class="small foot-note">Problem statements belong to LeetCode. Sheetcode is not affiliated with LeetCode.</footer>
 </div>

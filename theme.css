@@ -967,3 +967,45 @@ body.app.work > .wrap { max-width: none; min-height: 0; padding: 0; gap: 12px; b
 .mock-bar .btn.primary { margin-left: auto; }
 .mock #t-learn, .mock #t-hints, .mock #show, .mock #walk-mine, .mock #back, .mock #lc-open, .mock #p-problem > section:not(#examples), .mock #h-cards, .mock #cards, .mock #study-cards { display: none; }
 @media (min-width: 1061px) { .work.mock > .wrap { grid-template-rows: auto auto minmax(0, 1fr); } }
+
+/* ================= Wide screens =================
+   Extra room shows more at once; text never gets longer lines. The steps below follow the width of the page's own
+   column, not the window, because the sidebar folds. Drills has its own rules in drills.html. */
+.wrap.wide { container: page / inline-size; }
+.board { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; min-width: 0; }
+.board:not(:has(> :not([hidden]))) { display: none; }
+@container page (min-width: 1400px) {
+  #groups { columns: 2; column-gap: 18px; }
+  #groups > .group { break-inside: avoid; }
+  .parts, .plan-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .parts > li, .part-row { height: 100%; box-sizing: border-box; }
+  #weeks > :first-child { grid-column: 1 / -1; } /* this week is open and tall, so nothing sits beside it */
+  .study { width: 100%; max-width: 960px; box-sizing: border-box; }
+  .field-set > label > .field { max-width: 480px; }
+
+
+  /* A course part */
+  .board:has(> .unit-step) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .unit-step .body { align-content: start; }
+  #s-watch .player { max-width: 960px; }
+  #s-quiz { grid-column: 1 / -1; }
+  #quiz.stack { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+  /* Progress */
+  .board:has(> #sync) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; align-items: start; }
+  .board:has(> #sync) > .panel { grid-column: 1; }
+  .board:has(> #sync) > .cols { grid-column: 2; grid-row: 1 / span 3; }
+}
+@container page (min-width: 2300px) {
+  #groups { columns: 3; }
+  .parts, #quiz.stack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Pattern lab: the video stays pinned on the right; the short steps pair up beside it */
+  .main:has(> .watch-side) { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 720px); }
+  .main:has(> .watch-side) > * { grid-column: 1 / 3; }
+  .main:has(> .watch-side) > :is([aria-labelledby="t2"], .traps) { grid-column: 1; }
+  .main:has(> .watch-side) > :is([aria-labelledby="t3"], .check-step) { grid-column: 2; }
+  .main:has(> .watch-side) > .watch-side { grid-column: 3; grid-row: 1 / span 7; }
+  .main:has(> .watch-side) > .step:not(.watch-side) { align-content: start; }
+  .board:has(> #plan:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #plan .plan-weeks { grid-template-columns: minmax(0, 1fr); }
+}

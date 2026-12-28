@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=a2b31863">
+<link rel="stylesheet" href="theme.css?v=81b77c85">
 </head>
 <body class="app">
 <!-- shell: stamped into every app page by tools/build_problems.py from tools/shell.html; edit it there -->
@@ -40,13 +40,14 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
   </div>
 </aside>
 <!-- /shell -->
-<div class="wrap">
+<div class="wrap wide">
   <header class="unit-head">
     <span class="part-num" id="num"></span>
     <h1 id="title"></h1>
     <p class="small"><a href="course.html">All parts</a> · <span id="where"></span></p>
   </header>
 
+  <div class="board">
   <section class="unit-step" id="s-watch" aria-labelledby="h-watch">
     <span class="no">1</span>
     <div class="body">
@@ -100,6 +101,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
       <div class="row"><a class="btn primary" id="next" href="course.html">Next part</a></div>
     </div>
   </section>
+  </div>
 </div>
 <script src="vendor/editor.js?v=eb698044"></script>
 <script src="problems-data.js?v=96b20bcb"></script>

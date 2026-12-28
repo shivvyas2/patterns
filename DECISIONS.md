@@ -220,4 +220,16 @@
 
 **Alternatives.** A window-size media query: more familiar, but it needs separate numbers for the folded sidebar. Reusing the problem page's split workspace: more consistent, but a bigger rewrite, and it has two sides where a drill has three steps.
 
-**Tradeoffs.** Text keeps a readable line length, so some boxes have space on their right. Other pages keep the cap until they have a wide layout of their own; adding the `wide` class lifts it.
+**Tradeoffs.** Text keeps a readable line length, so some boxes have space on their right. A page opts out of the cap with the `wide` class.
+
+## 2026-12-28: Wide layouts for the other pages
+
+**What changed.** Every signed-in page now uses a wide monitor. Problems and Course show two or three columns of cards. Home puts today's list beside the whole plan. Pattern lab keeps its pinned video and pairs up the short steps next to it. A course part puts the video beside the idea and the quiz questions in columns. Progress puts activity beside the charts. Laptops and phones look the same as before.
+
+**The rule.** Extra room shows more at once; it never makes lines of text longer. So form fields and flashcards stop growing at a comfortable size.
+
+**The main choice.** One "Wide screens" section at the end of `theme.css`, with two steps (1400px and 2300px of content width). Rules inside each page would keep the shared file simpler, but the steps could drift apart.
+
+**A detail worth telling.** Problems uses CSS columns, not a grid, because the groups have very different heights and a grid would leave holes under the short ones. Course uses a grid, because its parts are numbered and should read left to right.
+
+**Tradeoffs.** On Problems you read down a column, then across. The shared stylesheet now knows a little about individual pages. A page has to opt in with the `wide` class.
