@@ -209,3 +209,15 @@
 **A bug the new tests found.** The plan could leave problems out. It checked that the total minutes fit, but two 35-minute problems don't share a 60-minute day, so the last ones fell past the date. Now it fills the days one by one first, and spreads the problems evenly when they don't pack.
 
 **Tradeoffs.** An evenly spread day can run over your pace, by 40 minutes on the worst day across the 1,050 goals I tried. Stories stay in one browser and don't sync, because they're personal. A company has to be read up on by hand before it's added. The site can't run Swift or Kotlin, so you mark the hands-on tasks yourself against a list.
+
+## 2026-12-28: Drills use the whole screen on wide monitors
+
+**What changed.** On an ultrawide monitor the Drills page now shows Watch, Solve and Check side by side. On a normal wide monitor it shows Watch on the left, with Solve and Check on the right. Laptops and phones keep one column.
+
+**Why.** Every signed-in page is capped at 1180px, so on a 3440px screen about two thirds was empty while you scrolled between the video, the editor and the results. Only lifting the cap would have stretched the boxes and kept the scrolling.
+
+**The main choice.** The number of columns follows the width of the page's content (a CSS container query), not the window. The sidebar folds, so the same window can have two different amounts of room.
+
+**Alternatives.** A window-size media query: more familiar, but it needs separate numbers for the folded sidebar. Reusing the problem page's split workspace: more consistent, but a bigger rewrite, and it has two sides where a drill has three steps.
+
+**Tradeoffs.** Text keeps a readable line length, so some boxes have space on their right. Other pages keep the cap until they have a wide layout of their own; adding the `wide` class lifts it.

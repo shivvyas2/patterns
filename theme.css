@@ -659,6 +659,8 @@ body.app .top-row { display: none; }
   .side-collapsed .side-foot { flex-direction: column; }
 }
 @media (min-width: 1061px) and (max-height: 720px) { .goal-card { display: none; } }
+/* A page that lays itself out for wide screens can use all of the window. Keep this after the folded rule above: same weight, so the later one wins. */
+body.app > .wrap.wide { max-width: none; }
 
 /* Narrow: a bar across the top that opens into the full menu. */
 @media (max-width: 1060px) {

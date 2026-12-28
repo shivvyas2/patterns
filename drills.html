@@ -145,8 +145,23 @@ textarea#editor {
   .nav { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   textarea#editor { min-height: 340px; }
 }
+
+/* Wide screens: the steps sit side by side. This follows the room the page has, not the window, because the sidebar folds. */
+.layout { container: drills / inline-size; }
+@container drills (min-width: 1400px) {
+  .drill { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; align-items: start; }
+  .drill-head { grid-column: 1 / -1; }
+  .step:nth-of-type(1) { grid-row: 2 / span 2; }
+  .step:nth-of-type(n + 2) { grid-column: 2; }
+  .drill .player { max-width: none; }
+}
+@container drills (min-width: 2300px) {
+  .drill { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-rows: auto auto; }
+  .step:nth-of-type(n) { grid-row: 2; }
+  .step:nth-of-type(3) { grid-column: 3; }
+}
 </style>
-<link rel="stylesheet" href="theme.css?v=a75af3c0">
+<link rel="stylesheet" href="theme.css?v=a2b31863">
 <script src="vendor/editor.js?v=eb698044"></script>
 <script src="player.js?v=eae2ccaf"></script>
 </head>
@@ -179,7 +194,7 @@ try { const fold = localStorage.getItem("sheetcode-side-min"); // a problem star
   </div>
 </aside>
 <!-- /shell -->
-<div class="wrap">
+<div class="wrap wide">
   <header class="top">
     <div class="top-row">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Sheetcode</a>
